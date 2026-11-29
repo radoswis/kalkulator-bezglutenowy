@@ -899,11 +899,16 @@ function findTimes(t){const out=[];let m;
 const fmtDur=s=>s<60?s+" s":s<7200?(s%60?fmtT(s)+" min":s/60+" min"):Math.round(s/3600)+" godz.";
 async function keepAwake(){try{if("wakeLock" in navigator&&!$("cook").hidden)wake=await navigator.wakeLock.request("screen")}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")keepAwake()});
+// Krok wyrastania: jeden przycisk włącza dwa minutniki – „włącz piekarnik” i „koniec wyrastania”
+function riseBtn(t){const r=/(urosn|urośnie|napusz|wyrast)/i.test(t)&&t.match(/na (\d+)–(\d+) minut/);if(!r)return"";
+ const p=t.match(/Po około (\d+) minutach (włącz|nagrzej|rozgrzej) ([^,.]+)/i),what=p?p[3].trim():"";
+ return `<button type="button" class="btn" data-rise="${r[1]}|${p?p[1]:""}|${what}">▶ Start wyrastania${p?`: ${what} za ${p[1]} min,`:":"} sprawdź po ${r[1]} min</button>`}
+function startRise(v){const [a,p,what]=v.split("|");if(p)startTimer(+p*60,`włącz ${what}`);startTimer(+a*60,"koniec wyrastania – sprawdź, czy urosły (najwyżej 15 min dłużej)")}
 function showStep(){if(!cur)return;if(!cur.view)cur.view=cookView(cur);const n=cur.view.length;ci=Math.max(0,Math.min(n-1,ci));
  $("cookNum").textContent=`Krok ${ci+1} z ${n}`;$("cookText").textContent=cur.view[ci];
  const fr=FRY[cur.id],isFry=fr&&FRY_STEP.test(cur.view[ci]);
  $("cookTimerBtns").innerHTML=(isFry?`<button type="button" class="btn" data-frystart>▶ Licznik ${fr[4]?"gotowania":"smażenia"}: ${frN()} ${fr[2]>1?"partii":"szt."} (${fr[1]?"odwróć po "+fmtDur(fr[0])+", gotowe po "+fmtDur(fr[1]):fmtDur(fr[0])})</button>`:"")
-  +findTimes(cur.view[ci]).map(m=>`<button type="button" class="chip" data-timer="${m}">Minutnik ${fmtDur(m)}</button>`).join("");
+  +riseBtn(cur.view[ci])+findTimes(cur.view[ci]).map(m=>`<button type="button" class="chip" data-timer="${m}">Minutnik ${fmtDur(m)}</button>`).join("");
  document.querySelector("[data-cookprev]").disabled=ci===0;const nx=document.querySelector("[data-cooknext]");nx.textContent=ci===n-1?"Koniec":"Dalej →"}
 // Tryb gotowania (v2.22.1): kroki uzupełnione o MUM5 i wybrane urządzenie
 const txt=h=>{const d=document.createElement("div");d.innerHTML=h;d.querySelectorAll("svg").forEach(x=>x.remove());return d.textContent.replace(/\s+/g," ").trim()};
@@ -937,9 +942,11 @@ function cookView(c){const b=BAKES.find(x=>x.id===c.id);let s=[...c.steps];if(!b
  const whyHasT=why.some(x=>/\d{3}°C/.test(x));
  // --- urządzenie: słowa i nagrzewanie
  if(k!=="gorenje"){const w=k==="fry"?"nagrzej olej we frytkownicy":k==="air"?"włącz air fryer":"włącz OptiGrill";s=s.map(x=>x.replace(/(włącz|nagrzej|rozgrzej) piekarnik( do \d{3}\s*°C)?/gi,w).replace(/przygotuj olej lub patelnię/gi,k==="fry"?"nagrzej olej we frytkownicy":k==="air"?"przygotuj air fryer":"przygotuj OptiGrill"))}
- const PRE=/(włącz|nagrzej|rozgrzej) (air fryer|optigrill|olej|piekarnik|gofrownic|patelni)|przygotuj (air|optigrill)/i,BK=/\bpiecz(?!eni)|\bsmaż|^na koniec|\bgofrownic|\bgrill|odsmaż|\bsusz w/i;
+ const RISE=/odstaw|wyrast|napusz|urosn|urośnie/i,PRE=/(włącz|nagrzej|rozgrzej) (air fryer|optigrill|olej|piekarnik|gofrownic|patelni)|przygotuj (air|optigrill)/i,BK=/\bpiecz(?!eni)|\bsmaż|^na koniec|\bgofrownic|\bgrill|odsmaż|\bsusz w/i;
  const F=s.findIndex(x=>BK.test(x)&&!PRE.test(x)&&!/^po upiecz/i.test(x)),nb=new Set(s.filter(x=>BK.test(x)).flatMap(x=>[...x.matchAll(/(\d{3})\s*°C/g)].map(m=>m[1]))).size;
- let i;if(k==="gorenje"){i=s.findIndex(x=>PRE.test(x));if(i<0||(F>=0&&i>F))i=F<0?s.length:F}else{i=F<0?s.length:F;if(F>0&&PRE.test(s[F-1])&&!/odstaw|wyrast|napusz|przykryj/i.test(s[F-1]))i=F-1}
+ let i,afterRise="";if(k==="gorenje"){i=s.findIndex(x=>PRE.test(x));if(i<0||(F>=0&&i>F))i=F<0?s.length:F;
+  // „Po około 30 minutach włącz piekarnik” jest w kroku wyrastania – przygotowanie piekarnika dopiero PO nim, nie przed
+  else if(RISE.test(s[i])){afterRise="W trakcie wyrastania, gdy zadzwoni minutnik „włącz piekarnik”: ";i++}}else{i=F<0?s.length:F;if(F>0&&PRE.test(s[F-1])&&!/odstaw|wyrast|napusz|przykryj/i.test(s[F-1]))i=F-1}
  if(k==="air"||k==="opti"){for(let j=0;j<i;j++)s[j]=s[j].replace(/(Po około \d+ minutach )?(włącz|nagrzej|rozgrzej) (air fryer|optigrill)[^.]*\.\s*/i,"");const n0=s.length;s=s.filter((x,j)=>x.trim()||j>=i);i-=n0-s.length}
  if(k!=="gorenje"){s=s.map(x=>x.replace(/^Na koniec:.*(piekarnik|patelni|kamieni).*$/i,`Na koniec: ${name} – jak w kroku przygotowania.`).replace(/piekarnika/gi,"urządzenia").replace(/piekarniku/gi,"urządzeniu").replace(/piekarnik/gi,"urządzenie"));
   // temperatury i czasy w krokach pieczenia przeliczone pod urządzenie (zamiast dopisku „są do piekarnika”)
@@ -947,7 +954,7 @@ function cookView(c){const b=BAKES.find(x=>x.id===c.id);let s=[...c.steps];if(!b
    if(k==="air")s[j]=s[j].replace(/(\d{3})\s*°C/g,(_,t)=>Math.min(200,+t-20)+"°C").replace(/(\d+)–(\d+) minut[y]?/g,(_,a,c)=>{const y=Math.round(c*.7);return Math.max(1,Math.round(a*.7))+"–"+y+"\u00a0"+plM(y)}).replace(/(\d+) minut[ęy]?/g,(z,a)=>{const y=Math.max(1,Math.round(a*.7));return y+" "+plM(y)})+" (czasy i temperatury przeliczone na air fryer)";
    else if(devT)s[j]=s[j].replace(/(\d{3})\s*°C/g,devT+"°C")}}
  // --- jeden krok przygotowania urządzenia
- let prep=`${name} – przygotuj: `+(why.length?why.join(" ")+" ":"")+(whyHasT?"":(fryT?`termostat ${fryT}°C. `:"")+(li.length?(nb>1&&k!=="gorenje"?"tryb ręczny – temperaturę i czas ustawiaj według kolejnych kroków. ":li.map((x,j)=>j?x.charAt(0).toLowerCase()+x.slice(1):x).join(", ")+". "):"")+(facts.length?facts.join(", ")+". ":""))+(nb>1&&k==="gorenje"?"Przepis ma kilka etapów pieczenia – temperaturę zmieniaj według kolejnych kroków. ":"")+tip.join(" ");
+ let prep=afterRise+`${name} – przygotuj: `+(why.length?why.join(" ")+" ":"")+(whyHasT?"":(fryT?`termostat ${fryT}°C. `:"")+(li.length?(nb>1&&k!=="gorenje"?"tryb ręczny – temperaturę i czas ustawiaj według kolejnych kroków. ":li.map((x,j)=>j?x.charAt(0).toLowerCase()+x.slice(1):x).join(", ")+". "):"")+(facts.length?facts.join(", ")+". ":""))+(nb>1&&k==="gorenje"?"Przepis ma kilka etapów pieczenia – temperaturę zmieniaj według kolejnych kroków. ":"")+tip.join(" ");
  s.splice(i,0,prep.trim());return cap(s)}
 function openCook(){if(!cur)return;ci=0;cur.view=cookView(cur);$("cookTitle").textContent=cur.title;
  $("cookIng").innerHTML="<table>"+cur.lines.map(l=>`<tr data-ing="${l.label}"${l.sub?' class="sub"':""}><td>${l.label}</td><td class="g">${fmt(l.grams)} g</td></tr>`).join("")+"</table>";
@@ -955,8 +962,8 @@ function openCook(){if(!cur)return;ci=0;cur.view=cookView(cur);$("cookTitle").te
 function closeCook(){$("cook").hidden=true;document.body.style.overflow="";try{wake&&wake.release()}catch(e){}wake=null}
 function beep(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<3;i++){const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;o.connect(g);g.connect(audio.destination);const t=audio.currentTime+i*0.45;g.gain.setValueAtTime(0.3,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.35);o.start(t);o.stop(t+0.36)}}catch(e){}
  try{navigator.vibrate&&navigator.vibrate([400,200,400,200,400])}catch(e){}}
-function startTimer(sec){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
- timers.push({id:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),label:`${cur?cur.title+": ":""}${fmtDur(sec)}`,end:Date.now()+sec*1000,done:false});renderTimers();timersChanged()}
+function startTimer(sec,what){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+ timers.push({id:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),label:`${cur?cur.title+": ":""}${what?what+" – ":""}${fmtDur(sec)}`,end:Date.now()+sec*1000,done:false});renderTimers();timersChanged()}
 
 // ===== Licznik smażenia / gotowania partiami: strona 1 → sygnał „odwróć” → strona 2 → sygnał „zdejmij” → następna partia =====
 // [strona 1 (s), strona 2 (s, 0 = bez odwracania), sztuk w partii, nazwa, od wypłynięcia]
@@ -1039,6 +1046,7 @@ document.addEventListener("click",e=>{const t=e.target;
  else if(t.closest("[data-cooknext]")){if(!cur.view)cur.view=cookView(cur);if(ci>=cur.view.length-1)closeCook();else{ci++;showStep()}}
  else if(t.closest("[data-cookprev]")){ci--;showStep()}
  else if(t.closest("[data-cooking]")){$("cookIng").hidden=!$("cookIng").hidden}
+ else if(t.closest("[data-rise]")){startRise(t.closest("[data-rise]").dataset.rise)}
  else if(t.closest("[data-timer]")){startTimer(+t.closest("[data-timer]").dataset.timer)}
  else if(t.closest("[data-timerdel]")){timers.splice(+t.closest("[data-timerdel]").dataset.timerdel,1);renderTimers();timersChanged()}});
 document.addEventListener("keydown",e=>{if($("cook").hidden)return;if(e.key==="ArrowRight"){ci++;showStep()}if(e.key==="ArrowLeft"){ci--;showStep()}if(e.key==="Escape")closeCook()});

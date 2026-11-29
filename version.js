@@ -1,6 +1,7 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.30.0", d: "29.11.2026", t: ["Krok po kroku: w kroku wyrastania przycisk „Start wyrastania” włącza od razu dwa minutniki – kiedy włączyć piekarnik i kiedy koniec wyrastania.", "Z piekarnikiem Gorenje krok przygotowania piekarnika jest teraz PO kroku wyrastania, a nie przed nim."] },
   { v: "2.29.1", d: "29.11.2026", t: ["Gotuj krok po kroku: przyciski Dalej i Wstecz działają po skończeniu minutnika i po powrocie do aplikacji (wcześniej przestawały reagować)."] },
   { v: "2.29.0", d: "28.11.2026", t: ["Nowy przepis: bułki do zapiekanek (jak z budki) – miękkie, długie bułki ok. 24 cm z cienką skórką. Ciasto liczone jak reszta drożdżowych (hydratacja, psyllium, zaparzka), pieczenie 220°C z parą, studzenie pod ściereczką.", "Na końcu kroków: pieczarki z cebulą i ser przeliczone na liczbę bułek oraz zapiekanie.", "Gorenje: tryb z parą; air fryer: krótsze bułki po ok. 100 g."] },
   { v: "2.28.1", d: "23.11.2026", t: ["Beza Pavlova: kroki przepisane naturalną polszczyzną.", "Poprawiona składnia kroków w pozostałych przepisach: „uformuj bułkę” zamiast „uformuj (bułka)”, „3 kawałki” zamiast „3 kawałków”, „i” przed ostatnim składnikiem, właściwa forma przy jednym bochenku („żeby nie obeschło, aż urośnie”) oraz drobne poprawki w kilkunastu przepisach."] },
