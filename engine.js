@@ -165,18 +165,22 @@
     // drożdże 2% świeżych – Bora, Thermomix, Umami), ale z odrobiną oleju i cukru, żeby skórka była cienka i miękka, a miąższ delikatny.
     // Wersje bezglutenowe: N. Devlin (Real Bread Campaign) – woda+białka 100% mąk, psyllium 2,6%, 260°C z parą; Elavegan – woda 109%, psyllium 9% (proszek).
     // Tu hydratacja na górze klasy formowanej (85%, miękki miąższ), pieczenie 220°C z parą (cienka skórka), studzenie pod ściereczką.
-    { id: "zapiekanki", name: "Bułki do zapiekanek (jak z budki)", rheologyClass: "RHEO_TENSILE_SHAPED", hydration: 85, salt: 1.9, yeastDry: 1.45, fat: 4, sugar: 3, eggs: 0, unitWeight: 150, defaultCount: 4, unit: "bułka", bakeNote: "220°C, 18–20 min z parą",
+    { id: "zapiekanki", name: "Bułki do zapiekanek (jak z budki)", rheologyClass: "RHEO_TENSILE_SHAPED", hydration: 85, salt: 1.9, yeastDry: 1.45, fat: 4, sugar: 3, eggs: 0, fatLabel: "Olej rzepakowy", fatWord: "olej", softSteam: true, unitWeight: 150, defaultCount: 4, unit: "bułka", bakeNote: "220°C, 18–20 min z parą",
+      // c.dev = urządzenie; air fryer: bułka 24 cm nie mieści się w koszu → krótsze, po ok. 100 g
       shapeStep: c => {
-        const len = Math.max(14, Math.min(30, Math.round(c.pw * 0.16)));
-        return `Od razu, bez wyrastania w misce, podziel ciasto na ${pl(c.pcs, "kawałek", "kawałki", "kawałków")} po ${c.pw} g – każdy odważ na wadze. Zwilż dłonie wodą. Każdy kawałek rozpłaszcz na prostokąt ok. ${Math.round(len * 0.4)} × ${Math.round(len * 0.65)} cm, zwiń ciasno wzdłuż dłuższego boku i mocno dociśnij złączenie. Tocząc wałek dłońmi od środka na boki, wydłuż go do ok. ${len} cm i zaokrąglij końce. Ułóż bułki złączeniem do spodu na blasze wyłożonej papierem do pieczenia, co najmniej 6 cm od siebie, bo rosną też na szerokość.`;
+        const air = c.dev === "air", tot = c.pcs * c.pw, pcs = air ? Math.max(1, Math.round(tot / 100)) : c.pcs, pw = air ? Math.round(tot / pcs) : c.pw;
+        const len = Math.max(14, Math.min(30, Math.round(pw * 0.16)));
+        return `Od razu, bez wyrastania w misce, podziel ciasto na ${pl(pcs, "kawałek", "kawałki", "kawałków")} po ${pw} g – każdy odważ na wadze.${air ? " (Do air fryera bułki są krótsze, ok. 16 cm – dłuższe nie zmieszczą się w koszu.)" : ""} Zwilż dłonie wodą. Każdy kawałek rozpłaszcz na prostokąt ok. ${Math.round(len * 0.4)} × ${Math.round(len * 0.65)} cm, zwiń ciasno wzdłuż dłuższego boku i mocno dociśnij złączenie. Tocząc wałek dłońmi od środka na boki, wydłuż go do ok. ${len} cm i zaokrąglij końce. Ułóż bułki złączeniem do spodu na blasze wyłożonej papierem do pieczenia, co najmniej 6 cm od siebie, bo rosną też na szerokość.`;
       },
       preBake: "Gdy bułki wyrosną, delikatnie zwilż je wodą (pędzelkiem albo spryskiwaczem) – skórka będzie cieńsza i bardziej miękka. Ostrym nożem zrób na każdej 3 płytkie, ukośne nacięcia, głębokie na ok. 5 mm.",
       afterBake: c => {
-        const n = c.pcs, mush = n * 100, onion = n * 25, cheese = n * 50;
+        const n = c.dev === "air" ? Math.max(1, Math.round(c.pcs * c.pw / 100)) : c.pcs, k = c.dev === "air" ? (c.pcs * c.pw) / (n * 150) : c.pw / 150;
+        const mush = Math.round(n * 100 * k / 5) * 5, onion = Math.round(n * 25 * k / 5) * 5, cheese = Math.round(n * 50 * k / 5) * 5;
+        const bake = c.dev === "gorenje" ? "Zapiekaj w trybie „Górna i dolna grzałka”, 220°C, 2. poziom, ok. 8 minut, a na koniec włącz na 2 minuty „Duży grill”, żeby ser się zrumienił." : "Zapiekaj w 220°C przez 8–10 minut, aż ser się roztopi i zrumieni.";
         return [
           "Od razu przełóż bułki na kratkę i przykryj czystą ściereczką. Para zostanie pod spodem i skórka zmięknie jak w bułkach z budki. Studź co najmniej 30 minut – na ciepło miąższ jest jeszcze kleisty.",
           `Na zapiekanki (${pl(n, "bułka", "bułki", "bułek")}): ${mush} g pieczarek pokrój w plasterki, a ${onion} g cebuli w drobną kostkę. Podsmaż je na łyżce masła na dużym ogniu przez 8–10 minut, aż odparuje woda, i dopraw solą oraz pieprzem.`,
-          `Przekrój bułki wzdłuż na połowy i posmaruj je cienko masłem. Rozłóż na nich pieczarki z cebulą i posyp startym serem (${cheese} g – najlepiej gouda albo mozzarella). Zapiekaj w 220°C przez 8–10 minut, aż ser się roztopi i zrumieni. Podawaj z ketchupem i szczypiorkiem.`
+          `Przekrój bułki wzdłuż na połowy i posmaruj je cienko masłem. Rozłóż na nich pieczarki z cebulą i posyp startym serem (${cheese} g – najlepiej gouda albo mozzarella). ${bake} Podawaj z ketchupem i szczypiorkiem.`
         ];
       } },
     // English muffin (bułeczki do McMuffina): wilgotne ciasto mleczne, pieczone na patelni. Źródło: klasyczne receptury (P. Reinhart, King Arthur), hydratacja podniesiona – ciasto miękkie.
@@ -327,7 +331,7 @@
     const a = Math.round(m0 * k), z = Math.round(m1 * k);
     let note = `${t}°C, góra–dół bez termoobiegu, środkowa półka, ${a}–${z} min`;
     if (mode === "twoStage") note = `${t}°C przez 15 min, potem ${Math.max(MIN_OVEN_TEMP, t - 20)}°C, razem ${a}–${z} min, z parą na początku`;
-    if (mode === "steam") note += ", z parą przez pierwsze 10 min (naczynie z wrzątkiem na dnie piekarnika)";
+    if (mode === "steam") note += b.softSteam ? ", z parą przez cały czas pieczenia (naczynie z wrzątkiem na dnie piekarnika) – skórka zostaje cienka i miękka" : ", z parą przez pierwsze 10 min (naczynie z wrzątkiem na dnie piekarnika)";
     if (mode === "boil") note = `obgotuj 1 min z każdej strony, potem ${t}°C, ${a}–${z} min`;
     const big = b.unitWeight >= 300;
     const doneness = [
@@ -335,7 +339,7 @@
           : mode === "filled" ? "Gotowe, gdy spód jest złoty, a nie blady. Przełam jedną sztukę: ciasto przy nadzieniu ma być suche, nie kleiste."
           : "Gotowe, gdy spód jest rumiany i stukany brzmi głucho. Przełam jedną sztukę: miąższ ma być sprężysty, nie kleisty.",
       "Jeśli wierzch rumieni się za szybko, przykryj wypiek luźno folią aluminiową i piecz dalej.",
-      b.eggs || b.sugar >= 3 ? "Do smarowania lepiej mleko albo samo białko niż całe jajko z cukrem, bo mniej przypala." : ""
+      b.eggs || b.sugar > 3 ? "Do smarowania lepiej mleko albo samo białko niż całe jajko z cukrem, bo mniej przypala." : ""
     ].filter(Boolean).join(" ");
     return { note, doneness, temp: t, minutes: [a, z] };
   }
@@ -679,7 +683,7 @@
     add("xan", "Guma ksantanowa", frac.xan);
     add("salt", "Sól", frac.salt);
     add("yeast", "Drożdże świeże", frac.yeast);
-    add("fat", bake.sweet ? "Masło" : "Oliwa / masło", frac.fat);
+    add("fat", bake.fatLabel || (bake.sweet ? "Masło" : "Oliwa / masło"), frac.fat);
     add("sugar", "Cukier", frac.sugar);
     const others = lines.filter(l => !l.sub && l.key !== "flour").reduce((s, l) => s + l.grams, 0) + flourTotal;
     const water = Math.max(0, round1(doughWeight - others));

@@ -98,3 +98,5 @@ Czytaj tylko fragment potrzebny do zadania (grep po nazwie funkcji/pola). Skrót
 ## Jak wyszło? (2.27)
 - `FBI` = katalog pozycji [etykieta, efekty]; `fbItems(b)` dobiera listę wg rodziny/klasy/id i `curDev` (pozycje urządzenia na 4. miejscu). Pierwsze 6 widoczne, reszta pod „Więcej”.
 - temp/time z ocen trafiają do `calib[id].devAdj[air|opti|fry]` albo do `calib[id]` (piekarnik); zawsze czytaj przez `calFor(id)`.
+
+- Przepis drożdżowy: `fatLabel`/`fatWord` (nazwa tłuszczu w tabeli i krokach), `softSteam` (para przez cały czas pieczenia). `shapeStep`/`afterBake` dostają `ctx.dev` (urządzenie). Krok „Czy już upieczone?” (`b.doneness`) jest teraz krokiem przepisu; Gorenje z parą dopisuje radę na blady spód. Gorenje: `prefs.gorSteam` = "para" (głęboka blacha z wodą na 2. poziomie, wypiek na 3.) | "bez"; `gorModeV(b)` zwraca tryb z wariantem. `riseBtn` – przycisk „Start wyrastania” tylko przy prawdziwym wyrastaniu (v2.32).

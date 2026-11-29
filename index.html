@@ -688,7 +688,7 @@ function calc(){syncTex();
  const pr=1+((calib[b.id]&&calib[b.id].proof)||0)/100,rise=`${Math.round(45*pr)}–${Math.round(60*pr)} minut`,rise2=`${Math.round(35*pr)}–${Math.round(45*pr)} minut`;
  const two=!pour&&!cold&&prefs.rise2&&r.binderShare<0.5;
  const s1=hasPsy?`Do dużej miski wlej ${wMain} g ${wTxt}. Rozkrusz w niej drożdże i wymieszaj, aż się rozpuszczą. Wsyp psyllium (najlepiej jasną łuskę – ciemna barwi ciasto) i wymieszaj. Odczekaj 5 minut, aż zrobi się gęsta galaretka.`:`Do dużej miski wlej ${wMain} g ${wTxt} i rozkrusz w niej drożdże${hasXan?", potem wmieszaj gumę ksantanową":""}.`;
- const add2=[...(tz?["zaparzkę"]:[]),"mąki"+(tz?" (bez odsypanej porcji)":""),"sól",...(b.sugar?["cukier"]:[]),...(b.fat?[b.sweet?"roztopione masło":"oliwę"]:[]),...(hasEggs?["roztrzepane jajka"]:[])];
+ const add2=[...(tz?["zaparzkę"]:[]),"mąki"+(tz?" (bez odsypanej porcji)":""),"sól",...(b.sugar?["cukier"]:[]),...(b.fat?[b.fatWord||(b.sweet?"roztopione masło":"oliwę")]:[]),...(hasEggs?["roztrzepane jajka"]:[])];
  const s2=`Dodaj ${add2.slice(0,-1).join(", ")} i ${add2[add2.length-1]}. Wyrabiaj ręką lub mikserem 3–4 minuty, aż ciasto będzie gładkie. Będzie bardziej klejące niż pszenne – tak ma być.`
   +(pour?"":two?` Przykryj miskę i zostaw w ciepłym miejscu na ${rise}, aż ciasto wyraźnie urośnie (pierwsze wyrastanie). Potem wyłóż je na blat i krótko zagnieć, żeby wypuścić powietrze.`:" Przykryj miskę i odstaw ciasto na 15–20 minut, żeby psyllium i mąki dobrze związały wodę (to nie jest wyrastanie). Potem ciasto mniej się klei, lepiej formuje i nie pęka.");
  // forma „kogo? co?” jednostki do zdania „uformuj …”
@@ -698,17 +698,22 @@ function calc(){syncTex();
  const shape={RHEO_FREE_STANDING_LOAF:form,RHEO_TENSILE_SHAPED:form,
   RHEO_LAMINATED_ROLLED_STUFFED:pcs>1?`podziel ciasto na ${kaw}, każdy rozwałkuj, nałóż farsz i zlep lub zwiń`:"rozwałkuj ciasto, nałóż farsz i zlep lub zwiń",RHEO_STIFF_EXTRUDED_BOILED:form,
   RHEO_ENRICHED_BRIOCHE_FRIED:form}[cl];
+ const steamGor=(()=>{try{return isGor()&&!!(gorModeV(b)||{}).steam}catch(e){return false}})();
  const steps=pour?[...(s0?[s0]:[]),s1,s2,
   "Od razu przełóż ciasto do naoliwionej formy lub na blachę i rozprowadź mokrymi dłońmi.",
-  cold?"Przykryj formę szczelnie folią i wstaw do lodówki na 8–14 godzin (najlepiej na noc). Rano wyjmij i zostaw w ciepłym miejscu na 30–60 minut, aż wyraźnie urośnie.":`Przykryj ściereczką i zostaw w formie w ciepłym miejscu na ${rise}, aż wyraźnie urośnie. Po około 30 minutach włącz piekarnik, żeby zdążył się nagrzać.`,
-  `Na koniec: ${b.bakeNote}.`]
+  cold?"Przykryj formę szczelnie folią i wstaw do lodówki na 8–14 godzin (najlepiej na noc). Rano wyjmij i zostaw w ciepłym miejscu na 30–60 minut, aż wyraźnie urośnie. Po około 30 minutach włącz piekarnik (licząc od wyjęcia z lodówki), żeby zdążył się nagrzać.":`Przykryj ściereczką i zostaw w formie w ciepłym miejscu na ${rise}, aż wyraźnie urośnie. Po około 30 minutach włącz piekarnik, żeby zdążył się nagrzać.`,
+  `Na koniec: ${b.bakeNote}.`,
+  ...(b.doneness?[`Czy już upieczone? ${b.doneness}`]:[])]
  :[...(s0?[s0]:[]),s1,s2,
-  b.shapeStep?b.shapeStep({pcs,pw}):`${two?"Teraz":"Od razu, bez wyrastania w misce,"} ${shape}. Zwilż dłonie wodą – wtedy ciasto nie będzie się kleić do rąk. ${pcs>1?"Ułóż je":"Połóż"} na blasze wyłożonej papierem do pieczenia.`,
-  cold?`Przykryj ${pcs>1?"je szczelnie folią, żeby nie obeschły":"ciasto szczelnie folią, żeby nie obeschło"}, i wstaw do lodówki na 8–14 godzin (najlepiej na noc). Rano wyjmij i zostaw w ciepłym miejscu na 30–60 minut, aż wyraźnie ${pcs>1?"urosną":"urośnie"}.`:`Przykryj ${pcs>1?"je ściereczką lub folią, żeby nie obeschły":"ciasto ściereczką lub folią, żeby nie obeschło"}, i odstaw w ciepłe miejsce na ${two?rise2:rise}, aż wyraźnie ${pcs>1?"urosną":"urośnie"}${two?" (drugie wyrastanie)":""}.`+(/smaż|patelni/i.test(b.bakeNote)?" W tym czasie przygotuj olej lub patelnię.":" Po około 30 minutach włącz piekarnik, żeby zdążył się nagrzać."),
+  b.shapeStep?b.shapeStep({pcs,pw,dev:(()=>{try{return curDev}catch(e){return "uni"}})()}):`${two?"Teraz":"Od razu, bez wyrastania w misce,"} ${shape}. Zwilż dłonie wodą – wtedy ciasto nie będzie się kleić do rąk. ${pcs>1?"Ułóż je":"Połóż"} na blasze wyłożonej papierem do pieczenia.`,
+  cold?`Przykryj ${pcs>1?"je szczelnie folią, żeby nie obeschły":"ciasto szczelnie folią, żeby nie obeschło"}, i wstaw do lodówki na 8–14 godzin (najlepiej na noc). Rano wyjmij i zostaw w ciepłym miejscu na 30–60 minut, aż wyraźnie ${pcs>1?"urosną":"urośnie"}.`+(/smaż|patelni/i.test(b.bakeNote)?" W tym czasie przygotuj olej lub patelnię.":" Po około 30 minutach włącz piekarnik (licząc od wyjęcia z lodówki), żeby zdążył się nagrzać."):`Przykryj ${pcs>1?"je ściereczką lub folią, żeby nie obeschły":"ciasto ściereczką lub folią, żeby nie obeschło"}, i odstaw w ciepłe miejsce na ${two?rise2:rise}, aż wyraźnie ${pcs>1?"urosną":"urośnie"}${two?" (drugie wyrastanie)":""}.`+(/smaż|patelni/i.test(b.bakeNote)?" W tym czasie przygotuj olej lub patelnię.":" Po około 30 minutach włącz piekarnik, żeby zdążył się nagrzać."),
   ...(b.preBake?[b.preBake]:[]),
-  `Na koniec: ${b.bakeNote}.`];
+  `Na koniec: ${b.bakeNote}.`,
+  ...(b.doneness?[`Czy już upieczone? ${b.doneness}`+(steamGor?" Spód blady? Wyjmij blachę z wodą (uważaj na parę), przesuń bułki na 2. poziom i dopiecz 3–5 minut.":"")]:[])];
+ {const uni=(()=>{try{return curDev==="uni"||curDev==="stove"}catch(e){return true}})();
+  if(uni&&/z parą/.test(b.bakeNote)){const j=steps.findIndex(x=>/włącz piekarnik/.test(x));if(j>=0)steps[j]+=" Na dno piekarnika od razu wstaw puste naczynie żaroodporne lub małą blaszkę – tuż przed włożeniem bułek wlejesz do niego szklankę wrzątku."}}
  const loaf=cl==="RHEO_FREE_STANDING_LOAF"||["chleb_tostowy","babka","chalka"].includes(b.id)||/chleb/.test(b.id);
- if(b.afterBake)steps.push(...[].concat(b.afterBake({pcs,pw})));
+ if(b.afterBake)steps.push(...[].concat(b.afterBake({pcs,pw,dev:(()=>{try{return curDev}catch(e){return "uni"}})()})));
  if(loaf)steps.push("Wyjmij z formy i studź na kratce co najmniej 2 godziny przed krojeniem. Miąższ bezglutenowy ścina się dopiero podczas studzenia; pokrojony na ciepło będzie kleisty.");
  cur={id:b.id,title:b.name,steps,lines:r.lines,pcs};
  const tip=pour?"":two?`<div class="note">Wybrałeś dwa wyrastania: przy cieście z samych mąk i większej ilości psyllium ciasto zniesie odgazowanie. Jeśli po uformowaniu słabo rośnie, wróć do jednego wyrastania.</div>`:`<div class="note">Ciasto bezglutenowe rośnie tylko raz. Jeśli wyrośnie w misce, a potem je ugnieciesz, już się nie podniesie, dlatego formujemy od razu.</div>`;
@@ -723,7 +728,7 @@ function calc(){syncTex();
  <div class="note"><b>Dlaczego te mąki?</b> ${whyTxt()}${r.unused.length?` Tym razem nie są potrzebne: ${r.unused.map(f=>f.name.toLowerCase()).join(", ")}.`:""}</div>
  ${idealHtml(b.id)}
  <button type="button" class="btn cookbtn" data-cook="1">Gotuj krok po kroku (z minutnikami)</button>
- <div class="note"><b>Jak zrobić:</b><ol class="steps">${steps.map(x=>`<li>${x}</li>`).join("")}</ol></div>${tip}${b.doneness?`<div class="note"><b>Czy już upieczone?</b> ${b.doneness}</div>`:""}${fbHtml(b)}
+ <div class="note"><b>Jak zrobić:</b><ol class="steps">${steps.map(x=>`<li>${x}</li>`).join("")}</ol></div>${tip}${fbHtml(b)}
  <details class="tech"><summary>Szczegóły techniczne</summary><div class="note">Hydratacja efektywna ${h.effective.toFixed(1)}% (baza klasy ${h.base.toFixed(1)}% ${sg(h.deltaWAC)} chłonność mieszanki, WAC ${p.wacMix.toFixed(2)}${h.deltaFat?`, ${sg(h.deltaFat)} tłuszcz`:""}${h.deltaSugar?`, ${sg(h.deltaSugar)} cukier`:""}). Profil mieszanki: białko ${p.protein.toFixed(1)}% (cel ${t.protein.join("–")}%), frakcja skrobiowa ${p.starch.toFixed(0)}% (cel ${t.starch.join("–")}%), błonnik ${p.fiber.toFixed(1)}% (cel ${t.fiber.join("–")}%). Klasa: ${CLS[b.rheologyClass].label}. Procenty w tabeli liczone od masy mąk.</div></details>`;
  $("out").querySelector("h3").insertAdjacentHTML("afterend",srcBar());
 }
@@ -901,7 +906,7 @@ const fmtDur=s=>s<60?s+" s":s<7200?(s%60?fmtT(s)+" min":s/60+" min"):Math.round(
 async function keepAwake(){try{if("wakeLock" in navigator&&!$("cook").hidden)wake=await navigator.wakeLock.request("screen")}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")keepAwake()});
 // Krok wyrastania: jeden przycisk włącza dwa minutniki – „włącz piekarnik” i „koniec wyrastania”
-function riseBtn(t){const r=/(urosn|urośnie|napusz|wyrast)/i.test(t)&&t.match(/na (\d+)–(\d+) minut/);if(!r)return"";
+function riseBtn(t){const r=/(urosn|urośnie|napusz)/i.test(t)&&!/nie jest wyrastanie/i.test(t)&&t.match(/na (\d+)–(\d+) minut/);if(!r)return"";
  const p=t.match(/Po około (\d+) minutach (włącz|nagrzej|rozgrzej) ([^,.]+)/i),what=p?p[3].trim():"";
  return `<button type="button" class="btn" data-rise="${r[1]}|${p?p[1]:""}|${what}">▶ Start wyrastania${p?`: ${what} za ${p[1]} min,`:":"} sprawdź po ${r[1]} min</button>`}
 function startRise(v){const [a,p,what]=v.split("|");if(p)startTimer(+p*60,`włącz ${what}`);startTimer(+a*60,"koniec wyrastania – sprawdź, czy urosły (najwyżej 15 min dłużej)")}
@@ -1284,7 +1289,7 @@ function gorModeV(b){const m=gorMode(b);if(!m||!m.steam)return m;return prefs.go
 function gorNote(note,b){if(curDev==="air"&&!b.device&&devFit(b,"air").ok!=="no"){const T=tOf(note),mm=minOf(note);return `frytkownica beztłuszczowa Xiaomi, tryb ręczny ${Math.min(200,T?T-20:180)}°C${mm?`, ok. ${Math.round(mm[0]*.7)}–${Math.round(mm[1]*.7)} min`:""} (sprawdzaj wcześniej)`}
  if(!isGor())return note;const m=gorModeV(b);if(!m)return note;
  const where=`blacha na ${m.lvl.replace(/poziom$/,"poziomie")}${m.steam?" (woda w głębokiej blasze pod spodem, na 2. poziomie)":""}`;
- let n=note.replace(/, góra–dół bez termoobiegu/,"").replace(/środkowa półka/,where).replace(/, z parą przez pierwsze 10 min \(naczynie z wrzątkiem na dnie piekarnika\)/,"").replace(/, z parą na początku/,"");
+ let n=note.replace(/, góra–dół bez termoobiegu/,"").replace(/środkowa półka/,where).replace(/, z parą przez [^(]*\(naczynie z wrzątkiem na dnie piekarnika\)( – skórka zostaje cienka i miękka)?/,"").replace(/, z parą na początku/,"");
  return `piecz w trybie „${m.name}”, ${n}`}
 function gorCard(b){if(!isGor())return "";let m=gorMode(b);
  // Pieczywo z parą: dwa warianty do wyboru (wspólne dla domu): „para” = głęboka blacha-szuflada z wodą na 2. poziomie, bułki na 3.; „bez” = bez pary, 2. poziom
@@ -1295,11 +1300,11 @@ function gorCard(b){if(!isGor())return "";let m=gorMode(b);
  const shelves=[4,3,2,1].map(n=>`<rect x="14" y="${8+(4-n)*14}" width="72" height="3" rx="1.5" class="${n===lv?"sh on":"sh"}"/><text x="92" y="${11+(4-n)*14}" class="sn">${n}</text>`).join("")+(m.steam?`<rect x="18" y="31" width="64" height="5" rx="2" class="wt"/>`:"");
  const oven=`<svg viewBox="0 0 104 72" class="ovsvg" role="img" aria-label="Poziom ${lv}${m.steam?", blacha z wodą na poziomie 2":""}"><rect x="4" y="2" width="86" height="66" rx="8" class="ob"/>${shelves}</svg>`;
  const st=[`Pokrętło trybu: <img src="gorenje/${m.img}.png" alt="" class="inl2"> <b>${m.name}</b>`,`Temperatura: <b>${hot?hot.match(/\d{3}°C/)[0]:T?T+"°C":"jak w przepisie"}</b>`,`Blacha: <b>${m.lvl}</b>`];
- if(m.steam)st.splice(0,0,"Głęboką blachę (wysuwaną szufladę) wsuń na 2. poziom i wlej do niej 200–300 ml wody – do zimnego piekarnika przed włączeniem, do gorącego wrzątek. Więcej wody obniża temperaturę","Bułki na płytkiej blasze nad wodą");
+ if(m.steam){st.splice(0,0,"Głęboką blachę (wysuwaną szufladę) wsuń na 2. poziom i wlej do niej 200–300 ml wody (więcej obniża temperaturę)");st[st.length-1]="Ciasto wstawisz na płytkiej blasze na <b>3. poziom</b>, nad wodę (nie na 4. – za blisko górnej grzałki)"}
  return `<div class="ovencard"><span class="itile"><img src="gorenje/${m.img}.png" alt="" width="52" height="47"></span><div><b>Ustaw: ${m.name}</b>
  ${seg}<div class="drow">${oven}${STEPS(st)}</div>
  ${hot?`<small>${hot}</small>`:""}
- ${m.steam?`<small>Ciasto piecz na 3. poziomie (nie na 4. – za blisko górnej grzałki). Nie otwieraj drzwi i nie dolewaj wody w trakcie. Nagrzewaj od razu w tym trybie (bez „Szybkiego podgrzewania”). Woda zasłania dolną grzałkę, więc spody mogą wyjść blade: na koniec sprawdź spód – jeśli blady, wyjmij wodę, przesuń blachę na 2. poziom i dopiecz 3–5 min.</small>`:noSteam?`<small>Bez pary skórka wyjdzie twardsza i grubsza. Żeby była miękka: tuż przed pieczeniem spryskaj ciasto wodą, a po upieczeniu od razu przykryj ściereczką.</small>`:`<small>Rozgrzewanie: możesz użyć „Szybkiego podgrzewania”, ale przed włożeniem ciasta przełącz na tryb powyżej.</small>`}
+ ${m.steam?`<small>Nagrzewaj od razu w tym trybie (bez „Szybkiego podgrzewania”). W trakcie pieczenia nie otwieraj drzwi i nie dolewaj wody.</small>`:noSteam?`<small>Bez pary skórka wyjdzie trochę twardsza i grubsza – dlatego zwilżenie wodą przed pieczeniem i ściereczka po upieczeniu są tu szczególnie ważne.</small>`:`<small>Rozgrzewanie: możesz użyć „Szybkiego podgrzewania”, ale przed włożeniem ciasta przełącz na tryb powyżej.</small>`}
  ${GOR_MULTI.has(b.id)?`<small>Dwie blachy naraz: <img src="gorenje/gp.png" alt="" class="inl2"> „Gorące powietrze”, temperatura o 20°C niższa, poziomy 1 i 3.</small>`:""}
  ${b.id==="lasagne"||b.id==="quiche"?`<small>Na koniec 3–5 min <img src="gorenje/grill.png" alt="" class="inl2"> „Duży grill” do zrumienienia sera.</small>`:""}</div></div>`}
 // Urządzenie „na czym dziś?” – zapamiętane na tym telefonie (znajomi bez ustawień = Uniwersalnie, przepisy bez zmian)
@@ -1334,7 +1339,7 @@ const AIR_PART={
  pizza:[L("pizza_patelnia pizza_blacha pizza_neapol pinsa focaccia calzone"),"Jeden placek do 18 cm średnicy naraz, na papierze perforowanym. Dodatki dopiero na podpieczony spód (po 4–5 min)."],
  cake:[L("banana_bread babka_piaskowa marchewkowe ciasto_jogurtowe murzynek piernik placek_kruszonka quiche tarta szarlotka crostata mazurek francuskie lasagne"),"Połowa porcji w foremce 16–18 cm. Wierzch szybko się rumieni – po 10 minutach przykryj folią."],
  fried:[L("paczki bomboloni oponki panzerotti paczki_serowe langosz panierka"),"Wersja pieczona zamiast smażonej: posmaruj lub spryskaj olejem, układaj w jednej warstwie z odstępami. Wyjdą mniej puszyste i mniej rumiane niż z oleju."],
- zap:[L("zapiekanki"),"Bułka 24 cm nie zmieści się w koszu: uformuj krótsze, ok. 16 cm (po ok. 100 g), i piecz po 2 naraz. Same zapiekanki z gotowych bułek wychodzą tu szybko – ser rumieni się w kilka minut."],
+ zap:[L("zapiekanki"),"Bułki są tu krótsze, ok. 16 cm po ok. 100 g (przeliczone w kroku formowania) – piecz po 2 naraz. Same zapiekanki z gotowych bułek wychodzą tu szybko – ser rumieni się w kilka minut."],
  boiled:[L("pierogi kopytka gnocchi placki_ziemniaczane"),"Najpierw zrób jak w przepisie (ugotuj lub uformuj), potem odsmaż bez tłuszczu: posmaruj olejem, 200°C, 8–12 min, w połowie obróć."]};
 const AIR_NO=[[L("biszkopt biszkopt_kakaowy rolada biszkopty_tiramisu torta_caprese sernik"),"Silny nawiew i mała komora: biszkopt opadnie, a sernik upiecze się nierówno."],
  [L("nalesniki pancakes racuchy bliny placuszki_bananowe placki_twarogowe gofry gofry_bialkowe gofry_ziemniaczane gofry_pizzowe"),"Ciasto lejące – potrzebna patelnia albo gofrownica (gofry: OptiGrill z płytami do gofrów)."],
