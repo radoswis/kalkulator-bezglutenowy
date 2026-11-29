@@ -604,6 +604,7 @@ document.addEventListener("click",e=>{const fq=e.target.closest("[data-fbq]");
  const tb=e.target.closest("[data-taste]");if(tb){prefs.taste=tb.dataset.taste;save();calc();return}
  const pb=e.target.closest("[data-proof]");if(pb){prefs.proof=pb.dataset.proof;save();calc();return}
  const pf=e.target.closest("[data-psyform]");if(pf){prefs.psyForm=pf.dataset.psyform;save();calc();return}
+ const gs=e.target.closest("[data-gsteam]");if(gs){prefs.gorSteam=gs.dataset.gsteam;save();calc();return}
  const r2=e.target.closest("[data-rise2]");if(r2){prefs.rise2=r2.dataset.rise2==="1";save();calc();return}
  const a=e.target.closest("[data-add]");if(a){a.dataset.add.split(",").forEach(id=>sel.add(id));save();renderPantry();calc();return}const c=e.target.closest(".chip");if(!c)return;src="pantry";const id=c.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);c.setAttribute("aria-pressed",sel.has(id));save();calc()});
 
@@ -1282,17 +1283,21 @@ function gorNote(note,b){if(curDev==="air"&&!b.device&&devFit(b,"air").ok!=="no"
  if(!isGor())return note;const m=gorMode(b);if(!m)return note;
  let n=note.replace(/, góra–dół bez termoobiegu/,"").replace(/środkowa półka/,m.lvl).replace(/, z parą przez pierwsze 10 min \(naczynie z wrzątkiem na dnie piekarnika\)/,"").replace(/, z parą na początku/,"");
  return `tryb „${m.name}”, ${n}`}
-function gorCard(b){if(!isGor())return "";const m=gorMode(b);
+function gorCard(b){if(!isGor())return "";let m=gorMode(b);
+ // Pieczywo z parą: dwa warianty do wyboru (wspólne dla domu): „para” = głęboka blacha-szuflada z wodą na 2. poziomie, bułki na 3.; „bez” = bez pary, 2. poziom
+ const canSteam=m&&m.steam,noSteam=canSteam&&prefs.gorSteam==="bez";
+ if(canSteam)m=noSteam?Object.assign({},m,{name:m.name.replace(" + para",""),steam:0}):Object.assign({},m,{lvl:"3. poziom"});
+ const seg=canSteam?`<div class="seg" role="group" aria-label="Para"><button type="button" data-gsteam="para" aria-pressed="${!noSteam}">Pieczenie z parą</button><button type="button" data-gsteam="bez" aria-pressed="${noSteam}">Pieczenie bez pary</button></div>`:"";
  if(!m)return `<div class="ovencard"><div><b>Gorenje</b><span>Ten przepis nie używa piekarnika (patelnia, garnek, gofrownica lub para).</span></div></div>`;
- const hot=GOR_HOT[b.id],T=tOf(b.bakeNote),lv=m.lvl.startsWith("1.")?1:2;
- const shelves=[4,3,2,1].map(n=>`<rect x="14" y="${8+(4-n)*14}" width="72" height="3" rx="1.5" class="${n===lv?"sh on":"sh"}"/><text x="92" y="${11+(4-n)*14}" class="sn">${n}</text>`).join("")+(m.steam?`<rect x="18" y="45" width="64" height="5" rx="2" class="wt"/>`:"");
- const oven=`<svg viewBox="0 0 104 72" class="ovsvg" role="img" aria-label="Poziom ${lv}${m.steam?", blacha z wodą na poziomie 1":""}"><rect x="4" y="2" width="86" height="66" rx="8" class="ob"/>${shelves}</svg>`;
+ const hot=GOR_HOT[b.id],T=tOf(b.bakeNote),lv=parseInt(m.lvl)||2;
+ const shelves=[4,3,2,1].map(n=>`<rect x="14" y="${8+(4-n)*14}" width="72" height="3" rx="1.5" class="${n===lv?"sh on":"sh"}"/><text x="92" y="${11+(4-n)*14}" class="sn">${n}</text>`).join("")+(m.steam?`<rect x="18" y="31" width="64" height="5" rx="2" class="wt"/>`:"");
+ const oven=`<svg viewBox="0 0 104 72" class="ovsvg" role="img" aria-label="Poziom ${lv}${m.steam?", blacha z wodą na poziomie 2":""}"><rect x="4" y="2" width="86" height="66" rx="8" class="ob"/>${shelves}</svg>`;
  const st=[`Pokrętło trybu: <img src="gorenje/${m.img}.png" alt="" class="inl2"> <b>${m.name}</b>`,`Temperatura: <b>${hot?hot.match(/\d{3}°C/)[0]:T?T+"°C":"jak w przepisie"}</b>`,`Blacha: <b>${m.lvl}</b>`];
- if(m.steam)st.splice(0,0,"Na 1. poziom zimna, płytka blacha z max 2 dl wody – przed włączeniem");
+ if(m.steam)st.splice(0,0,"Głęboką blachę (wysuwaną szufladę) wsuń na 2. poziom i wlej do niej 200–300 ml wody – do zimnego piekarnika przed włączeniem, do gorącego wrzątek. Więcej wody obniża temperaturę","Bułki na płytkiej blasze nad wodą");
  return `<div class="ovencard"><span class="itile"><img src="gorenje/${m.img}.png" alt="" width="52" height="47"></span><div><b>Ustaw: ${m.name}</b>
- <div class="drow">${oven}${STEPS(st)}</div>
+ ${seg}<div class="drow">${oven}${STEPS(st)}</div>
  ${hot?`<small>${hot}</small>`:""}
- ${m.steam?`<small>Ciasto piecz na 2. poziomie. Nie otwieraj drzwi i nie dolewaj wody w trakcie. Nagrzewaj od razu w tym trybie (bez „Szybkiego podgrzewania”).</small>`:`<small>Rozgrzewanie: możesz użyć „Szybkiego podgrzewania”, ale przed włożeniem ciasta przełącz na tryb powyżej.</small>`}
+ ${m.steam?`<small>Ciasto piecz na 3. poziomie (nie na 4. – za blisko górnej grzałki). Nie otwieraj drzwi i nie dolewaj wody w trakcie. Nagrzewaj od razu w tym trybie (bez „Szybkiego podgrzewania”). Woda zasłania dolną grzałkę, więc spody mogą wyjść blade: na koniec sprawdź spód – jeśli blady, wyjmij wodę, przesuń blachę na 2. poziom i dopiecz 3–5 min.</small>`:noSteam?`<small>Bez pary skórka wyjdzie twardsza i grubsza. Żeby była miękka: tuż przed pieczeniem spryskaj ciasto wodą, a po upieczeniu od razu przykryj ściereczką.</small>`:`<small>Rozgrzewanie: możesz użyć „Szybkiego podgrzewania”, ale przed włożeniem ciasta przełącz na tryb powyżej.</small>`}
  ${GOR_MULTI.has(b.id)?`<small>Dwie blachy naraz: <img src="gorenje/gp.png" alt="" class="inl2"> „Gorące powietrze”, temperatura o 20°C niższa, poziomy 1 i 3.</small>`:""}
  ${b.id==="lasagne"||b.id==="quiche"?`<small>Na koniec 3–5 min <img src="gorenje/grill.png" alt="" class="inl2"> „Duży grill” do zrumienienia sera.</small>`:""}</div></div>`}
 // Urządzenie „na czym dziś?” – zapamiętane na tym telefonie (znajomi bez ustawień = Uniwersalnie, przepisy bez zmian)
