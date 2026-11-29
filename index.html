@@ -899,7 +899,7 @@ function findTimes(t){const out=[];let m;
 const fmtDur=s=>s<60?s+" s":s<7200?(s%60?fmtT(s)+" min":s/60+" min"):Math.round(s/3600)+" godz.";
 async function keepAwake(){try{if("wakeLock" in navigator&&!$("cook").hidden)wake=await navigator.wakeLock.request("screen")}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")keepAwake()});
-function showStep(){const n=cur.view.length;ci=Math.max(0,Math.min(n-1,ci));
+function showStep(){if(!cur)return;if(!cur.view)cur.view=cookView(cur);const n=cur.view.length;ci=Math.max(0,Math.min(n-1,ci));
  $("cookNum").textContent=`Krok ${ci+1} z ${n}`;$("cookText").textContent=cur.view[ci];
  const fr=FRY[cur.id],isFry=fr&&FRY_STEP.test(cur.view[ci]);
  $("cookTimerBtns").innerHTML=(isFry?`<button type="button" class="btn" data-frystart>▶ Licznik ${fr[4]?"gotowania":"smażenia"}: ${frN()} ${fr[2]>1?"partii":"szt."} (${fr[1]?"odwróć po "+fmtDur(fr[0])+", gotowe po "+fmtDur(fr[1]):fmtDur(fr[0])})</button>`:"")
@@ -1036,7 +1036,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState!==
 document.addEventListener("click",e=>{const t=e.target;
  if(t.closest("[data-cook]")){openCook();renderTimers()}
  else if(t.closest("[data-cookclose]")){closeCook();renderTimers()}
- else if(t.closest("[data-cooknext]")){if(ci>=cur.steps.length-1)closeCook();else{ci++;showStep()}}
+ else if(t.closest("[data-cooknext]")){if(!cur.view)cur.view=cookView(cur);if(ci>=cur.view.length-1)closeCook();else{ci++;showStep()}}
  else if(t.closest("[data-cookprev]")){ci--;showStep()}
  else if(t.closest("[data-cooking]")){$("cookIng").hidden=!$("cookIng").hidden}
  else if(t.closest("[data-timer]")){startTimer(+t.closest("[data-timer]").dataset.timer)}
