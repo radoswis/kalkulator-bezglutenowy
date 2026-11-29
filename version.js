@@ -1,6 +1,7 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.32.1", d: "29.11.2026", t: ["Pasek minutników na dole mieści się na ekranie telefonu – długa nazwa się zawija, czas i przycisk są zawsze widoczne."] },
   { v: "2.32.0", d: "29.11.2026", t: ["Bułki do zapiekanek – audyt: olej rzepakowy zamiast oliwy, para przez cały czas pieczenia (miękka skórka), w zwykłym piekarniku naczynie na parę wstawiane przy włączaniu.",
     "Krok po kroku: nowy krok „Czy już upieczone?” we wszystkich drożdżowych; przycisk „Start wyrastania” już nie pojawia się przy odpoczynku ciasta; po nocy w lodówce podpowiedź, kiedy włączyć piekarnik.",
     "Gorenje: czytelniejsze przygotowanie piekarnika, zapiekanie z trybem, poziomem i grillem na koniec. Air fryer: bułki od razu formowane krótsze (po 100 g)."] },
