@@ -709,8 +709,8 @@ function calc(){syncTex();
   `Na koniec: ${b.bakeNote}.`,
   ...(b.doneness?[`Czy już upieczone? ${b.doneness}`]:[])]
  :[...(b.prepStep?[b.prepStep({pcs,pw})]:[]),...(s0?[s0]:[]),s1,s2,
-  b.shapeStep?b.shapeStep({pcs,pw,dev:(()=>{try{return curDev}catch(e){return "uni"}})()}):`${two?"Teraz":"Od razu, bez wyrastania w misce,"} ${shape}. Zwilż dłonie wodą – wtedy ciasto nie będzie się kleić do rąk. ${pcs>1?"Ułóż je":"Połóż"} na blasze wyłożonej papierem do pieczenia.`,
-  cold?`Przykryj ${pcs>1?"je szczelnie folią, żeby nie obeschły":"ciasto szczelnie folią, żeby nie obeschło"}, i wstaw do lodówki na 8–14 godzin (najlepiej na noc). Rano wyjmij i zostaw w ciepłym miejscu na 30–60 minut, aż wyraźnie ${pcs>1?"urosną":"urośnie"}.`+(/smaż|patelni/i.test(b.bakeNote)?" W tym czasie przygotuj olej lub patelnię.":" Po około 30 minutach włącz piekarnik (licząc od wyjęcia z lodówki), żeby zdążył się nagrzać."):`Przykryj ${pcs>1?"je ściereczką lub folią, żeby nie obeschły":"ciasto ściereczką lub folią, żeby nie obeschło"}, i odstaw w ciepłe miejsce na ${two?rise2:rise}, aż wyraźnie ${pcs>1?"urosną":"urośnie"}${two?" (drugie wyrastanie)":""}.`+(/smaż|patelni/i.test(b.bakeNote)?" W tym czasie przygotuj olej lub patelnię.":" Po około 30 minutach włącz piekarnik, żeby zdążył się nagrzać."),
+  ...[].concat(b.shapeStep?b.shapeStep({pcs,pw,dev:(()=>{try{return curDev}catch(e){return "uni"}})()}):`${two?"Teraz":"Od razu, bez wyrastania w misce,"} ${shape}. Zwilż dłonie wodą – wtedy ciasto nie będzie się kleić do rąk. ${pcs>1?"Ułóż je":"Połóż"} na blasze wyłożonej papierem do pieczenia.`),
+  cold?`Przykryj ${pcs>1?"je szczelnie folią, żeby nie obeschły":"ciasto szczelnie folią, żeby nie obeschło"}, i wstaw do lodówki na 8–14 godzin (najlepiej na noc). Rano wyjmij i zostaw w ciepłym miejscu na 30–60 minut, aż wyraźnie ${pcs>1?"urosną":"urośnie"}.`+(/smaż|patelni/i.test(b.bakeNote)?" W tym czasie przygotuj olej lub patelnię.":" Po około 30 minutach włącz piekarnik (licząc od wyjęcia z lodówki), żeby zdążył się nagrzać."):`Przykryj ${pcs>1?"je ściereczką lub folią, żeby nie obeschły":"ciasto ściereczką lub folią, żeby nie obeschło"}, i odstaw ${b.riseRoom?"w temperaturze pokojowej (nie w ciepłym miejscu – masło by się roztopiło)":"w ciepłe miejsce"} na ${two?rise2:rise}, aż wyraźnie ${pcs>1?"urosną":"urośnie"}${two?" (drugie wyrastanie)":""}.`+(/smaż|patelni/i.test(b.bakeNote)?" W tym czasie przygotuj olej lub patelnię.":" Po około 30 minutach włącz piekarnik, żeby zdążył się nagrzać."),
   ...(b.preBake?[b.preBake]:[]),
   `Na koniec: ${b.bakeNote}.`,
   ...(b.doneness?[`Czy już upieczone? ${b.doneness}`+(steamGor?" Spód blady? Wyjmij blachę z wodą (uważaj na parę), przesuń bułki na 2. poziom i dopiecz 3–5 minut.":"")]:[])];
@@ -851,7 +851,13 @@ function srcBar(){return `<div class="seg srcbar" role="group" aria-label="Z jak
  ${prefBar()}
  <div class="note">${src==="ideal"?"Podgląd przepisu na najlepszych mąkach. Zaznacz w spiżarni, co masz, a przeliczę przepis na Twoje mąki.":"Przepis przeliczony na mąki z Twojej spiżarni."}</div>`}
 const whyTxt=()=>src==="ideal"?"To najlepszy zestaw z całej bazy mąk dla tego przepisu.":"Z tego, co masz w domu, ta mieszanka da wynik najbardziej podobny do tradycyjnego, pszennego.";
+// Przepisy bez drożdży: jeśli nic nie mówi o nagrzaniu piekarnika, dodaj krok „Nagrzej piekarnik” krok przed pieczeniem (v2.34)
+function withPreheat(st){const dev=(()=>{try{return curDev}catch(e){return "uni"}})();if(!["uni","stove"].includes(dev))return st;
+ const i=st.findIndex(x=>/\bpiecz\w*\s+(?:w\s+)?(\d{3})°C|\bpiecz\w*\s+(?:w\s+)?temp/i.test(x));if(i<0||st.slice(0,i+1).some(x=>/nagrzej|rozgrzej piekarnik|włącz piekarnik|nagrzanego piekarnika|nagrzanym piekarniku/i.test(x)))return st;
+ const T=(st[i].match(/(\d{3})°C/)||[])[1];if(!T)return st;const j=i>0&&!findTimes(st[i-1]).length?i-1:i;
+ return [...st.slice(0,j),`Włącz piekarnik na ${T}°C (grzanie góra–dół, bez termoobiegu), żeby zdążył się nagrzać. Nagrzewanie trwa ok. 15 minut – w tym czasie przygotuj resztę.`,...st.slice(j)]}
 function renderPastry(r,b,D){
+ r=Object.assign({},r,{steps:withPreheat(r.steps)});
  cur={id:b.id,title:b.name,steps:r.steps,lines:r.lines,pcs:pcsOf(b,D)};
  const p=r.profile,t=p.target;
  const rows=r.lines.map(l=>`<tr data-ing="${l.label}"${l.sub?' class="sub"':""}><td>${l.label}</td><td class="p">${l.pct.toFixed(1)}%</td><td class="g">${fmt(l.grams)} g</td></tr>`).join("");
@@ -904,7 +910,7 @@ const fmtT=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
 function findTimes(t){const out=[];let m;
  const sec=/(\d+)(?:\s*[–-]\s*\d+)?\s*(?:sekund|s\b)/g;while((m=sec.exec(t)))out.push(+m[1]);
  const re=/(\d+)(?:[,.]5)?(?:\s*[–-]\s*\d+(?:[,.]5)?)?\s*(?:minut|min\b)/g;while((m=re.exec(t)))out.push(Math.round(parseFloat(m[0].replace(",","."))*60));
- const hr=/(\d+)(?:\s*[–-]\s*\d+)?\s*godzin/g;let hh=false;while((m=hr.exec(t))){out.push(+m[1]*3600);hh=true}
+ const hr=/(\d+(?:[,.]5)?)(?:\s*[–-]\s*\d+(?:[,.]5)?)?\s*godzin/g;let hh=false;while((m=hr.exec(t))){out.push(Math.round(parseFloat(m[1].replace(",","."))*3600));hh=true}
  if(!hh&&/godzin[ęy]|1\s*h\b/.test(t)&&!out.includes(3600))out.push(3600);
  // kroki bez podanego czasu, ale z czekaniem: typowe czasy
  if(!out.length){if(/nagrzej piekarnik/i.test(t))out.push(900);if(/ugotuj (część )?ziemniak/i.test(t))out.push(1200);
@@ -926,7 +932,7 @@ function showStep(){if(!cur)return;if(!cur.view)cur.view=cookView(cur);const n=c
  document.querySelector("[data-cookprev]").disabled=ci===0;const nx=document.querySelector("[data-cooknext]");nx.textContent=ci===n-1?"Koniec":"Dalej →"}
 // Tryb gotowania (v2.22.1): kroki uzupełnione o MUM5 i wybrane urządzenie
 const txt=h=>{const d=document.createElement("div");d.innerHTML=h;d.querySelectorAll("svg").forEach(x=>x.remove());return d.textContent.replace(/\s+/g," ").trim()};
-function cookView(c){const b=BAKES.find(x=>x.id===c.id);let s=[...c.steps];if(!b)return s;const cap=a=>a.filter(x=>x&&x.trim()).map(x=>(x.charAt(0).toUpperCase()+x.slice(1)).replace(/([^\d])\. ([a-ząćęłńóśźż])/g,(_,a,c)=>a+". "+c.toUpperCase()));
+function cookView(c){const b=BAKES.find(x=>x.id===c.id);let s=[...c.steps];if(!b)return s;const cap=a=>a.filter(x=>x&&x.trim()).map(x=>(x.charAt(0).toUpperCase()+x.slice(1)).replace(/(\S+)\. ([a-ząćęłńóśźż])/g,(m,a,c)=>/^(\(?np|ok|m\.in|tzw|wg|ew|godz|min|szt|łyż|łyżecz|ml|cm|mm|ul)$/i.test(a)||/\d$/.test(a)?m:a+". "+c.toUpperCase()));
  const plM=n=>n==1?"minutę":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"minuty":"minut";
  // --- MUM5: wplecione w istniejące kroki zamiast osobnych
  if(useMum){const m=mumSpec(b);if(m&&m.tool!=="hand"){const T=MUM_T[m.tool],late=/SCALDED|FOAM/.test(b.rheologyClass||""),plain=m.steps.map(x=>txt(x).replace(/\s*Czasy odliczysz minutnikiem.*$/,""));

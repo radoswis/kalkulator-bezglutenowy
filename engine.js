@@ -211,8 +211,8 @@
       shapeStep: () => "Od razu, bez wyrastania w misce, przełóż ciasto do formy 24 × 30 cm wyłożonej papierem i rozprowadź równo mokrymi dłońmi lub mokrą łyżką. Jeśli chcesz, ułóż na wierzchu owoce (śliwki, jabłka, jagody), lekko wciskając.",
       preBake: "Kruszonka: 60 g zimnego masła, 60 g cukru i 90 g mąki (np. Mix C, ryżowej lub skrobi z mąką ryżową) rozetrzyj palcami na grudki. Posyp wyrośnięte ciasto tuż przed pieczeniem." },
     // ===== Nowe przepisy drożdżowe (v2.15, 19.11.2026). Proporcje piekarskie wg typowych receptur polskich i klasycznych (tłuszcz, cukier, jajka w % od mąki), dopasowane do klas reologicznych. =====
-    { id: "chleb_ziarnisty", name: "Chleb z ziarnami (słonecznik, dynia, siemię)", rheologyClass: "RHEO_FREE_STANDING_LOAF", salt: 2.0, yeastDry: 1.45, fat: 3, sugar: 1, eggs: 0, unitWeight: 750, defaultCount: 1, unit: "bochenek", bakeNote: "220°C 15 min, potem 200°C 45 min",
-      shapeStep: () => "Wmieszaj w ciasto 100 g ziaren (słonecznik, pestki dyni, siemię lniane – siemię najlepiej namoczone wcześniej w 50 g wody). Bez wyrastania w misce uformuj mokrymi dłońmi bochenek albo przełóż ciasto do keksówki wyłożonej papierem. Wierzch zwilż wodą i posyp ziarnami." },
+    { id: "chleb_ziarnisty", prepStep: () => "Na początek, jeśli dodajesz siemię lniane: zalej je 50 g wody i odstaw – napęcznieje, zanim będzie potrzebne.", name: "Chleb z ziarnami (słonecznik, dynia, siemię)", rheologyClass: "RHEO_FREE_STANDING_LOAF", salt: 2.0, yeastDry: 1.45, fat: 3, sugar: 1, eggs: 0, unitWeight: 750, defaultCount: 1, unit: "bochenek", bakeNote: "220°C 15 min, potem 200°C 45 min",
+      shapeStep: () => "Wmieszaj w ciasto 100 g ziaren (słonecznik, pestki dyni, siemię lniane – siemię namoczone na początku). Bez wyrastania w misce uformuj mokrymi dłońmi bochenek albo przełóż ciasto do keksówki wyłożonej papierem. Wierzch zwilż wodą i posyp ziarnami." },
     { id: "chleb_owsiany", name: "Chleb owsiany na miodzie (z formy)", preferFlour: { ows: 0.3 }, rheologyClass: "RHEO_POURABLE_HIGH_HYDRATION", salt: 1.8, yeastDry: 1.45, fat: 3, sugar: 3, eggs: 0, unitWeight: 750, defaultCount: 1, unit: "forma", bakeNote: "200°C, 50 min",
       preBake: "Cukier w tym chlebie zastąp miodem (taka sama waga). Wierzch posmaruj wodą i posyp płatkami owsianymi bezglutenowymi." },
     { id: "bulki_ziarniste", name: "Bułki ziarniste", rheologyClass: "RHEO_TENSILE_SHAPED", salt: 2.0, yeastDry: 1.45, fat: 3, sugar: 1, eggs: 0, unitWeight: 90, defaultCount: 8, unit: "bułka", bakeNote: "220°C, 20 min z parą",
@@ -253,10 +253,21 @@
     // ===== v2.16 (19.11.2026): kuchnie świata, kuchnia włoska, ciasta laminowane, święta, przekąski, śniadania. Proporcje piekarskie wg typowych receptur. =====
     // Laminowane: `laminate` = masło do przekładania jako ułamek masy ciasta (dopisywane w UI jako osobna pozycja). Technika wg The Loopy Whisk (GF croissants): ciasto bogate z psyllium, zimne, 3 złożenia pojedyncze.
     { id: "croissant", name: "Croissanty (rogaliki francuskie, listkowane)", laminate: 0.35, rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.8, yeastDry: 1.5, fat: 8, sugar: 10, eggs: 10, unitWeight: 75, defaultCount: 8, unit: "croissant", bakeNote: "200°C, 20 min", sweet: true,
-      shapeStep: c => `To ciasto laminowane – potrzebuje czasu i zimna. Owiń ciasto folią, rozpłaszcz na prostokąt i schłódź w lodówce 1 godzinę (bez wyrastania w cieple). Zimne masło do przekładania rozbij wałkiem między papierem na płaski prostokąt ok. 15 × 20 cm i też schłódź. Rozwałkuj ciasto na papierze oprószonym mąką ryżową na prostokąt dwa razy dłuższy niż masło, połóż masło na połowie, przykryj drugą połową i dociśnij brzegi. Rozwałkuj na długi pas, złóż na trzy jak list i schłódź 30 minut. Powtórz wałkowanie i składanie jeszcze 2 razy (razem 3 złożenia, za każdym razem 30 minut w lodówce). Na koniec rozwałkuj na grubość 5 mm, pokrój na ${pl(c.pcs, "wysoki trójkąt", "wysokie trójkąty", "wysokich trójkątów")} i zwiń luźno od szerszego boku. Ułóż na blasze z papierem.`,
-      preBake: "Posmaruj roztrzepanym jajkiem (ostrożnie, nie zalewaj warstw na bokach). Piecz od razu po wyrośnięciu, zanim masło zacznie się topić – wyrastanie w temperaturze pokojowej, nie w ciepłym miejscu." },
+      shapeStep: c => [
+        "To ciasto listkowane – potrzebuje czasu i zimna, ale NIE wyrasta w cieple. Owiń ciasto folią, rozpłaszcz na prostokąt i schłódź w lodówce 1 godzinę. W tym czasie zimne masło do przekładania rozbij wałkiem między dwoma arkuszami papieru na płaski prostokąt ok. 15 × 20 cm i też włóż do lodówki.",
+        "Rozwałkuj ciasto na papierze oprószonym mąką ryżową na prostokąt dwa razy dłuższy niż masło. Połóż masło na połowie ciasta, przykryj drugą połową i dociśnij brzegi. Rozwałkuj na długi pas, złóż na trzy jak list i schłódź 30 minut. To pierwsze złożenie.",
+        "Zrób tak samo jeszcze 2 razy: rozwałkuj na pas, złóż na trzy, schłódź 30 minut. Razem będą 3 złożenia.",
+        `Rozwałkuj ciasto na grubość 5 mm, pokrój na ${pl(c.pcs, "wysoki trójkąt", "wysokie trójkąty", "wysokich trójkątów")} i zwiń każdy luźno od szerszego boku. Ułóż na blasze z papierem.`
+      ],
+      riseRoom: true,
+      preBake: "Posmaruj roztrzepanym jajkiem (ostrożnie, nie zalewaj warstw na bokach). Wstaw do piekarnika od razu, zanim masło zacznie się topić." },
     { id: "rogale_marcinskie", name: "Rogale świętomarcińskie (z białym makiem)", laminate: 0.3, rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.6, yeastDry: 1.5, fat: 8, sugar: 10, eggs: 12, unitWeight: 150, defaultCount: 4, unit: "rogal", bakeNote: "180°C, 25 min", sweet: true,
-      shapeStep: c => `Ciasto laminowane: owiń folią, rozpłaszcz i schłódź 1 godzinę. Zimne masło do przekładania rozbij między papierem na prostokąt ok. 15 × 20 cm. Zawiń masło w ciasto, rozwałkuj na pas, złóż na trzy i schłódź 30 minut – powtórz 3 razy. Masa: 250 g gotowej masy z białym makiem wymieszaj z 2 łyżkami pokruszonych bezglutenowych biszkoptów i bakaliami. Rozwałkuj ciasto na 5 mm, pokrój na ${pl(c.pcs, "trójkąt", "trójkąty", "trójkątów")}, nałóż masę na szerszy brzeg i zwiń w rogale.`,
+      shapeStep: c => [
+        "Masa (zrób ją teraz): 250 g gotowej masy z białym makiem wymieszaj z 2 łyżkami pokruszonych bezglutenowych biszkoptów i bakaliami. Ciasto owiń folią, rozpłaszcz i schłódź w lodówce 1 godzinę. W tym czasie zimne masło do przekładania rozbij wałkiem między papierem na prostokąt ok. 15 × 20 cm i też włóż do lodówki.",
+        "Zawiń masło w ciasto, rozwałkuj na długi pas, złóż na trzy jak list i schłódź 30 minut. Zrób tak jeszcze 2 razy – razem 3 złożenia, za każdym razem 30 minut w lodówce.",
+        `Rozwałkuj ciasto na grubość 5 mm, pokrój na ${pl(c.pcs, "trójkąt", "trójkąty", "trójkątów")}, nałóż masę na szerszy brzeg i zwiń w rogale. Ułóż na blasze z papierem.`
+      ],
+      riseRoom: true,
       preBake: "Posmaruj jajkiem. Po upieczeniu polej lukrem (cukier puder z gorącą wodą) i posyp posiekanymi orzechami." },
     { id: "bao", name: "Bułeczki bao (na parze, do nadziewania)", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.6, yeastDry: 1.5, fat: 6, sugar: 8, eggs: 0, unitWeight: 50, defaultCount: 12, unit: "bułeczka", bakeNote: "na parze, pod przykryciem, 12–14 min",
       shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "kulkę", "kulki", "kulek")} po około ${c.pw} g. Każdą rozwałkuj na owal grubości 5 mm, posmaruj odrobiną oleju i złóż na pół (zostanie kieszonka do nadziewania). Ułóż na kwadratach papieru do pieczenia.`,
@@ -345,7 +356,7 @@
           : mode === "filled" ? "Gotowe, gdy spód jest złoty, a nie blady. Przełam jedną sztukę: ciasto przy nadzieniu ma być suche, nie kleiste."
           : "Gotowe, gdy spód jest rumiany i stukany brzmi głucho. Przełam jedną sztukę: miąższ ma być sprężysty, nie kleisty.",
       "Jeśli wierzch rumieni się za szybko, przykryj wypiek luźno folią aluminiową i piecz dalej.",
-      b.eggs || b.sugar > 3 ? "Do smarowania lepiej mleko albo samo białko niż całe jajko z cukrem, bo mniej przypala." : ""
+      "" // rada o smarowaniu była tu za późno (po pieczeniu) – usunięta w v2.34
     ].filter(Boolean).join(" ");
     return { note, doneness, temp: t, minutes: [a, z] };
   }

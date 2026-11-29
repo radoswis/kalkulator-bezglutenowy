@@ -1,6 +1,10 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.34.0", d: "29.11.2026", t: ["Przegląd kroków wszystkich 140 przepisów: w ok. 40 ciastach i ciastkach doszedł krok „Włącz piekarnik” we właściwym momencie (z minutnikiem 15 min).",
+    "Croissanty i rogale świętomarcińskie: długie składanie rozbite na krótkie kroki z minutnikami; wyrastanie w temperaturze pokojowej podane od razu, nie po fakcie.",
+    "Uszka: grzyby moczysz na samym początku (1 godzina), nie w środku przepisu. Chleb z ziarnami: siemię namaczasz na starcie.",
+    "Minutniki tam, gdzie ich brakowało (studzenie biszkoptu i ciastek, chłodzenie rolady). Prostsze słowa („zarumieni” zamiast „zezłoci”), poprawione wielkie litery po „np.” i „ok.”, usunięta mylna rada o smarowaniu podawana po pieczeniu."] },
   { v: "2.33.0", d: "29.11.2026", t: ["Nowy przepis: drożdżówki z budyniem (budyń domowy na skrobi ziemniaczanej albo z torebki „bez glutenu”).",
     "„Jak wyszło?”: nowa ocena „Fioletowy lub różowy miękisz” – to bezpieczna reakcja psyllium; następnym razem przepis da go trochę mniej.",
     "Dwa wyrastania z mieszanką z gumą ksantanową: podpowiedź, żeby odgazować delikatnie. Własna mąka i wyszukiwarka: ostrzeżenie, gdy to mąka z całych ziemniaków, a nie skrobia."] },

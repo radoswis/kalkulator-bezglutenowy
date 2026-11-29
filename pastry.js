@@ -246,8 +246,8 @@
         `Dodaj zimne masło (${c.g("coldButter")}) pokrojone w kostkę i posiekaj nożem z mąką na drobną kruszonkę.`,
         `Dodaj żółtka (${c.g("yolks")}) i śmietanę. Szybko zagnieć, bo ciepło rąk topi masło.`,
         "Owiń folią i schłódź 30 minut.",
-        `Rozwałkuj na 4 mm i wykrawaj foremkami (ok. ${c.pcs} sztuk). Piecz w 180°C 10–12 minut, aż brzegi lekko się zezłocą.`,
-        "Studź na blasze, ciepłe łatwo się łamią."
+        `Rozwałkuj na 4 mm i wykrawaj foremkami (ok. ${c.pcs} sztuk). Piecz w 180°C 10–12 minut, aż brzegi lekko się zarumienią.`,
+        "Studź na blasze ok. 10 minut – ciepłe łatwo się łamią. Potem przełóż na kratkę."
       ] },
     { id: "cookies", masked: true, name: "Ciastka American Cookies (z czekoladą)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
       basis: "flour", components: [["softButter", 45], ["brownSugar", 55], ["eggs", 20], ["chocolateChips", 55], ["bakingSoda", 1.0], ["salt", 1.0]],
@@ -271,7 +271,7 @@
         "Owiń folią i schłódź w lodówce co najmniej 1 godzinę. Po nocy w lodówce smak jest pełniejszy.",
         `Rozwałkuj między dwoma arkuszami papieru na grubość ok. 3 mm. Wykrawaj prostokąty ok. 4 × 6 cm (wyjdzie ok. ${c.pcs} sztuk) i ułóż na blasze z papierem. Ponakłuwaj widelcem albo odciśnij wzór.`,
         "Piecz w 175°C 12–14 minut, aż brzegi będą ciemnozłote. Studź na kratce. Chrupiące stają się dopiero po ostygnięciu. Przechowuj w szczelnej puszce.",
-        "Krem jak Biscoff Creamy (słoik ok. 400 g, skład jak w oryginale: ok. 58% ciastek, olej, cukier): 230 g ostudzonych ciastek zmiel w blenderze na pył. Dodaj 120 g oleju rzepakowego, 50 g cukru pudru i szczyptę soli. Blenduj 5–8 minut z przerwami, aż masa będzie gładka i błyszcząca. Przełóż do wyparzonego słoika. Bez nabiału, więc postoi w szafce 2–3 tygodnie. Gęstnieje po schłodzeniu, a gdy jest za gęsty, dodaj łyżkę oleju."
+        "Krem jak Biscoff Creamy (słoik ok. 400 g, skład jak w oryginale: ok. 58% ciastek, olej, cukier): 230 g ostudzonych ciastek zmiel w blenderze na pył. Dodaj 120 g oleju rzepakowego, 50 g cukru pudru i szczyptę soli. Miksuj blenderem 5–8 minut z przerwami, aż masa będzie gładka i błyszcząca. Przełóż do wyparzonego słoika. Bez nabiału, więc postoi w szafce 2–3 tygodnie. Gęstnieje po schłodzeniu, a gdy jest za gęsty, dodaj łyżkę oleju."
       ] },
     { id: "faworki", name: "Chruściki (faworki)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
       basis: "flour", components: [["yolks", 28], ["sourCream", 38], ["meltedButter", 8], ["powderedSugar", 5], ["vinegarOrSpirit", 4], ["bakingPowder", 0.5], ["salt", 0.5]],
@@ -292,7 +292,7 @@
         `Dodaj zimne masło (${c.g("coldButter")}) w kostce i posiekaj nożem na kruszonkę.`,
         `Dodaj jajko (${c.g("eggs")}) i zimną wodę. Szybko zagnieć, owiń folią i schłódź 30 minut.`,
         "Rozwałkuj na 3–4 mm i wyłóż formę 26 cm. Nakłuj spód widelcem i schłódź jeszcze 15 minut.",
-        "Wyłóż spód papierem, obciąż suchą fasolą lub ryżem i piecz w 190°C 15 minut. Zdejmij obciążenie i piecz jeszcze 5–8 minut, do lekkiego zezłocenia.",
+        "Wyłóż spód papierem, obciąż suchą fasolą lub ryżem i piecz w 190°C 15 minut. Zdejmij obciążenie i piecz jeszcze 5–8 minut, do lekkiego zarumienienia.",
         "Na upieczony spód nakładaj nadzienie."
       ] },
     { id: "szarlotka", name: "Szarlotka (ciasto kruche pod jabłka)", category: "Ciasta, biszkopty i desery", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
@@ -317,7 +317,7 @@
         "Dodawaj po jednym żółtku, cały czas ubijając.",
         `Mąki (${c.flour}) przesiej z proszkiem i wmieszaj delikatnie szpatułką, w 3 partiach. Nie używaj miksera, bo piana opadnie.`,
         "Przelej do tortownicy 24 cm wyłożonej papierem tylko na dnie. Piecz w 170°C 30–35 minut. Przez pierwsze 20 minut nie otwieraj piekarnika.",
-        "Po wyjęciu upuść formę z wysokości ok. 30 cm na blat, wtedy biszkopt mniej opadnie. Studź w formie."
+        "Po wyjęciu upuść formę z wysokości ok. 30 cm na blat, wtedy biszkopt mniej opadnie. Studź w formie ok. 1 godziny, dopiero potem wyjmij."
       ] },
     { id: "lava_cake", masked: true, name: "Lava cake (fondant czekoladowy)", category: "Ciasta, biszkopty i desery", rheologyClass: "RHEO_FOAM_EMULSION_CAKE",
       basis: "flour", components: [["darkChocolate", 240], ["butter", 210], ["eggs", 240], ["sugar", 110], ["salt", 0.8]], target: { starch: [0, 40] },
@@ -530,9 +530,10 @@
       basis: "flour", components: [["hotWater", 78], ["butterOrOil", 5], ["eggs", 5], ["psy", 1.0], ["salt", 1.8]],
       unitWeight: 8, defaultCount: 70, unit: "uszko", bakeNote: "gotowanie 2 min od wypłynięcia", prefer: { tap: 0.12 },
       steps: c => [
+        "Najpierw farsz (grzyby muszą się namoczyć): 30 g suszonych grzybów zalej szklanką wrzątku i odstaw na 1 godzinę.",
+        "Ugotuj grzyby w tej samej wodzie przez 20 minut. Odcedź i posiekaj drobno. Wymieszaj z 1 cebulą zeszkloną na łyżce oleju, dopraw solą i pieprzem. Możesz dodać 100 g kapusty kiszonej. Wystudź.",
         `W misce wymieszaj mąki (${c.flour}), sól i psyllium.`,
         `Wlej gorącą wodę (${c.g("hotWater")}) z tłuszczem, wymieszaj łyżką, a gdy przestygnie, dodaj jajko i zagnieć gładkie ciasto. Przykryj i odstaw na 15 minut.`,
-        "Farsz: 30 g suszonych grzybów namocz i ugotuj, posiekaj drobno z 1 podsmażoną cebulą, dopraw solą i pieprzem. Możesz dodać 100 g kapusty kiszonej.",
         "Rozwałkuj cienko (ok. 1,5 mm) porcjami, resztę trzymaj pod miską. Wykrawaj kwadraty 4 × 4 cm.",
         `Na każdy kwadrat nałóż odrobinę farszu, złóż w trójkąt, zlep i połącz rogi. Wyjdzie ok. ${c.pcs} uszek.`,
         "Gotuj partiami we wrzątku z solą, 2 minuty od wypłynięcia. Wyjmuj łyżką cedzakową."
@@ -581,7 +582,7 @@
         `Twaróg (${c.g("quark")}) zmiel lub rozgnieć widelcem. Dodaj jajka (${c.g("eggs")}), cukier i szczyptę soli.`,
         `Wsyp mąki (${c.flour}) z proszkiem i wymieszaj. Ciasto ma się dać formować mokrymi dłońmi.`,
         `Uformuj ${c.pcs} placków po ok. ${c.pw} g, grubości 1,5 cm.`,
-        "Smaż na maśle lub oleju, na średnim ogniu, ok. 3 minuty z każdej strony, aż się zezłocą.",
+        "Smaż na maśle lub oleju, na średnim ogniu, ok. 3 minuty z każdej strony, aż się zarumienią.",
         "Podawaj ze śmietaną, owocami lub dżemem."
       ] },
     { id: "podplomyki", name: "Szybkie placki na jogurcie (bez drożdży, do gyrosa)", category: "Pizza i płaskie", rheologyClass: "RHEO_SCALDED_BOILED_DOUGH",
@@ -622,7 +623,7 @@
         `Mąki (${c.flour}) wymieszaj z proszkiem i solą. Dodaj zimne masło (${c.g("coldButter")}) i twaróg (${c.g("quark")}) i szybko zagnieć ciasto.`,
         "Owiń folią i schłódź co najmniej 1 godzinę (może być na noc).",
         `Rozwałkuj porcjami na papierze oprószonym mąką ryżową na grubość 3 mm, wykrawaj trójkąty. Na szerszy koniec połóż odrobinę dżemu i zwiń rogalik. Wyjdzie ok. ${c.pcs} sztuk.`,
-        "Piecz w 190°C 15–18 minut, aż lekko się zezłocą. Ciepłe posyp cukrem pudrem."
+        "Piecz w 190°C 15–18 minut, aż lekko się zarumienią. Ciepłe posyp cukrem pudrem."
       ] },
     { id: "krakersy", name: "Krakersy wytrawne (z ziołami)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
       basis: "flour", components: [["water", 42], ["oil", 25], ["bakingPowder", 1.0], ["salt", 2.0]],
@@ -631,7 +632,7 @@
         `Wymieszaj mąki (${c.flour}), sól, proszek i 1 łyżeczkę ziół (oregano, tymianek) lub sezamu.`,
         `Dodaj wodę (${c.g("water")}) i olej, zagnieć gładkie ciasto.`,
         "Rozwałkuj między arkuszami papieru do pieczenia bardzo cienko (2 mm). Zdejmij górny papier, potnij nożem lub radełkiem na kwadraty i nakłuj widelcem.",
-        "Posyp gruboziarnistą solą i piecz w 180°C 15–18 minut, aż brzegi się zezłocą. Studź na kratce – chrupią po wystygnięciu."
+        "Posyp gruboziarnistą solą i piecz w 180°C 15–18 minut, aż brzegi się zarumienią. Studź na kratce – chrupią po wystygnięciu."
       ] },
     { id: "murzynek", masked: true, name: "Murzynek (ciasto kakaowe)", category: "Ciasta, biszkopty i desery", rheologyClass: "RHEO_CHEM_LEAVENED_MUFFIN_CHOUX",
       basis: "flour", components: [["meltedButter", 70], ["sugar", 85], ["milk", 60], ["eggs", 70], ["cocoa", 18], ["bakingPowder", 3.0], ["bakingSoda", 0.5]],
@@ -657,11 +658,11 @@
       basis: "flour", components: [["eggs", 220], ["sugar", 100], ["bakingPowder", 1.0]], target: { starch: [45, 55] }, prefer: { szi: 0.45 },
       unitWeight: 520, defaultCount: 1, unit: "blacha 30 × 40 cm", bakeNote: "180°C, 10–12 min", sweet: true,
       steps: c => [
-        `Oddziel białka od żółtek (jajka razem ${c.g("eggs")}). Białka ubij ze szczyptą soli na sztywno, dodając stopniowo cukier. Wmiksuj po jednym żółtku.`,
+        `Oddziel białka od żółtek (jajka razem ${c.g("eggs")}). Białka ubij ze szczyptą soli na sztywno, dodając stopniowo cukier. Dodawaj po jednym żółtku, cały czas miksując.`,
         `Wsyp przesiane mąki (${c.flour}) z proszkiem i delikatnie wymieszaj łopatką.`,
         "Wylej na blachę wyłożoną papierem i wyrównaj. Piecz w 180°C 10–12 minut, aż będzie sprężysty.",
         "Od razu zwiń ciepły biszkopt razem z papierem lub w ściereczkę oprószoną cukrem pudrem i zostaw do wystygnięcia.",
-        "Rozwiń, posmaruj dżemem lub kremem i zwiń z powrotem. Schłódź przed krojeniem."
+        "Rozwiń, posmaruj dżemem lub kremem i zwiń z powrotem. Schłódź w lodówce co najmniej 1 godzinę, dopiero potem kroi się równo."
       ] },
     { id: "ciasto_jogurtowe", name: "Ciasto jogurtowe ze śliwkami lub owocami", category: "Ciasta, biszkopty i desery", rheologyClass: "RHEO_CHEM_LEAVENED_MUFFIN_CHOUX",
       basis: "flour", components: [["milkOrYogurt", 90], ["oil", 45], ["sugar", 70], ["eggs", 60], ["bakingPowder", 3.0], ["salt", 0.4]],
@@ -700,7 +701,7 @@
         "Formę wysmaruj masłem i posyp cukrem. Ułóż 400–500 g wiśni lub czereśni (mogą być z pestkami – tak jest tradycyjnie, ale uważaj przy jedzeniu).",
         `Jajka (${c.g("eggs")}) roztrzep z cukrem i solą. Dodaj mąki (${c.flour}), wymieszaj na gładko.`,
         `Wlej mleko (${c.g("milk")}) i roztopione masło, wymieszaj. Ciasto będzie rzadkie jak na naleśniki.`,
-        "Zalej owoce i piecz w 180°C 35–40 minut, aż wierzch się zezłoci, a środek przestanie się trząść.",
+        "Zalej owoce i piecz w 180°C 35–40 minut, aż wierzch się zarumieni, a środek przestanie się trząść.",
         "Podawaj lekko ciepłe, posypane cukrem pudrem."
       ] },
     { id: "crumble", name: "Crumble owocowe (kruszonka na owocach)", category: "Ciasta, biszkopty i desery", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
@@ -710,7 +711,7 @@
         "Pokrój ok. 1 kg owoców (jabłka, śliwki, rabarbar, jagody), wymieszaj z 2 łyżkami cukru i 1 łyżką skrobi ziemniaczanej i przełóż do naczynia żaroodpornego.",
         `Mąki (${c.flour}), cukier, cynamon i sól rozetrzyj palcami z zimnym masłem (${c.g("coldButter")}) na grube grudki. Możesz dodać garść płatków owsianych bezglutenowych lub posiekanych orzechów.`,
         "Posyp kruszonką owoce.",
-        "Piecz w 180°C 35–40 minut, aż owoce zaczną bulgotać, a kruszonka się zezłoci. Podawaj na ciepło, z lodami lub jogurtem."
+        "Piecz w 180°C 35–40 minut, aż owoce zaczną bulgotać, a kruszonka się zarumieni. Podawaj na ciepło, z lodami lub jogurtem."
       ] },
 
     // ===== v2.16 (19.11.2026): kuchnia włoska, kuchnie świata, francuskie, w kuchni, święta, przekąski, śniadania, bez piekarnika =====
@@ -752,7 +753,7 @@
         `Dodaj jajka (${c.g("eggs")}) i szybko zagnieć. Owiń folią i schłódź 30 minut.`,
         "2/3 ciasta rozwałkuj między papierem i wyłóż formę z brzegiem 2 cm. Nałóż 350 g gęstego dżemu (morelowy, wiśniowy).",
         "Z reszty ciasta wytnij paski i ułóż z nich kratkę na dżemie.",
-        "Piecz w 180°C 30–35 minut, aż kratka się zezłoci. Wystudź w formie – na ciepło łatwo pęka."
+        "Piecz w 180°C 30–35 minut, aż kratka się zarumieni. Wystudź w formie – na ciepło łatwo pęka."
       ] },
     { id: "torta_caprese", masked: true, name: "Torta caprese (czekoladowe z migdałami)", category: "Ciasta, torty i desery", rheologyClass: "RHEO_FOAM_EMULSION_CAKE",
       basis: "flour", components: [["darkChocolate", 100], ["softButter", 90], ["sugar", 75], ["eggs", 125], ["cocoa", 5]], prefer: { mig: 0.6 },
@@ -891,14 +892,14 @@
         `Mąki (${c.flour}) wymieszaj z cukrem pudrem, proszkiem i solą. Dodaj żółtka (${c.g("yolks")}), śmietanę, roztopione masło i spirytus lub ocet. Zagnieć gładkie ciasto i odstaw pod folią na 20 minut.`,
         "Rozwałkuj między papierem bardzo cienko (1–2 mm). Wykrawaj krążki w 3 rozmiarach (8, 6 i 4 cm), każdy krążek natnij 5 razy od brzegu w stronę środka.",
         `Złóż po jednym krążku z każdego rozmiaru (od największego), sklejając środek kroplą białka i mocno dociskając palcem. Wyjdzie ok. ${c.pcs} róż.`,
-        "Smaż w oleju rozgrzanym do 175°C, najpierw stroną z płatkami w dół, 1–2 minuty, aż płatki się rozchylą i zezłocą. Obróć na chwilę.",
+        "Smaż w oleju rozgrzanym do 175°C, najpierw stroną z płatkami w dół, 1–2 minuty, aż płatki się rozchylą i zarumienią. Obróć na chwilę.",
         "Odsącz, posyp cukrem pudrem, na środek nałóż konfiturę różaną lub żurawinę."
       ] },
     { id: "biszkopt_kakaowy", masked: true, name: "Biszkopt kakaowy (na tort urodzinowy)", category: "Ciasta, torty i desery", rheologyClass: "RHEO_FOAM_EMULSION_CAKE",
       basis: "flour", components: [["eggs", 200], ["sugar", 95], ["cocoa", 15], ["bakingPowder", 1.5]], target: { starch: [45, 55] }, prefer: { szi: 0.4 },
       unitWeight: 650, defaultCount: 1, unit: "tortownica 24 cm", bakeNote: "170°C, 30–35 min", sweet: true,
       steps: c => [
-        `Jajka (${c.g("eggs")}) mają mieć temperaturę pokojową. Oddziel białka od żółtek. Białka ubij ze szczyptą soli na sztywno, dodając stopniowo cukier. Wmiksuj po jednym żółtku.`,
+        `Jajka (${c.g("eggs")}) mają mieć temperaturę pokojową. Oddziel białka od żółtek. Białka ubij ze szczyptą soli na sztywno, dodając stopniowo cukier. Dodawaj po jednym żółtku, cały czas miksując.`,
         `Mąki (${c.flour}) przesiej z kakao i proszkiem. Wmieszaj delikatnie łopatką w 3 porcjach.`,
         "Przelej do tortownicy wyłożonej papierem tylko na dnie (boków nie smaruj). Piecz w 170°C 30–35 minut.",
         "Po upieczeniu upuść formę z wysokości 30 cm na blat (biszkopt mniej opadnie) i wystudź do góry dnem.",
