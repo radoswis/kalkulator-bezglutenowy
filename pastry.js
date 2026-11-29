@@ -44,6 +44,7 @@
   /** Etykiety i typy pozycji w tabeli. micro = zaokrąglanie do 0,5 g. */
   const COMPONENTS = {
     hotWater:      { label: "Woda gorąca (ok. 90°C)" },
+    milkpow:       { label: "Mleko w proszku (odtłuszczone)" },
     water:         { label: "Woda" },
     coldWater:     { label: "Zimna woda lub śmietana" },
     iceWater:      { label: "Lodowata woda gazowana" },
@@ -1232,6 +1233,13 @@
     if (calib.water) {
       const liq = comps.filter(([k]) => LIQUIDS.includes(k)).sort((a, z) => z[1] - a[1])[0];
       if (liq) comps = comps.map(([k, p]) => (k === liq[0] ? [k, Math.max(0, p + calib.water)] : [k, p]));
+    }
+    // Mleko w proszku (jeśli w spiżarni): tylko tam, gdzie pomaga (kruche: kolor), +1 g płynu na 1 g
+    const milkP = pantryIds.includes("milkpow") ? G.milkDose(bake, calib) : 0;
+    if (milkP > 0) {
+      comps.push(["milkpow", milkP]);
+      const liq = comps.filter(([k]) => LIQUIDS.includes(k)).sort((a, z) => z[1] - a[1])[0];
+      if (liq) comps = comps.map(([k, p]) => (k === liq[0] ? [k, p + milkP] : [k, p]));
     }
     const psyC = comps.find(([k]) => k === "psy"), liqSum = comps.filter(([k]) => LIQUIDS.includes(k)).reduce((a, [, p]) => a + p, 0);
     if (psyC && liqSum < psyC[1] * 10) warnings.push("Mało płynu na psyllium (potrzeba ok. 10 g płynu na 1 g łuski): ciasto może pękać.");

@@ -29,7 +29,8 @@
     bznalesn: N(0.6, 83, 3, 2, 2.1, 1.3), scharmehl: N(0.5, 84, 1.5, 4.7, 1), granouni: N(0.9, 80, 1, 0.6, 4.8),
     ocelio: N(1, 78, 1, 3.5, 4.1),       fbaprot: N(3, 60, 2, 5.4, 16, 1.4), dynia: N(14, 10, 2, 8, 48),
     kasztan: N(3.7, 70, 18, 8, 6.4),     ryzklei: N(1, 80, 0, 1, 6),
-    psy: N(0.6, 2, 0, 85, 2),            xan: N(0, 0, 0, 78, 0, 3)
+    psy: N(0.6, 2, 0, 85, 2),            milkpow: N(1, 52, 52, 0, 35, 1.3), // mleko w proszku odtłuszczone (USDA)
+               xan: N(0, 0, 0, 78, 0, 3)
   };
 
   // ---------- Pozostałe składniki receptur ----------

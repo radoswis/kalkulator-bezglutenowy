@@ -653,7 +653,7 @@ function simHtml(id,fam){const v=SIMILAR[id];if(!v)return"";const [p,n]=v;
   (fam==="yeast"?`<div>Najlepsze w dniu pieczenia; następnego dnia odśwież w piekarniku (bezglutenowe szybciej czerstwieje).</div>`:"")}
 function calc(){syncTex();
  const bakeId=$("bake").value,b=BAKES.find(x=>x.id===bakeId);qtyLabels(b);
- const cb=calFor(b.id);const op=GFEngine.ovenPlan&&b.family==="yeast"?GFEngine.ovenPlan(b,cb):null;if(op)b.bakeNote=gorNote(op.note,b);
+ const cb=calFor(b.id);const mk=sel.has("milkpow")&&GFEngine.milkDose?GFEngine.milkDose(b,cb):0;const op=GFEngine.ovenPlan&&b.family==="yeast"?GFEngine.ovenPlan(b,mk?Object.assign({},cb,{milkSugar:mk*0.5}):cb):null;if(op)b.bakeNote=gorNote(op.note,b);
  $("simInfo").innerHTML=simHtml(b.id,b.family);
  $("bakeInfo").textContent=`Rodzaj: ${CLS[b.rheologyClass].label} · Domyślnie ${b.defaultCount} × ${b.unitWeight} g (${b.unit}) · ${b.bakeNote}`;
  const AW=b.anchor?(mode==="pcs"?(+$("count").value||0)*b.anchor.per:(+$("grams").value||0)):0;
@@ -692,7 +692,7 @@ function calc(){syncTex();
  // guma ksantanowa źle znosi odgazowanie i drugie formowanie (King Arthur Baking; Foods 2024, 13, 1691)
  const xan=two&&(r.blend||[]).some(x=>/ksantan/i.test(x.ingredient.composition||""));
  const s1=hasPsy?`Do dużej miski wlej ${wMain} g ${wTxt}. Rozkrusz w niej drożdże i wymieszaj, aż się rozpuszczą. Wsyp psyllium (najlepiej jasną łuskę – ciemna barwi ciasto) i wymieszaj. Odczekaj 5 minut, aż zrobi się gęsta galaretka.`:`Do dużej miski wlej ${wMain} g ${wTxt} i rozkrusz w niej drożdże${hasXan?", potem wmieszaj gumę ksantanową":""}.`;
- const add2=[...(tz?["zaparzkę"]:[]),"mąki"+(tz?" (bez odsypanej porcji)":""),"sól",...(b.sugar?["cukier"]:[]),...(b.fat?[b.fatWord||(b.sweet?"roztopione masło":"oliwę")]:[]),...(hasEggs?["roztrzepane jajka"]:[])];
+ const add2=[...(tz?["zaparzkę"]:[]),"mąki"+(tz?" (bez odsypanej porcji)":""),"sól",...(b.sugar?["cukier"]:[]),...(r.lines.some(l=>l.key==="milkpow")?["mleko w proszku"]:[]),...(b.fat?[b.fatWord||(b.sweet?"roztopione masło":"oliwę")]:[]),...(hasEggs?["roztrzepane jajka"]:[])];
  const s2=`Dodaj ${add2.slice(0,-1).join(", ")} i ${add2[add2.length-1]}. Wyrabiaj ręką lub mikserem 3–4 minuty, aż ciasto będzie gładkie. Będzie bardziej klejące niż pszenne – tak ma być.`
   +(pour?"":two?` Przykryj miskę i zostaw w ciepłym miejscu na ${rise}, aż ciasto wyraźnie urośnie (pierwsze wyrastanie). Potem wyłóż je na blat i krótko zagnieć, żeby wypuścić powietrze.`+(xan?" Ta mieszanka ma gumę ksantanową – po odgazowaniu rośnie słabiej, więc zagniataj bardzo krótko i delikatnie. Jeśli wyjdzie płaskie, wybierz jedno wyrastanie.":""):" Przykryj miskę i odstaw ciasto na 15–20 minut, żeby psyllium i mąki dobrze związały wodę (to nie jest wyrastanie). Potem ciasto mniej się klei, lepiej formuje i nie pęka.");
  // forma „kogo? co?” jednostki do zdania „uformuj …”
@@ -754,7 +754,7 @@ const FBI={
  gum:["Gumowate, ciągnie się",{tex:{chew:-0.1,soft:0.05}}],crumbly:["Rozsypuje się",{tex:{chew:0.1,short:-0.1},psy:10}],
  flat:["Za mało wyrosło",{yeast:10,proof:15,water:-1}],over:["Przerosło, opadło",{yeast:-10,proof:-15}],
  sticky:["Kleiło się do rąk",{water:-1.5}],crack:["Pękało, rwało się przy formowaniu",{water:2,psy:10}],
- pale:["Blady wierzch",{temp:10}],dark:["Za ciemne, przypalone",{temp:-10,time:10}],raw:["Niedopieczony środek",{time:10}],
+ pale:["Blady wierzch",{temp:10,milk:1}],dark:["Za ciemne, przypalone",{temp:-10,time:10,milk:-1}],raw:["Niedopieczony środek",{time:10}],
  hardcrust:["Za twarda skórka",{time:-8}],stale:["Czerstwe następnego dnia",{water:1.5,tex:{soft:0.05}}],
  soggy:["Miękki, blady spód",{temp:10,time:5}],flatbread:["Placki twarde, nie wydęły się",{water:2,temp:10}],
  butter:["Masło wyciekło przy pieczeniu",{proof:10}],
@@ -792,7 +792,7 @@ function fbItems(b){const c=b.rheologyClass||"",id=b.id,dev=curDev,L=[];const ad
  const dv=fried?["oily","rawin","fdark"]:dev==="air"||dev==="opti"?(L.some(x=>/_dry$|^fo_dry/.test(x))?["outraw"]:["outraw","dried"]):[];dv.forEach(x=>{const j=L.indexOf(x);if(j>=0)L.splice(j,1)});L.splice(3,0,...dv);
  if(!b.sweet)add("bland","salty");add("flour","grit");if(b.family!=="yeast"&&!fried&&!/CURD_POTATO|SCALDED|BATTER/.test(c))add("stale");
  return L}
-const CAP={water:10,yeast:30,temp:30,time:40,taste:3,psy:30,salt:30,proof:40},TEX_CAP={chew:0.3,soft:0.3,short:0.3,grit:3};
+const CAP={water:10,yeast:30,temp:30,time:40,taste:3,psy:30,salt:30,proof:40,milk:2},TEX_CAP={chew:0.3,soft:0.3,short:0.3,grit:3};
 let fbSel=new Set(),fbStars=0,fbMore=false;
 const FB_OLD={suche:"Za suche",kleiste:"Kleiste",plaskie:"Płaskie",przypieczone:"Za mocno przypieczone",niedopieczone:"Niedopieczone",smak:"Smak nie jak pszenny",idealne:"Wyszło idealnie"};
 const DEV_ADJ=()=>["air","opti","fry"].includes(curDev)?curDev:"oven";
@@ -856,8 +856,11 @@ function withPreheat(st){const dev=(()=>{try{return curDev}catch(e){return "uni"
  const i=st.findIndex(x=>/\bpiecz\w*\s+(?:w\s+)?(\d{3})°C|\bpiecz\w*\s+(?:w\s+)?temp/i.test(x));if(i<0||st.slice(0,i+1).some(x=>/nagrzej|rozgrzej piekarnik|włącz piekarnik|nagrzanego piekarnika|nagrzanym piekarniku/i.test(x)))return st;
  const T=(st[i].match(/(\d{3})°C/)||[])[1];if(!T)return st;const j=i>0&&!findTimes(st[i-1]).length?i-1:i;
  return [...st.slice(0,j),`Włącz piekarnik na ${T}°C (grzanie góra–dół, bez termoobiegu), żeby zdążył się nagrzać. Nagrzewanie trwa ok. 15 minut – w tym czasie przygotuj resztę.`,...st.slice(j)]}
+// Mleko w proszku w przepisach bez drożdży: dopisz je do pierwszego kroku z mąkami
+function withMilk(st,r){const l=(r.lines||[]).find(x=>x.key==="milkpow");if(!l)return st;const i=st.findIndex(x=>/mąk/i.test(x));if(i<0)return st;
+ return st.map((x,k)=>k===i?x+` Razem z mąkami wsyp mleko w proszku (${l.grams} g).`:x)}
 function renderPastry(r,b,D){
- r=Object.assign({},r,{steps:withPreheat(r.steps)});
+ r=Object.assign({},r,{steps:withMilk(withPreheat(r.steps),r)});
  cur={id:b.id,title:b.name,steps:r.steps,lines:r.lines,pcs:pcsOf(b,D)};
  const p=r.profile,t=p.target;
  const rows=r.lines.map(l=>`<tr data-ing="${l.label}"${l.sub?' class="sub"':""}><td>${l.label}</td><td class="p">${l.pct.toFixed(1)}%</td><td class="g">${fmt(l.grams)} g</td></tr>`).join("");

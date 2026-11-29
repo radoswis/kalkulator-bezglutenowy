@@ -93,6 +93,9 @@
     { id: "ryzklei", idealExclude: true, name: "Z ryżu kleistego (słodkiego)", brands: "Cook brand", role: "wholegrain_structure", flavorProfile: "neutral", macros: M(6, 1, 80, 1, 0.5), wac_cold: 0.85, wac_hot: 4.0, maxShare: 0.2, starchLike: 0.5,
       composition: "100% ryż kleisty; wartości typowe dla tej mąki (do sprawdzenia z etykietą)" },
     { id: "psy",   name: "Psyllium (łuska babki jajowatej / płesznik)", role: "hydrocolloid", flavorProfile: "neutral", macros: M(2, 85, 0, 0.6, 3), wac_cold: 14.5, wac_hot: 16 },
+    // Dodatek (nie mąka – rola „hydrocolloid” wyklucza go z solvera). Białka mleka + laktoza: rumiana skórka, miększy i wolniej czerstwiejący miękisz.
+    // Źródła: przegląd Hans Pub 2026 (WPC 5–9%), Krupa-Kozak i in. 2013 (białka mleczne w pieczywie BG); Schober i in. 2005 – za dużo obniża chleb z sorgo, więc dawki ostrożne.
+    { id: "milkpow", name: "Mleko w proszku odtłuszczone", role: "hydrocolloid", flavorProfile: "neutral", macros: M(35, 0, 0, 1, 8), wac_cold: 1, wac_hot: 1 },
     { id: "xan",   name: "Guma ksantanowa",       role: "hydrocolloid",         flavorProfile: "neutral",    macros: M(0, 0, 0, 0, 7),       wac_cold: 10, wac_hot: 10 }
   ];
 
@@ -325,6 +328,19 @@
   const round5 = x => Math.round(x / 5) * 5;
 
   /** Ile stopni obniżyć, bo cukier, jajka i tłuszcz przyspieszają rumienienie (reakcja Maillarda, karmelizacja). @param {Bake} b */
+  /** Dawka mleka w proszku (% od masy mąk) dobrana do przepisu; calib.milk = korekta z ocen (pkt %). @param {any} b */
+  function milkDose(b, calib = {}) {
+    let base;
+    if (b.milkPct != null) base = b.milkPct;
+    else if (b.family === "pastry" || PASTRY_LIKE(b)) base = /SHORTCRUST/.test(b.rheologyClass || "") ? 3 : 0;
+    else {
+      const fried = /smaż|olej|frytk/i.test(b.bakeNote || "") || /paczk|langosz|bombolon|oponk|panzerotti|donut/.test(b.id);
+      const hot = /pizza|pinsa|focaccia|pita|naan|calzone|pizzerinki|cebularze|piadina|english_muffin/.test(b.id);
+      base = fried ? 0 : hot ? 1.5 : b.rheologyClass === "RHEO_ENRICHED_BRIOCHE_FRIED" ? 3 : 4;
+    }
+    return base > 0 ? Math.max(0, Math.min(6, base + (calib.milk || 0))) : 0;
+  }
+  const PASTRY_LIKE = b => !!b.components;
   function browningDrop(b) {
     const score = b.sugar + 0.4 * b.eggs + 0.3 * b.fat;
     return score < 5 ? 0 : score < 15 ? 10 : score < 25 ? 15 : 20;
@@ -341,7 +357,8 @@
     if (mode === "pan") return { note: "sucha, mocno rozgrzana patelnia, ok. 2 min na stronę", doneness: "Gotowe, gdy placek jest nadmuchany i ma brązowe plamki z obu stron." };
     if (mode === "griddle") return { note: `sucha patelnia na małym ogniu, pod przykryciem, ${m0}–${m1} min z każdej strony (bezglutenowe potrzebują dłużej niż pszenne)`, doneness: "Gotowe, gdy oba boki są złote, a boki bułeczki sprężyste po naciśnięciu. Najpewniej: w środku 96°C. Jeśli z zewnątrz są gotowe, a w środku wilgotne, dopiecz 8–10 min w piekarniku w 180°C. Przed podaniem rozdziel widelcem na pół i opiecz w tosterze." };
     if (mode === "stone") return { note: `jak najwyższa temperatura piekarnika (${t0 >= 300 ? "250–300" : t0}°C), najlepiej na rozgrzanym kamieniu lub odwróconej blasze, ${m0}–${m1} min`, doneness: "Gotowe, gdy brzegi są wyrośnięte i lekko przypieczone, a spód twardy i rumiany." };
-    const drop = browningDrop(b) + (mode === "filled" ? 10 : 0);
+    // laktoza z mleka w proszku rumieni jak cukier: ok. 5°C mniej przy 4% (calib.milkSugar = ok. połowa dawki mleka)
+    const drop = browningDrop(b) + (mode === "filled" ? 10 : 0) + Math.round(((calib.milkSugar || 0) * 2.5) / 5) * 5;
     const t = Math.max(MIN_OVEN_TEMP, round5(t0 - drop + cT));
     const realDrop = Math.max(0, t0 - t - cT);
     const k = GF_TIME_FACTOR * (1 + 0.05 * (realDrop / 5)) * cK; // dłużej o ok. 5% na każde 5°C mniej, plus korekta użytkownika
@@ -679,13 +696,16 @@
     // D. Bilans wody: jajka to 75% wody
     const E = bake.eggs / 100;
     let wAddFrac = hEff / 100 - E * EGG_WATER;
+    // Mleko w proszku (jeśli jest w spiżarni): dawka wg przepisu, +1 g wody na 1 g proszku
+    const milk = pantryIds.includes("milkpow") ? milkDose(bake, calib) / 100 : 0;
+    wAddFrac += milk;
     if (wAddFrac < 0) { warnings.push("Jajka wnoszą więcej wody niż potrzeba: zmniejsz ilość jajek."); wAddFrac = 0; }
     // Żel psyllium potrzebuje min. 10 części wody na 1 część łuski (The Loopy Whisk)
     if (psy > 0 && (wAddFrac + E * EGG_WATER) * 100 < psy * 10) warnings.push("Mało płynu na psyllium (potrzeba ok. 10 g wody na 1 g łuski): ciasto może być sztywne i pękać. Jeśli tak wyjdzie, zaznacz w „Jak wyszło?” „Pękało”.");
     const FRESH_PER_DRY = 3;
     const mixSalt = sol.blend.reduce((t, [i, x]) => t + (i.saltPct || 0) * x, 0);
     const frac = { psy: psy / 100, xan: xan / 100, salt: Math.max(0, bake.salt * (1 + (calib.salt || 0) / 100) - mixSalt) / 100, yeast: yeastEff * FRESH_PER_DRY / 100 /* drożdże świeże (priorytet) */, fat: bake.fat / 100, sugar: bake.sugar / 100 };
-    const sumFrac = 1 + wAddFrac + E + frac.psy + frac.xan + frac.salt + frac.yeast + frac.fat + frac.sugar;
+    const sumFrac = 1 + wAddFrac + E + frac.psy + frac.xan + frac.salt + frac.yeast + frac.fat + frac.sugar + milk;
     const flour = doughWeight / sumFrac;
 
     // Zaokrąglenia: mikroskładniki < 10 g do 0,5 g, reszta do 1 g; woda domyka bilans masy
@@ -702,6 +722,7 @@
     add("yeast", "Drożdże świeże", frac.yeast);
     add("fat", bake.fatLabel || (bake.sweet ? "Masło" : "Oliwa / masło"), frac.fat);
     add("sugar", "Cukier", frac.sugar);
+    add("milkpow", "Mleko w proszku (odtłuszczone)", milk);
     const others = lines.filter(l => !l.sub && l.key !== "flour").reduce((s, l) => s + l.grams, 0) + flourTotal;
     const water = Math.max(0, round1(doughWeight - others));
     lines.splice(1 + flourLines.length, 0, { key: "water", label: "Woda do dolania", grams: water, pct: (water / flour) * 100 });
@@ -745,7 +766,7 @@
     return out;
   }
 
-  const GFEngine = { hasBinder, binderShareOf, PSY_POWDER, setTexAdj, texAdjOf, textureOf, textureCost, textureMatch, flavorOf, tasteOf, tasteWeight, ovenPlan, INGREDIENT_MATRIX, RHEOLOGY_CLASSES, BAKES, solveFlourBlend, calculateLaboratoryFormulation, validateDefaultBatches, defaultDough, profileOf };
+  const GFEngine = { hasBinder, binderShareOf, PSY_POWDER, setTexAdj, texAdjOf, textureOf, textureCost, textureMatch, flavorOf, tasteOf, tasteWeight, ovenPlan, milkDose, INGREDIENT_MATRIX, RHEOLOGY_CLASSES, BAKES, solveFlourBlend, calculateLaboratoryFormulation, validateDefaultBatches, defaultDough, profileOf };
   if (typeof module !== "undefined" && module.exports) module.exports = GFEngine;
   global.GFEngine = GFEngine;
 })(typeof window !== "undefined" ? window : globalThis);

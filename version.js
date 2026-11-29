@@ -1,6 +1,8 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.35.0", d: "29.11.2026", t: ["Nowy dodatek w spiżarni: mleko w proszku odtłuszczone. Zaznacz je, a przepisy same dobiorą ilość: chleby i bułki 4%, słodkie drożdżowe 3%, pizza i placki 1,5%, kruche 3%; smażone, biszkopty i ciasta lane – bez mleka.",
+    "Z mlekiem w proszku skórka ładniej się rumieni, a miękisz jest miększy i wolniej czerstwieje. Aplikacja dodaje tyle samo wody co mleka i obniża temperaturę o ok. 5°C. Ocena „Blady wierzch” zwiększa, a „Za ciemne” zmniejsza dawkę."] },
   { v: "2.34.0", d: "29.11.2026", t: ["Przegląd kroków wszystkich 140 przepisów: w ok. 40 ciastach i ciastkach doszedł krok „Włącz piekarnik” we właściwym momencie (z minutnikiem 15 min).",
     "Croissanty i rogale świętomarcińskie: długie składanie rozbite na krótkie kroki z minutnikami; wyrastanie w temperaturze pokojowej podane od razu, nie po fakcie.",
     "Uszka: grzyby moczysz na samym początku (1 godzina), nie w środku przepisu. Chleb z ziarnami: siemię namaczasz na starcie.",
