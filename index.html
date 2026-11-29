@@ -1278,15 +1278,17 @@ const GOR_MULTI=new Set("pierniczki kruche_ciastka cookies biscoff krakersy lama
 const NO_OVEN=/smaż|patelni|^gotowanie|na parze|gofrownic|rondel|^olej/i;
 const isGor=()=>curDev==="gorenje";
 function gorMode(b){return NO_OVEN.test(b.bakeNote||"")?null:GOR[GOR_ID[b.id]||"gd"]}
+// Tryb z wybranym wariantem pary (prefs.gorSteam): „para” = woda w głębokiej blasze na 2. poziomie, wypiek na 3.; „bez” = bez pary
+function gorModeV(b){const m=gorMode(b);if(!m||!m.steam)return m;return prefs.gorSteam==="bez"?Object.assign({},m,{name:m.name.replace(" + para",""),steam:0}):Object.assign({},m,{lvl:"3. poziom"})}
 // Tekst kroków drożdżowych (ovenPlan) w wersji pod Gorenje
 function gorNote(note,b){if(curDev==="air"&&!b.device&&devFit(b,"air").ok!=="no"){const T=tOf(note),mm=minOf(note);return `frytkownica beztłuszczowa Xiaomi, tryb ręczny ${Math.min(200,T?T-20:180)}°C${mm?`, ok. ${Math.round(mm[0]*.7)}–${Math.round(mm[1]*.7)} min`:""} (sprawdzaj wcześniej)`}
- if(!isGor())return note;const m=gorMode(b);if(!m)return note;
- let n=note.replace(/, góra–dół bez termoobiegu/,"").replace(/środkowa półka/,m.lvl).replace(/, z parą przez pierwsze 10 min \(naczynie z wrzątkiem na dnie piekarnika\)/,"").replace(/, z parą na początku/,"");
- return `tryb „${m.name}”, ${n}`}
+ if(!isGor())return note;const m=gorModeV(b);if(!m)return note;
+ const where=`blacha na ${m.lvl.replace(/poziom$/,"poziomie")}${m.steam?" (woda w głębokiej blasze pod spodem, na 2. poziomie)":""}`;
+ let n=note.replace(/, góra–dół bez termoobiegu/,"").replace(/środkowa półka/,where).replace(/, z parą przez pierwsze 10 min \(naczynie z wrzątkiem na dnie piekarnika\)/,"").replace(/, z parą na początku/,"");
+ return `piecz w trybie „${m.name}”, ${n}`}
 function gorCard(b){if(!isGor())return "";let m=gorMode(b);
  // Pieczywo z parą: dwa warianty do wyboru (wspólne dla domu): „para” = głęboka blacha-szuflada z wodą na 2. poziomie, bułki na 3.; „bez” = bez pary, 2. poziom
- const canSteam=m&&m.steam,noSteam=canSteam&&prefs.gorSteam==="bez";
- if(canSteam)m=noSteam?Object.assign({},m,{name:m.name.replace(" + para",""),steam:0}):Object.assign({},m,{lvl:"3. poziom"});
+ const canSteam=m&&m.steam,noSteam=canSteam&&prefs.gorSteam==="bez";m=gorModeV(b);
  const seg=canSteam?`<div class="seg" role="group" aria-label="Para"><button type="button" data-gsteam="para" aria-pressed="${!noSteam}">Pieczenie z parą</button><button type="button" data-gsteam="bez" aria-pressed="${noSteam}">Pieczenie bez pary</button></div>`:"";
  if(!m)return `<div class="ovencard"><div><b>Gorenje</b><span>Ten przepis nie używa piekarnika (patelnia, garnek, gofrownica lub para).</span></div></div>`;
  const hot=GOR_HOT[b.id],T=tOf(b.bakeNote),lv=parseInt(m.lvl)||2;
