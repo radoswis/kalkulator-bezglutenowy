@@ -636,7 +636,7 @@ const SIMILAR={focaccia:[85],pizza_blacha:[85],pizza_patelnia:[85],langosz:[88],
  tempura:[95,"często chrupie lepiej niż pszenna"],pancakes:[93],gofry:[93],nalesniki:[90],racuchy:[85],
  // v2.15 – szacunek jak wyżej
  chleb_ziarnisty:[85,"ziarna maskują różnicę w miąższu"],chleb_owsiany:[82],bulki_ziarniste:[80],cebularze:[85],pide:[80,"mniej sprężyste, najlepsze na ciepło"],bulki_czosnkowe:[85],
- szneki:[83],jagodzianki:[83],strucla_makowa:[78,"ciasto łatwiej pęka przy zwijaniu – zwijaj na papierze"],rogaliki_drozdzowe:[80],pampuchy:[80,"mniej puszyste i sprężyste, jedz od razu"],
+ szneki:[83],jagodzianki:[83],drozdzowki_budyn:[83],strucla_makowa:[78,"ciasto łatwiej pęka przy zwijaniu – zwijaj na papierze"],rogaliki_drozdzowe:[80],pampuchy:[80,"mniej puszyste i sprężyste, jedz od razu"],
  uszka:[75,"ciasto mniej elastyczne – zlepiaj od razu"],placki_ziemniaczane:[98],knedle:[95],kluski_kladzione:[93],bliny:[95],placki_twarogowe:[96],podplomyki:[80,"mniej giętkie na zimno – zawijaj na ciepło"],
  mazurek:[95],tartaletki:[94],rogaliki_serowe:[90,"bardziej kruche niż listkowane"],krakersy:[95],murzynek:[95],piernik:[96],rolada:[88,"ostrożnie przy zwijaniu – zwijaj na ciepło"],
  ciasto_jogurtowe:[94],biszkopty_tiramisu:[90],paczki_serowe:[90],clafoutis:[97],crumble:[98],
@@ -689,10 +689,12 @@ function calc(){syncTex();
  const s0=tz?`Najpierw zaparzka (dzięki niej miąższ jest miększy i dłużej świeży): z odważonej porcji „${fl.label.replace(/^\s*[–-]\s*/,"")}” odsyp ${tzF} g, a z wody do dolania odlej ${tzW} g. Wymieszaj w rondelku na gładko i podgrzewaj na małym ogniu, cały czas mieszając, 1–2 minuty, aż zgęstnieje jak budyń. Przełóż do miski i ostudź do letniej (ok. 10 minut).`:"";
  const pr=1+((calib[b.id]&&calib[b.id].proof)||0)/100,rise=`${Math.round(45*pr)}–${Math.round(60*pr)} minut`,rise2=`${Math.round(35*pr)}–${Math.round(45*pr)} minut`;
  const two=!pour&&!cold&&prefs.rise2&&r.binderShare<0.5;
+ // guma ksantanowa źle znosi odgazowanie i drugie formowanie (King Arthur Baking; Foods 2024, 13, 1691)
+ const xan=two&&(r.blend||[]).some(x=>/ksantan/i.test(x.ingredient.composition||""));
  const s1=hasPsy?`Do dużej miski wlej ${wMain} g ${wTxt}. Rozkrusz w niej drożdże i wymieszaj, aż się rozpuszczą. Wsyp psyllium (najlepiej jasną łuskę – ciemna barwi ciasto) i wymieszaj. Odczekaj 5 minut, aż zrobi się gęsta galaretka.`:`Do dużej miski wlej ${wMain} g ${wTxt} i rozkrusz w niej drożdże${hasXan?", potem wmieszaj gumę ksantanową":""}.`;
  const add2=[...(tz?["zaparzkę"]:[]),"mąki"+(tz?" (bez odsypanej porcji)":""),"sól",...(b.sugar?["cukier"]:[]),...(b.fat?[b.fatWord||(b.sweet?"roztopione masło":"oliwę")]:[]),...(hasEggs?["roztrzepane jajka"]:[])];
  const s2=`Dodaj ${add2.slice(0,-1).join(", ")} i ${add2[add2.length-1]}. Wyrabiaj ręką lub mikserem 3–4 minuty, aż ciasto będzie gładkie. Będzie bardziej klejące niż pszenne – tak ma być.`
-  +(pour?"":two?` Przykryj miskę i zostaw w ciepłym miejscu na ${rise}, aż ciasto wyraźnie urośnie (pierwsze wyrastanie). Potem wyłóż je na blat i krótko zagnieć, żeby wypuścić powietrze.`:" Przykryj miskę i odstaw ciasto na 15–20 minut, żeby psyllium i mąki dobrze związały wodę (to nie jest wyrastanie). Potem ciasto mniej się klei, lepiej formuje i nie pęka.");
+  +(pour?"":two?` Przykryj miskę i zostaw w ciepłym miejscu na ${rise}, aż ciasto wyraźnie urośnie (pierwsze wyrastanie). Potem wyłóż je na blat i krótko zagnieć, żeby wypuścić powietrze.`+(xan?" Ta mieszanka ma gumę ksantanową – po odgazowaniu rośnie słabiej, więc zagniataj bardzo krótko i delikatnie. Jeśli wyjdzie płaskie, wybierz jedno wyrastanie.":""):" Przykryj miskę i odstaw ciasto na 15–20 minut, żeby psyllium i mąki dobrze związały wodę (to nie jest wyrastanie). Potem ciasto mniej się klei, lepiej formuje i nie pęka.");
  // forma „kogo? co?” jednostki do zdania „uformuj …”
  const UNIT_ACC={bułka:"bułkę",pizza:"pizzę",placek:"placek",bajgiel:"bajgla",precel:"precla",paluch:"palucha",chałka:"chałkę",babka:"babkę",drożdżówka:"drożdżówkę",cynamonka:"cynamonkę",pączek:"pączka",bombolone:"bombolone",bochenek:"bochenek",bagietka:"bagietkę"};
  const kaw=`${pcs} ${plural(pcs,"kawałek","kawałki","kawałków")} po około ${pw} g`,acc=UNIT_ACC[b.unit]||b.unit;
@@ -706,7 +708,7 @@ function calc(){syncTex();
   cold?"Przykryj formę szczelnie folią i wstaw do lodówki na 8–14 godzin (najlepiej na noc). Rano wyjmij i zostaw w ciepłym miejscu na 30–60 minut, aż wyraźnie urośnie. Po około 30 minutach włącz piekarnik (licząc od wyjęcia z lodówki), żeby zdążył się nagrzać.":`Przykryj ściereczką i zostaw w formie w ciepłym miejscu na ${rise}, aż wyraźnie urośnie. Po około 30 minutach włącz piekarnik, żeby zdążył się nagrzać.`,
   `Na koniec: ${b.bakeNote}.`,
   ...(b.doneness?[`Czy już upieczone? ${b.doneness}`]:[])]
- :[...(s0?[s0]:[]),s1,s2,
+ :[...(b.prepStep?[b.prepStep({pcs,pw})]:[]),...(s0?[s0]:[]),s1,s2,
   b.shapeStep?b.shapeStep({pcs,pw,dev:(()=>{try{return curDev}catch(e){return "uni"}})()}):`${two?"Teraz":"Od razu, bez wyrastania w misce,"} ${shape}. Zwilż dłonie wodą – wtedy ciasto nie będzie się kleić do rąk. ${pcs>1?"Ułóż je":"Połóż"} na blasze wyłożonej papierem do pieczenia.`,
   cold?`Przykryj ${pcs>1?"je szczelnie folią, żeby nie obeschły":"ciasto szczelnie folią, żeby nie obeschło"}, i wstaw do lodówki na 8–14 godzin (najlepiej na noc). Rano wyjmij i zostaw w ciepłym miejscu na 30–60 minut, aż wyraźnie ${pcs>1?"urosną":"urośnie"}.`+(/smaż|patelni/i.test(b.bakeNote)?" W tym czasie przygotuj olej lub patelnię.":" Po około 30 minutach włącz piekarnik (licząc od wyjęcia z lodówki), żeby zdążył się nagrzać."):`Przykryj ${pcs>1?"je ściereczką lub folią, żeby nie obeschły":"ciasto ściereczką lub folią, żeby nie obeschło"}, i odstaw w ciepłe miejsce na ${two?rise2:rise}, aż wyraźnie ${pcs>1?"urosną":"urośnie"}${two?" (drugie wyrastanie)":""}.`+(/smaż|patelni/i.test(b.bakeNote)?" W tym czasie przygotuj olej lub patelnię.":" Po około 30 minutach włącz piekarnik, żeby zdążył się nagrzać."),
   ...(b.preBake?[b.preBake]:[]),
@@ -756,6 +758,8 @@ const FBI={
  hardcrust:["Za twarda skórka",{time:-8}],stale:["Czerstwe następnego dnia",{water:1.5,tex:{soft:0.05}}],
  soggy:["Miękki, blady spód",{temp:10,time:5}],flatbread:["Placki twarde, nie wydęły się",{water:2,temp:10}],
  butter:["Masło wyciekło przy pieczeniu",{proof:10}],
+ // więcej psyllium = bardziej czerwony miękisz (Foods 2024, 13, 1691); to reakcja łuski, bezpieczna
+ purple:["Fioletowy lub różowy miękisz (bezpieczne – to psyllium)",{psy:-10}],
  bland:["Mdłe, za mało soli",{salt:15}],salty:["Za słone",{salt:-15}],flour:["Czuć posmak mąki",{taste:1}],grit:["Piasek w zębach",{tex:{grit:1}}],
  sh_crumb:["Kruszy się, rozpada",{water:2,psy:10,tex:{short:-0.1}}],sh_hard:["Twarde, zbite",{water:-1,tex:{short:0.1}}],
  sh_spread:["Rozlało się w piekarniku",{water:-2}],sh_tear:["Rwało się przy wałkowaniu",{water:2}],sh_stick:["Kleiło się przy wałkowaniu",{water:-1.5}],
@@ -778,7 +782,7 @@ function fbItems(b){const c=b.rheologyClass||"",id=b.id,dev=curDev,L=[];const ad
  const fried=dev==="fry"||b.device==="fry"||/paczk|bombolon|oponk|faworki|roze_|churros|panzerotti|langosz|tempura|krazki|w_ciescie/.test(id);
  if(b.family==="yeast"){add("mid_dry","mid_wet","flat","over","sticky");
   if(/pizza|pinsa|focaccia|langosz|pizzerinki/.test(id))add("soggy");if(/pita|naan|placki|podplomyk|bao/.test(id))add("flatbread");
-  if(b.laminate)add("butter");add("gum","crack");if(!fried)add("pale","dark","raw","hardcrust");add("stale")}
+  if(b.laminate)add("butter");add("gum","crack");if(!fried)add("pale","dark","raw","hardcrust");add("stale","purple")}
  else if(/SHORTCRUST/.test(c))add("sh_crumb","sh_hard","sh_spread","sh_tear","sh_stick","pale","dark","raw");
  else if(/FOAM/.test(c))add("fo_sink","fo_dry","fo_dense",/rolad/.test(id)?"fo_roll":"gum","pale","dark","raw");
  else if(/SCALDED/.test(c))FB_BOIL.test(id)?add("sc_tear","sticky","sc_boil","sc_hard","gum"):add("sc_wrap","sc_stiff","sticky","crumbly","pale","dark");
@@ -879,7 +883,9 @@ $("addBtn").onclick=()=>{const n=$("nName").value.trim();if(!n){$("nEst").textCo
  const f={id:"own"+Date.now(),name:n,custom:true,flavorProfile:"neutral",role:t==="skrobia"?"pure_starch":t==="mix"?"commercial_base":"wholegrain_structure",
   macros:{protein:P,fiber:F,starch:t==="skrobia"?85:65,fat:2,ash:1},wac_cold:est(t,P,F),wac_hot:t==="skrobia"?9:2.6,
   ...(t==="mix"?{isCommercialMix:true,hasHPMC:true,starchBase:.5,mixPriority:1.5}:{maxShare:.35})};
- if(offComposition){f.composition=offComposition;offComposition=""}Object.assign(f,offExtra);offExtra={};custom.push(f);sel.add(f.id);save();$("nName").value="";renderPantry();calc();$("nEst").textContent=`Dodano: ${n}`};
+ if(offComposition){f.composition=offComposition;offComposition=""}Object.assign(f,offExtra);offExtra={};custom.push(f);sel.add(f.id);save();$("nName").value="";renderPantry();calc();$("nEst").textContent=`Dodano: ${n}`+potWarn(n+" "+(f.composition||""),t)};
+// Pułapka nazewnicza: „potato flour” (z całych suszonych ziemniaków, chłonie dużo więcej wody) ≠ skrobia ziemniaczana (w Polsce zwana „mąką ziemniaczaną”)
+function potWarn(txt,t){return /potato flour|całych ziemniak|suszon\w* ziemniak|płatk\w* ziemniacz|puree ziemniacz/i.test(txt)?" Uwaga: to mąka z całych suszonych ziemniaków, a nie skrobia – chłonie dużo więcej wody. Nie używaj jej zamiast skrobi ziemniaczanej."+(t==="skrobia"?" Lepiej dodaj ją jako „zwykła mąka”.":""):/mąka ziemniaczana/i.test(txt)&&t!=="skrobia"?" W Polsce „mąka ziemniaczana” to zwykle skrobia ziemniaczana – jeśli w składzie jest tylko skrobia, wybierz typ „skrobia”.":""}
 $("searchBtn").onclick=async()=>{const q=$("q").value.trim();if(!q){$("searchMsg").textContent="Wpisz nazwę mąki lub kod kreskowy z opakowania.";return}
  $("searchMsg").textContent="Szukam w Open Food Facts…";
  try{const r=await fetch("/api/off?q="+encodeURIComponent(q));const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);
@@ -1180,7 +1186,7 @@ $("labelFile").onchange=async e=>{const file=e.target.files&&e.target.files[0];e
   updEst();
   const est=(j.estimated||[]).map(k=>FIELD_PL[k]||k);
   m.innerHTML="Dane odczytane z etykiety"+(est.length?`; <b>szacunek AI</b> (nie było na zdjęciu): ${est.join(", ")}`:"")+". Sprawdź je i kliknij „Dodaj do moich mąk”."
-   +(j.wheatStarch?" <b>Uwaga: w składzie jest skrobia pszenna.</b>":"")+(j.glutenFree===false?" <b>Uwaga: na etykiecie nie widać oznaczenia „bez glutenu”.</b>":"")
+   +(j.wheatStarch?" <b>Uwaga: w składzie jest skrobia pszenna.</b>":"")+(potWarn((j.name||"")+" "+(j.composition||""),"")?` <b>${potWarn((j.name||"")+" "+(j.composition||""),"").trim()}</b>`:"")+(j.glutenFree===false?" <b>Uwaga: na etykiecie nie widać oznaczenia „bez glutenu”.</b>":"")
    +(j.composition?`<br><small>Skład: ${String(j.composition).replace(/</g,"&lt;")}</small>`:"")}
  catch(err){m.textContent=(err.message||"Błąd")+" Możesz wpisać dane z etykiety ręcznie."}};
 
@@ -1213,7 +1219,7 @@ const THEMES=[
  ["Kuchnia włoska",TH("pizza_neapol pizza_blacha pizza_patelnia focaccia ciabatta grissini calzone pinsa panzerotti piadina bomboloni taralli cantucci crostata torta_caprese ravioli lasagne gnocchi makaron biszkopty_tiramisu")],
  ["Kuchnie świata",TH("arepy gyoza bao czapati placki_dymka gozleme naan pita tortilla pide croissant bagietka english_muffin bajgle precle scones clafoutis crumble cookies brownie pancakes tempura gougeres bliny cynamonki langosz banana_bread marchewkowe brioche biscoff lava_cake")],
  ["Święta i okazje",TH("pavlova uszka lamance pierniczki piernik strucla_makowa paska baranek babka mazurek sernik faworki roze_karnawalowe paczki rogale_marcinskie biszkopt biszkopt_kakaowy chalka szarlotka tartaletki rolada")],
- ["Śniadanie",TH("donuty_air pancakes placuszki_bananowe gofry_bialkowe scones bliny nalesniki placki_twarogowe chleb_proteinowy chleb_owsiany english_muffin bulki_ziarniste kajzerki buleczki_maslane brioche croissant drozdzowki banana_bread muffinki")],
+ ["Śniadanie",TH("donuty_air pancakes placuszki_bananowe gofry_bialkowe scones bliny nalesniki placki_twarogowe chleb_proteinowy chleb_owsiany english_muffin bulki_ziarniste kajzerki buleczki_maslane brioche croissant drozdzowki drozdzowki_budyn banana_bread muffinki")],
  ["Na obiad",TH("pierogi uszka knedle kopytka kluski_slaskie kluski_kladzione kluski_lane leniwe gnocchi pyzy placki_ziemniaczane ravioli lasagne gyoza makaron panierka beszamel tempura quiche pampuchy gozleme calzone pierogi_drozdzowe")],
  ["Przekąski i do pudełka",TH("zapiekanki krazki_cebulowe pieczarki_w_ciescie pizzerinki paluszki_serowe muffinki_wytrawne krakersy taralli grissini paszteciki gougeres paluchy_francuskie precle bulki_czosnkowe gofry_pizzowe cebularze piadina pide")],
  ["Bez drożdży (szybciej)",null]];
@@ -1335,7 +1341,7 @@ const DEV_SVG={air:'<rect x="5" y="3" width="14" height="18" rx="4"/><rect x="7"
  uni:'<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="6" y="8" width="12" height="9" rx="1"/>'};
 const devIcon=(k,s=28)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DEV_SVG[k]}</svg>`;
 const L=s=>new Set(s.split(" "));
-const AIR_YES=L("kajzerki hamburger subway bulki_ziarniste bajgle precle drozdzowki cynamonki szneki jagodzianki rogaliki_drozdzowe buleczki_maslane bulki_czosnkowe croissant rogale_marcinskie pizzerinki paszteciki pierogi_drozdzowe pide cebularze english_muffin naan pita grissini cookies kruche_ciastka biscoff pierniczki krakersy lamance taralli cantucci rogaliki_serowe paluszki_serowe paluchy_francuskie tartaletki muffinki muffinki_wytrawne scones parzone gougeres brownie lava_cake crumble clafoutis");
+const AIR_YES=L("kajzerki hamburger subway bulki_ziarniste bajgle precle drozdzowki cynamonki szneki jagodzianki drozdzowki_budyn rogaliki_drozdzowe buleczki_maslane bulki_czosnkowe croissant rogale_marcinskie pizzerinki paszteciki pierogi_drozdzowe pide cebularze english_muffin naan pita grissini cookies kruche_ciastka biscoff pierniczki krakersy lamance taralli cantucci rogaliki_serowe paluszki_serowe paluchy_francuskie tartaletki muffinki muffinki_wytrawne scones parzone gougeres brownie lava_cake crumble clafoutis");
 const AIR_PART={
  bread:[L("chleb_jasny chleb_gryczany chleb_ziarnisty chleb_proteinowy chleb_owsiany bagietka ciabatta bulka_tarta chalka brioche babka"),"Tylko mały bochenek lub keks: połowa porcji (do ok. 450 g ciasta), forma do 16 cm. Po 15 minutach przykryj wierzch folią, żeby się nie przypalił."],
  pizza:[L("pizza_patelnia pizza_blacha pizza_neapol pinsa focaccia calzone"),"Jeden placek do 18 cm średnicy naraz, na papierze perforowanym. Dodatki dopiero na podpieczony spód (po 4–5 min)."],

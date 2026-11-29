@@ -1,6 +1,9 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.33.0", d: "29.11.2026", t: ["Nowy przepis: drożdżówki z budyniem (budyń domowy na skrobi ziemniaczanej albo z torebki „bez glutenu”).",
+    "„Jak wyszło?”: nowa ocena „Fioletowy lub różowy miękisz” – to bezpieczna reakcja psyllium; następnym razem przepis da go trochę mniej.",
+    "Dwa wyrastania z mieszanką z gumą ksantanową: podpowiedź, żeby odgazować delikatnie. Własna mąka i wyszukiwarka: ostrzeżenie, gdy to mąka z całych ziemniaków, a nie skrobia."] },
   { v: "2.32.1", d: "29.11.2026", t: ["Pasek minutników na dole mieści się na ekranie telefonu – długa nazwa się zawija, czas i przycisk są zawsze widoczne."] },
   { v: "2.32.0", d: "29.11.2026", t: ["Bułki do zapiekanek – audyt: olej rzepakowy zamiast oliwy, para przez cały czas pieczenia (miękka skórka), w zwykłym piekarniku naczynie na parę wstawiane przy włączaniu.",
     "Krok po kroku: nowy krok „Czy już upieczone?” we wszystkich drożdżowych; przycisk „Start wyrastania” już nie pojawia się przy odpoczynku ciasta; po nocy w lodówce podpowiedź, kiedy włączyć piekarnik.",
