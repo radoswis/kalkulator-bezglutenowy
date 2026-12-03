@@ -1,0 +1,1215 @@
+{
+ "zapiekanki/schar": {
+  "lines": [
+   "Mąki razem: 292 g",
+   "Schär Mix B: 233 g",
+   "Tapioka: 15 g",
+   "Ryżowa biała: 44 g",
+   "Woda do dolania: 260 g",
+   "Psyllium: 9.5 g",
+   "Sól: 5.5 g",
+   "Drożdże świeże: 13 g",
+   "Olej rzepakowy: 12 g",
+   "Cukier: 8.5 g"
+  ],
+  "oven": "220°C, góra–dół bez termoobiegu, środkowa półka, 19–22 min, z parą przez cały czas pieczenia (naczynie z wrzątkiem na dnie piekarnika) – skórka zostaje cienka i miękka",
+  "steps": [],
+  "warn": []
+ },
+ "zapiekanki/mleko": {
+  "lines": [
+   "Mąki razem: 280 g",
+   "Schär Mix B: 224 g",
+   "Tapioka: 14 g",
+   "Ryżowa biała: 42 g",
+   "Woda do dolania: 263 g",
+   "Psyllium: 9 g",
+   "Sól: 5.5 g",
+   "Drożdże świeże: 12 g",
+   "Olej rzepakowy: 11 g",
+   "Cukier: 8.5 g",
+   "Mleko w proszku (odtłuszczone): 11 g"
+  ],
+  "oven": "220°C, góra–dół bez termoobiegu, środkowa półka, 19–22 min, z parą przez cały czas pieczenia (naczynie z wrzątkiem na dnie piekarnika) – skórka zostaje cienka i miękka",
+  "steps": [],
+  "warn": []
+ },
+ "zapiekanki/naturalne": {
+  "lines": [
+   "Mąki razem: 283 g",
+   "Ryżowa biała: 170 g",
+   "Skrobia ziemniaczana: 28 g",
+   "Tapioka: 85 g",
+   "Woda do dolania: 264 g",
+   "Psyllium: 16 g",
+   "Sól: 5.5 g",
+   "Drożdże świeże: 12 g",
+   "Olej rzepakowy: 11 g",
+   "Cukier: 8.5 g"
+  ],
+  "oven": "220°C, góra–dół bez termoobiegu, środkowa półka, 19–22 min, z parą przez cały czas pieczenia (naczynie z wrzątkiem na dnie piekarnika) – skórka zostaje cienka i miękka",
+  "steps": [],
+  "warn": []
+ },
+ "chleb_jasny/schar": {
+  "lines": [
+   "Mąki razem: 335 g",
+   "Schär Mix B: 268 g",
+   "Ryżowa biała: 67 g",
+   "Woda do dolania: 323 g",
+   "Psyllium: 11 g",
+   "Sól: 6.5 g",
+   "Drożdże świeże: 15 g",
+   "Oliwa / masło: 6.5 g",
+   "Cukier: 3.5 g"
+  ],
+  "oven": "220°C przez 15 min, potem 200°C, razem 54–66 min, z parą na początku",
+  "steps": [],
+  "warn": []
+ },
+ "chleb_jasny/mleko": {
+  "lines": [
+   "Mąki razem: 323 g",
+   "Schär Mix B: 258 g",
+   "Ryżowa biała: 65 g",
+   "Woda do dolania: 324 g",
+   "Psyllium: 10 g",
+   "Sól: 6.5 g",
+   "Drożdże świeże: 14 g",
+   "Oliwa / masło: 6.5 g",
+   "Cukier: 3 g",
+   "Mleko w proszku (odtłuszczone): 13 g"
+  ],
+  "oven": "220°C przez 15 min, potem 200°C, razem 54–66 min, z parą na początku",
+  "steps": [],
+  "warn": []
+ },
+ "chleb_jasny/naturalne": {
+  "lines": [
+   "Mąki razem: 326 g",
+   "Ryżowa biała: 212 g",
+   "Skrobia ziemniaczana: 16 g",
+   "Tapioka: 98 g",
+   "Woda do dolania: 326 g",
+   "Psyllium: 18 g",
+   "Sól: 6.5 g",
+   "Drożdże świeże: 14 g",
+   "Oliwa / masło: 6.5 g",
+   "Cukier: 3.5 g"
+  ],
+  "oven": "220°C przez 15 min, potem 200°C, razem 54–66 min, z parą na początku",
+  "steps": [],
+  "warn": []
+ },
+ "chleb_tostowy/schar": {
+  "lines": [
+   "Mąki razem: 305 g",
+   "Schär Mix B: 244 g",
+   "Ryżowa biała: 61 g",
+   "Woda do dolania: 348 g",
+   "Psyllium: 7.5 g",
+   "Sól: 6 g",
+   "Drożdże świeże: 13 g",
+   "Oliwa / masło: 12 g",
+   "Cukier: 9 g"
+  ],
+  "oven": "190°C, góra–dół bez termoobiegu, środkowa półka, 48–54 min",
+  "steps": [],
+  "warn": []
+ },
+ "chleb_tostowy/mleko": {
+  "lines": [
+   "Mąki razem: 295 g",
+   "Schär Mix B: 236 g",
+   "Ryżowa biała: 59 g",
+   "Woda do dolania: 346 g",
+   "Psyllium: 7 g",
+   "Sól: 6 g",
+   "Drożdże świeże: 13 g",
+   "Oliwa / masło: 12 g",
+   "Cukier: 9 g",
+   "Mleko w proszku (odtłuszczone): 12 g"
+  ],
+  "oven": "190°C, góra–dół bez termoobiegu, środkowa półka, 48–54 min",
+  "steps": [],
+  "warn": []
+ },
+ "chleb_tostowy/naturalne": {
+  "lines": [
+   "Mąki razem: 301 g",
+   "Ryżowa biała: 181 g",
+   "Skrobia ziemniaczana: 60 g",
+   "Tapioka: 60 g",
+   "Woda do dolania: 345 g",
+   "Psyllium: 14 g",
+   "Sól: 6 g",
+   "Drożdże świeże: 13 g",
+   "Oliwa / masło: 12 g",
+   "Cukier: 9 g"
+  ],
+  "oven": "190°C, góra–dół bez termoobiegu, środkowa półka, 48–54 min",
+  "steps": [],
+  "warn": []
+ },
+ "english_muffin/schar": {
+  "lines": [
+   "Mąki razem: 307 g",
+   "Schär Mix B: 246 g",
+   "Tapioka: 15 g",
+   "Ryżowa biała: 46 g",
+   "Woda do dolania: 281 g",
+   "Psyllium: 10 g",
+   "Sól: 5.5 g",
+   "Drożdże świeże: 13 g",
+   "Oliwa / masło: 15 g",
+   "Cukier: 9 g"
+  ],
+  "oven": "sucha patelnia na małym ogniu, pod przykryciem, 7–9 min z każdej strony (bezglutenowe potrzebują dłużej niż pszenne)",
+  "steps": [],
+  "warn": []
+ },
+ "english_muffin/mleko": {
+  "lines": [
+   "Mąki razem: 302 g",
+   "Schär Mix B: 242 g",
+   "Tapioka: 15 g",
+   "Ryżowa biała: 45 g",
+   "Woda do dolania: 281 g",
+   "Psyllium: 10 g",
+   "Sól: 5.5 g",
+   "Drożdże świeże: 13 g",
+   "Oliwa / masło: 15 g",
+   "Cukier: 9 g",
+   "Mleko w proszku (odtłuszczone): 4.5 g"
+  ],
+  "oven": "sucha patelnia na małym ogniu, pod przykryciem, 7–9 min z każdej strony (bezglutenowe potrzebują dłużej niż pszenne)",
+  "steps": [],
+  "warn": []
+ },
+ "english_muffin/naturalne": {
+  "lines": [
+   "Mąki razem: 300 g",
+   "Ryżowa biała: 180 g",
+   "Skrobia ziemniaczana: 30 g",
+   "Tapioka: 90 g",
+   "Woda do dolania: 281 g",
+   "Psyllium: 17 g",
+   "Sól: 5.5 g",
+   "Drożdże świeże: 13 g",
+   "Oliwa / masło: 15 g",
+   "Cukier: 9 g"
+  ],
+  "oven": "sucha patelnia na małym ogniu, pod przykryciem, 7–9 min z każdej strony (bezglutenowe potrzebują dłużej niż pszenne)",
+  "steps": [],
+  "warn": []
+ },
+ "kajzerki/schar": {
+  "lines": [
+   "Mąki razem: 315 g",
+   "Schär Mix B: 252 g",
+   "Tapioka: 16 g",
+   "Ryżowa biała: 47 g",
+   "Woda do dolania: 275 g",
+   "Psyllium: 10 g",
+   "Sól: 6.5 g",
+   "Drożdże świeże: 14 g",
+   "Oliwa / masło: 13 g",
+   "Cukier: 6.5 g"
+  ],
+  "oven": "220°C, góra–dół bez termoobiegu, środkowa półka, 22–24 min, z parą przez pierwsze 10 min (naczynie z wrzątkiem na dnie piekarnika)",
+  "steps": [],
+  "warn": []
+ },
+ "kajzerki/mleko": {
+  "lines": [
+   "Mąki razem: 304 g",
+   "Schär Mix B: 243 g",
+   "Tapioka: 15 g",
+   "Ryżowa biała: 46 g",
+   "Woda do dolania: 277 g",
+   "Psyllium: 10 g",
+   "Sól: 6 g",
+   "Drożdże świeże: 13 g",
+   "Oliwa / masło: 12 g",
+   "Cukier: 6 g",
+   "Mleko w proszku (odtłuszczone): 12 g"
+  ],
+  "oven": "220°C, góra–dół bez termoobiegu, środkowa półka, 22–24 min, z parą przez pierwsze 10 min (naczynie z wrzątkiem na dnie piekarnika)",
+  "steps": [],
+  "warn": []
+ },
+ "kajzerki/naturalne": {
+  "lines": [
+   "Mąki razem: 308 g",
+   "Ryżowa biała: 185 g",
+   "Skrobia ziemniaczana: 31 g",
+   "Tapioka: 92 g",
+   "Woda do dolania: 278 g",
+   "Psyllium: 17 g",
+   "Sól: 6 g",
+   "Drożdże świeże: 13 g",
+   "Oliwa / masło: 12 g",
+   "Cukier: 6 g"
+  ],
+  "oven": "220°C, góra–dół bez termoobiegu, środkowa półka, 22–24 min, z parą przez pierwsze 10 min (naczynie z wrzątkiem na dnie piekarnika)",
+  "steps": [],
+  "warn": []
+ },
+ "pizza_neapol/schar": {
+  "lines": [
+   "Mąki razem: 327 g",
+   "Schär Mix B: 262 g",
+   "Tapioka: 16 g",
+   "Ryżowa biała: 49 g",
+   "Woda do dolania: 288 g",
+   "Psyllium: 11 g",
+   "Sól: 7 g",
+   "Drożdże świeże: 14 g",
+   "Oliwa / masło: 13 g"
+  ],
+  "oven": "jak najwyższa temperatura piekarnika (250–300°C), najlepiej na rozgrzanym kamieniu lub odwróconej blasze, 6–8 min",
+  "steps": [],
+  "warn": []
+ },
+ "pizza_neapol/mleko": {
+  "lines": [
+   "Mąki razem: 323 g",
+   "Schär Mix B: 259 g",
+   "Tapioka: 16 g",
+   "Ryżowa biała: 48 g",
+   "Woda do dolania: 288 g",
+   "Psyllium: 10 g",
+   "Sól: 7 g",
+   "Drożdże świeże: 14 g",
+   "Oliwa / masło: 13 g",
+   "Mleko w proszku (odtłuszczone): 5 g"
+  ],
+  "oven": "jak najwyższa temperatura piekarnika (250–300°C), najlepiej na rozgrzanym kamieniu lub odwróconej blasze, 6–8 min",
+  "steps": [],
+  "warn": []
+ },
+ "pizza_neapol/naturalne": {
+  "lines": [
+   "Mąki razem: 320 g",
+   "Ryżowa biała: 192 g",
+   "Skrobia ziemniaczana: 32 g",
+   "Tapioka: 96 g",
+   "Woda do dolania: 288 g",
+   "Psyllium: 18 g",
+   "Sól: 7 g",
+   "Drożdże świeże: 14 g",
+   "Oliwa / masło: 13 g"
+  ],
+  "oven": "jak najwyższa temperatura piekarnika (250–300°C), najlepiej na rozgrzanym kamieniu lub odwróconej blasze, 6–8 min",
+  "steps": [],
+  "warn": []
+ },
+ "drozdzowki/schar": {
+  "lines": [
+   "Mąki razem: 293 g",
+   "Schär Mix B: 234 g",
+   "Tapioka: 15 g",
+   "Ryżowa biała: 44 g",
+   "Woda do dolania: 161 g",
+   "Jajka (roztrzepane): 59 g",
+   "Psyllium: 10 g",
+   "Sól: 4.5 g",
+   "Drożdże świeże: 18 g",
+   "Masło: 44 g",
+   "Cukier: 41 g"
+  ],
+  "oven": "160°C, góra–dół bez termoobiegu, środkowa półka, 26–29 min",
+  "steps": [],
+  "warn": []
+ },
+ "drozdzowki/mleko": {
+  "lines": [
+   "Mąki razem: 285 g",
+   "Schär Mix B: 228 g",
+   "Tapioka: 14 g",
+   "Ryżowa biała: 43 g",
+   "Woda do dolania: 165 g",
+   "Jajka (roztrzepane): 57 g",
+   "Psyllium: 9.5 g",
+   "Sól: 4.5 g",
+   "Drożdże świeże: 18 g",
+   "Masło: 43 g",
+   "Cukier: 40 g",
+   "Mleko w proszku (odtłuszczone): 8.5 g"
+  ],
+  "oven": "160°C, góra–dół bez termoobiegu, środkowa półka, 26–29 min",
+  "steps": [],
+  "warn": []
+ },
+ "drozdzowki/naturalne": {
+  "lines": [
+   "Mąki razem: 300 g",
+   "Ryżowa biała: 180 g",
+   "Skrobia ziemniaczana: 120 g",
+   "Woda do dolania: 145 g",
+   "Jajka (roztrzepane): 60 g",
+   "Psyllium: 14 g",
+   "Sól: 5 g",
+   "Drożdże świeże: 19 g",
+   "Masło: 45 g",
+   "Cukier: 42 g"
+  ],
+  "oven": "160°C, góra–dół bez termoobiegu, środkowa półka, 26–29 min",
+  "steps": [],
+  "warn": []
+ },
+ "drozdzowki_budyn/schar": {
+  "lines": [
+   "Mąki razem: 298 g",
+   "Schär Mix B: 238 g",
+   "Tapioka: 15 g",
+   "Ryżowa biała: 45 g",
+   "Woda do dolania: 163 g",
+   "Jajka (roztrzepane): 59 g",
+   "Psyllium: 10 g",
+   "Sól: 4.5 g",
+   "Drożdże świeże: 19 g",
+   "Masło: 45 g",
+   "Cukier: 42 g"
+  ],
+  "oven": "",
+  "steps": [],
+  "warn": []
+ },
+ "drozdzowki_budyn/mleko": {
+  "lines": [
+   "Mąki razem: 288 g",
+   "Schär Mix B: 231 g",
+   "Tapioka: 14 g",
+   "Ryżowa biała: 43 g",
+   "Woda do dolania: 171 g",
+   "Jajka (roztrzepane): 58 g",
+   "Psyllium: 9.5 g",
+   "Sól: 4.5 g",
+   "Drożdże świeże: 18 g",
+   "Masło: 43 g",
+   "Cukier: 40 g",
+   "Mleko w proszku (odtłuszczone): 8.5 g"
+  ],
+  "oven": "",
+  "steps": [],
+  "warn": []
+ },
+ "drozdzowki_budyn/naturalne": {
+  "lines": [
+   "Mąki razem: 305 g",
+   "Ryżowa biała: 183 g",
+   "Skrobia ziemniaczana: 122 g",
+   "Woda do dolania: 148 g",
+   "Jajka (roztrzepane): 61 g",
+   "Psyllium: 14 g",
+   "Sól: 4.5 g",
+   "Drożdże świeże: 19 g",
+   "Masło: 46 g",
+   "Cukier: 43 g"
+  ],
+  "oven": "",
+  "steps": [],
+  "warn": []
+ },
+ "paczki/schar": {
+  "lines": [
+   "Mąki razem: 260 g",
+   "Schär Mix B: 208 g",
+   "Tapioka: 13 g",
+   "Ryżowa biała: 39 g",
+   "Woda do dolania: 142 g",
+   "Jajka (roztrzepane): 57 g",
+   "Psyllium: 8.5 g",
+   "Sól: 4.5 g",
+   "Drożdże świeże: 16 g",
+   "Masło: 36 g",
+   "Cukier: 36 g"
+  ],
+  "oven": "smażenie w 170°C, 2–3 min z każdej strony",
+  "steps": [],
+  "warn": []
+ },
+ "paczki/mleko": {
+  "lines": [
+   "Mąki razem: 260 g",
+   "Schär Mix B: 208 g",
+   "Tapioka: 13 g",
+   "Ryżowa biała: 39 g",
+   "Woda do dolania: 142 g",
+   "Jajka (roztrzepane): 57 g",
+   "Psyllium: 8.5 g",
+   "Sól: 4.5 g",
+   "Drożdże świeże: 16 g",
+   "Masło: 36 g",
+   "Cukier: 36 g"
+  ],
+  "oven": "smażenie w 170°C, 2–3 min z każdej strony",
+  "steps": [],
+  "warn": []
+ },
+ "paczki/naturalne": {
+  "lines": [
+   "Mąki razem: 267 g",
+   "Ryżowa biała: 160 g",
+   "Skrobia ziemniaczana: 107 g",
+   "Woda do dolania: 127 g",
+   "Jajka (roztrzepane): 59 g",
+   "Psyllium: 12 g",
+   "Sól: 5 g",
+   "Drożdże świeże: 16 g",
+   "Masło: 37 g",
+   "Cukier: 37 g"
+  ],
+  "oven": "smażenie w 170°C, 2–3 min z każdej strony",
+  "steps": [],
+  "warn": []
+ },
+ "croissant/schar": {
+  "lines": [
+   "Mąki razem: 293 g",
+   "Schär Mix B: 234 g",
+   "Tapioka: 15 g",
+   "Ryżowa biała: 44 g",
+   "Woda do dolania: 196 g",
+   "Jajka (roztrzepane): 29 g",
+   "Psyllium: 10 g",
+   "Sól: 5.5 g",
+   "Drożdże świeże: 15 g",
+   "Masło: 23 g",
+   "Cukier: 29 g"
+  ],
+  "oven": "185°C, góra–dół bez termoobiegu, środkowa półka, 25–28 min",
+  "steps": [],
+  "warn": []
+ },
+ "croissant/mleko": {
+  "lines": [
+   "Mąki razem: 285 g",
+   "Schär Mix B: 228 g",
+   "Tapioka: 14 g",
+   "Ryżowa biała: 43 g",
+   "Woda do dolania: 198 g",
+   "Jajka (roztrzepane): 28 g",
+   "Psyllium: 9.5 g",
+   "Sól: 5 g",
+   "Drożdże świeże: 15 g",
+   "Masło: 23 g",
+   "Cukier: 28 g",
+   "Mleko w proszku (odtłuszczone): 8.5 g"
+  ],
+  "oven": "185°C, góra–dół bez termoobiegu, środkowa półka, 25–28 min",
+  "steps": [],
+  "warn": []
+ },
+ "croissant/naturalne": {
+  "lines": [
+   "Mąki razem: 302 g",
+   "Ryżowa biała: 181 g",
+   "Skrobia ziemniaczana: 121 g",
+   "Woda do dolania: 180 g",
+   "Jajka (roztrzepane): 30 g",
+   "Psyllium: 14 g",
+   "Sól: 5.5 g",
+   "Drożdże świeże: 15 g",
+   "Masło: 24 g",
+   "Cukier: 30 g"
+  ],
+  "oven": "185°C, góra–dół bez termoobiegu, środkowa półka, 25–28 min",
+  "steps": [],
+  "warn": []
+ },
+ "bagietka/schar": {
+  "lines": [
+   "Mąki razem: 289 g",
+   "Schär Mix B: 231 g",
+   "Ryżowa biała: 58 g",
+   "Woda do dolania: 277 g",
+   "Psyllium: 9 g",
+   "Sól: 6 g",
+   "Drożdże świeże: 13 g",
+   "Oliwa / masło: 6 g"
+  ],
+  "oven": "240°C, góra–dół bez termoobiegu, środkowa półka, 26–30 min, z parą przez pierwsze 10 min (naczynie z wrzątkiem na dnie piekarnika)",
+  "steps": [],
+  "warn": []
+ },
+ "bagietka/mleko": {
+  "lines": [
+   "Mąki razem: 278 g",
+   "Schär Mix B: 222 g",
+   "Ryżowa biała: 56 g",
+   "Woda do dolania: 280 g",
+   "Psyllium: 8.5 g",
+   "Sól: 5.5 g",
+   "Drożdże świeże: 12 g",
+   "Oliwa / masło: 5.5 g",
+   "Mleko w proszku (odtłuszczone): 11 g"
+  ],
+  "oven": "240°C, góra–dół bez termoobiegu, środkowa półka, 26–30 min, z parą przez pierwsze 10 min (naczynie z wrzątkiem na dnie piekarnika)",
+  "steps": [],
+  "warn": []
+ },
+ "bagietka/naturalne": {
+  "lines": [
+   "Mąki razem: 281 g",
+   "Ryżowa biała: 183 g",
+   "Skrobia ziemniaczana: 14 g",
+   "Tapioka: 84 g",
+   "Woda do dolania: 281 g",
+   "Psyllium: 15 g",
+   "Sól: 5.5 g",
+   "Drożdże świeże: 12 g",
+   "Oliwa / masło: 5.5 g"
+  ],
+  "oven": "240°C, góra–dół bez termoobiegu, środkowa półka, 26–30 min, z parą przez pierwsze 10 min (naczynie z wrzątkiem na dnie piekarnika)",
+  "steps": [],
+  "warn": []
+ },
+ "pierogi/schar": {
+  "lines": [
+   "Mąki razem: 314 g",
+   "Ryżowa biała: 47 g",
+   "Tapioka: 31 g",
+   "Schär Mix B: 236 g",
+   "Woda gorąca (ok. 90°C): 246 g",
+   "Masło lub olej: 16 g",
+   "Jajka (bez skorupek): 16 g",
+   "Psyllium: 3 g",
+   "Sól: 5.5 g"
+  ],
+  "oven": "gotowanie 2–3 min od wypłynięcia",
+  "steps": [
+   "W misce wymieszaj mąki (314 g), sól i psyllium.",
+   "Zagotuj wodę i odmierz 246 g. Dodaj do niej masło lub olej i od razu wlej do mąki, mieszając łyżką. Gorąca woda parzy skrobię, dzięki temu ciasto jest elastyczne i nie pęka przy lepieniu.",
+   "Gdy ciasto przestygnie tak, że można je dotknąć, dodaj jajko (16 g, ok. 1 jajko) i wyrabiaj ręką 3–4 minuty na gładką kulę. Przykryj miską i zostaw na 10 minut.",
+   "Wałkuj partiami na grubość 1,5–2 mm, podsypując skrobią lub mąką ryżową. Wykrawaj krążki szklanką, nakładaj farsz i mocno sklejaj brzegi. Wyjdzie ok. 30 pierogów.",
+   "Gotuj partiami w dużym garnku osolonej wody na małym wrzeniu. Od wypłynięcia gotuj 2–3 minuty i wyjmuj łyżką cedzakową."
+  ],
+  "warn": []
+ },
+ "pierogi/mleko": {
+  "lines": [
+   "Mąki razem: 314 g",
+   "Ryżowa biała: 47 g",
+   "Tapioka: 31 g",
+   "Schär Mix B: 236 g",
+   "Woda gorąca (ok. 90°C): 246 g",
+   "Masło lub olej: 16 g",
+   "Jajka (bez skorupek): 16 g",
+   "Psyllium: 3 g",
+   "Sól: 5.5 g"
+  ],
+  "oven": "gotowanie 2–3 min od wypłynięcia",
+  "steps": [
+   "W misce wymieszaj mąki (314 g), sól i psyllium.",
+   "Zagotuj wodę i odmierz 246 g. Dodaj do niej masło lub olej i od razu wlej do mąki, mieszając łyżką. Gorąca woda parzy skrobię, dzięki temu ciasto jest elastyczne i nie pęka przy lepieniu.",
+   "Gdy ciasto przestygnie tak, że można je dotknąć, dodaj jajko (16 g, ok. 1 jajko) i wyrabiaj ręką 3–4 minuty na gładką kulę. Przykryj miską i zostaw na 10 minut.",
+   "Wałkuj partiami na grubość 1,5–2 mm, podsypując skrobią lub mąką ryżową. Wykrawaj krążki szklanką, nakładaj farsz i mocno sklejaj brzegi. Wyjdzie ok. 30 pierogów.",
+   "Gotuj partiami w dużym garnku osolonej wody na małym wrzeniu. Od wypłynięcia gotuj 2–3 minuty i wyjmuj łyżką cedzakową."
+  ],
+  "warn": []
+ },
+ "pierogi/naturalne": {
+  "lines": [
+   "Mąki razem: 315 g",
+   "Ryżowa biała: 189 g",
+   "Skrobia ziemniaczana: 63 g",
+   "Tapioka: 63 g",
+   "Woda gorąca (ok. 90°C): 245 g",
+   "Masło lub olej: 16 g",
+   "Jajka (bez skorupek): 16 g",
+   "Psyllium: 3 g",
+   "Sól: 5.5 g"
+  ],
+  "oven": "gotowanie 2–3 min od wypłynięcia",
+  "steps": [
+   "W misce wymieszaj mąki (315 g), sól i psyllium.",
+   "Zagotuj wodę i odmierz 245 g. Dodaj do niej masło lub olej i od razu wlej do mąki, mieszając łyżką. Gorąca woda parzy skrobię, dzięki temu ciasto jest elastyczne i nie pęka przy lepieniu.",
+   "Gdy ciasto przestygnie tak, że można je dotknąć, dodaj jajko (16 g, ok. 1 jajko) i wyrabiaj ręką 3–4 minuty na gładką kulę. Przykryj miską i zostaw na 10 minut.",
+   "Wałkuj partiami na grubość 1,5–2 mm, podsypując skrobią lub mąką ryżową. Wykrawaj krążki szklanką, nakładaj farsz i mocno sklejaj brzegi. Wyjdzie ok. 30 pierogów.",
+   "Gotuj partiami w dużym garnku osolonej wody na małym wrzeniu. Od wypłynięcia gotuj 2–3 minuty i wyjmuj łyżką cedzakową."
+  ],
+  "warn": []
+ },
+ "kopytka/schar": {
+  "lines": [
+   "Mąki razem: 176 g",
+   "Ryżowa biała: 35 g",
+   "Skrobia ziemniaczana: 53 g",
+   "Schär Mix B: 88 g",
+   "Ugotowane ziemniaki (przeciśnięte, zimne): 548 g",
+   "Jajka (bez skorupek): 64 g",
+   "Sól: 12 g"
+  ],
+  "oven": "gotowanie 2–3 min od wypłynięcia",
+  "steps": [
+   "Ugotuj ziemniaki w osolonej wodzie, przeciśnij przez praskę jeszcze gorące i całkowicie wystudź. Potrzebujesz 548 g.",
+   "Dodaj jajko (64 g, ok. 1 jajko), sól i mąki (176 g).",
+   "Szybko zagnieć gładkie ciasto. Nie wyrabiaj długo, bo zrobi się klejące.",
+   "Formuj wałki grubości ok. 2 cm, lekko je spłaszcz i pokrój ukośnie w romby.",
+   "Gotuj partiami w osolonym wrzątku, 2–3 minuty od wypłynięcia."
+  ],
+  "warn": []
+ },
+ "kopytka/mleko": {
+  "lines": [
+   "Mąki razem: 176 g",
+   "Ryżowa biała: 35 g",
+   "Skrobia ziemniaczana: 53 g",
+   "Schär Mix B: 88 g",
+   "Ugotowane ziemniaki (przeciśnięte, zimne): 548 g",
+   "Jajka (bez skorupek): 64 g",
+   "Sól: 12 g"
+  ],
+  "oven": "gotowanie 2–3 min od wypłynięcia",
+  "steps": [
+   "Ugotuj ziemniaki w osolonej wodzie, przeciśnij przez praskę jeszcze gorące i całkowicie wystudź. Potrzebujesz 548 g.",
+   "Dodaj jajko (64 g, ok. 1 jajko), sól i mąki (176 g).",
+   "Szybko zagnieć gładkie ciasto. Nie wyrabiaj długo, bo zrobi się klejące.",
+   "Formuj wałki grubości ok. 2 cm, lekko je spłaszcz i pokrój ukośnie w romby.",
+   "Gotuj partiami w osolonym wrzątku, 2–3 minuty od wypłynięcia."
+  ],
+  "warn": []
+ },
+ "kopytka/naturalne": {
+  "lines": [
+   "Mąki razem: 178 g",
+   "Ryżowa biała: 80 g",
+   "Skrobia ziemniaczana: 80 g",
+   "Tapioka: 18 g",
+   "Ugotowane ziemniaki (przeciśnięte, zimne): 546 g",
+   "Jajka (bez skorupek): 64 g",
+   "Sól: 12 g"
+  ],
+  "oven": "gotowanie 2–3 min od wypłynięcia",
+  "steps": [
+   "Ugotuj ziemniaki w osolonej wodzie, przeciśnij przez praskę jeszcze gorące i całkowicie wystudź. Potrzebujesz 546 g.",
+   "Dodaj jajko (64 g, ok. 1 jajko), sól i mąki (178 g).",
+   "Szybko zagnieć gładkie ciasto. Nie wyrabiaj długo, bo zrobi się klejące.",
+   "Formuj wałki grubości ok. 2 cm, lekko je spłaszcz i pokrój ukośnie w romby.",
+   "Gotuj partiami w osolonym wrzątku, 2–3 minuty od wypłynięcia."
+  ],
+  "warn": []
+ },
+ "nalesniki/schar": {
+  "lines": [
+   "Mąki razem: 220 g",
+   "Ryżowa biała: 66 g",
+   "Tapioka: 33 g",
+   "Schär Mix C: 121 g",
+   "Mleko i woda (pół na pół): 418 g",
+   "Jajka (bez skorupek): 88 g",
+   "Masło roztopione: 22 g",
+   "Sól: 2 g"
+  ],
+  "oven": "patelnia, 1–1,5 min + 30 s",
+  "steps": [
+   "Roztrzep jajka (88 g, ok. 2 jajka) z mlekiem i wodą (418 g).",
+   "Dosypuj mąki (220 g) z solą i miksuj na gładko. Dodaj roztopione masło.",
+   "Odstaw ciasto na 20–30 minut. Skrobia napęcznieje i naleśniki nie będą się rwać.",
+   "Rozgrzej lekko natłuszczoną patelnię. Wlewaj po ok. 75 g ciasta (płaska chochla) i rozprowadzaj, przechylając patelnię.",
+   "Smaż 1–1,5 minuty, przewróć i smaż jeszcze 30 sekund.",
+   "Przed każdym nalaniem zamieszaj ciasto, bo skrobia opada na dno."
+  ],
+  "warn": []
+ },
+ "nalesniki/mleko": {
+  "lines": [
+   "Mąki razem: 220 g",
+   "Ryżowa biała: 66 g",
+   "Tapioka: 33 g",
+   "Schär Mix C: 121 g",
+   "Mleko i woda (pół na pół): 418 g",
+   "Jajka (bez skorupek): 88 g",
+   "Masło roztopione: 22 g",
+   "Sól: 2 g"
+  ],
+  "oven": "patelnia, 1–1,5 min + 30 s",
+  "steps": [
+   "Roztrzep jajka (88 g, ok. 2 jajka) z mlekiem i wodą (418 g).",
+   "Dosypuj mąki (220 g) z solą i miksuj na gładko. Dodaj roztopione masło.",
+   "Odstaw ciasto na 20–30 minut. Skrobia napęcznieje i naleśniki nie będą się rwać.",
+   "Rozgrzej lekko natłuszczoną patelnię. Wlewaj po ok. 75 g ciasta (płaska chochla) i rozprowadzaj, przechylając patelnię.",
+   "Smaż 1–1,5 minuty, przewróć i smaż jeszcze 30 sekund.",
+   "Przed każdym nalaniem zamieszaj ciasto, bo skrobia opada na dno."
+  ],
+  "warn": []
+ },
+ "nalesniki/naturalne": {
+  "lines": [
+   "Mąki razem: 220 g",
+   "Ryżowa biała: 121 g",
+   "Skrobia ziemniaczana: 66 g",
+   "Tapioka: 33 g",
+   "Mleko i woda (pół na pół): 418 g",
+   "Jajka (bez skorupek): 88 g",
+   "Masło roztopione: 22 g",
+   "Sól: 2 g"
+  ],
+  "oven": "patelnia, 1–1,5 min + 30 s",
+  "steps": [
+   "Roztrzep jajka (88 g, ok. 2 jajka) z mlekiem i wodą (418 g).",
+   "Dosypuj mąki (220 g) z solą i miksuj na gładko. Dodaj roztopione masło.",
+   "Odstaw ciasto na 20–30 minut. Skrobia napęcznieje i naleśniki nie będą się rwać.",
+   "Rozgrzej lekko natłuszczoną patelnię. Wlewaj po ok. 75 g ciasta (płaska chochla) i rozprowadzaj, przechylając patelnię.",
+   "Smaż 1–1,5 minuty, przewróć i smaż jeszcze 30 sekund.",
+   "Przed każdym nalaniem zamieszaj ciasto, bo skrobia opada na dno."
+  ],
+  "warn": []
+ },
+ "kruche_ciastka/schar": {
+  "lines": [
+   "Mąki razem: 337 g",
+   "Ryżowa biała: 135 g",
+   "Schär Mix C: 202 g",
+   "Zimne masło: 186 g",
+   "Cukier puder: 101 g",
+   "Żółtka: 54 g",
+   "Kwaśna śmietana 18%: 17 g",
+   "Proszek do pieczenia (bezglutenowy): 3.5 g",
+   "Sól: 1.5 g"
+  ],
+  "oven": "180°C, 10–12 min",
+  "steps": [
+   "Wymieszaj mąki (337 g), cukier puder, proszek do pieczenia i sól.",
+   "Dodaj zimne masło (186 g) pokrojone w kostkę i posiekaj nożem z mąką na drobną kruszonkę.",
+   "Dodaj żółtka (54 g, ok. 3 żółtka) i śmietanę. Szybko zagnieć, bo ciepło rąk topi masło.",
+   "Owiń folią i schłódź 30 minut.",
+   "Rozwałkuj na 4 mm i wykrawaj foremkami (ok. 35 sztuk). Piecz w 180°C 10–12 minut, aż brzegi lekko się zarumienią.",
+   "Studź na blasze ok. 10 minut – ciepłe łatwo się łamią. Potem przełóż na kratkę."
+  ],
+  "warn": []
+ },
+ "kruche_ciastka/mleko": {
+  "lines": [
+   "Mąki razem: 328 g",
+   "Ryżowa biała: 131 g",
+   "Schär Mix C: 197 g",
+   "Zimne masło: 181 g",
+   "Cukier puder: 98 g",
+   "Żółtka: 52 g",
+   "Kwaśna śmietana 18%: 26 g",
+   "Proszek do pieczenia (bezglutenowy): 3.5 g",
+   "Sól: 1.5 g",
+   "Mleko w proszku (odtłuszczone): 10 g"
+  ],
+  "oven": "180°C, 10–12 min",
+  "steps": [
+   "Wymieszaj mąki (328 g), cukier puder, proszek do pieczenia i sól.",
+   "Dodaj zimne masło (181 g) pokrojone w kostkę i posiekaj nożem z mąką na drobną kruszonkę.",
+   "Dodaj żółtka (52 g, ok. 3 żółtka) i śmietanę. Szybko zagnieć, bo ciepło rąk topi masło.",
+   "Owiń folią i schłódź 30 minut.",
+   "Rozwałkuj na 4 mm i wykrawaj foremkami (ok. 35 sztuk). Piecz w 180°C 10–12 minut, aż brzegi lekko się zarumienią.",
+   "Studź na blasze ok. 10 minut – ciepłe łatwo się łamią. Potem przełóż na kratkę."
+  ],
+  "warn": []
+ },
+ "kruche_ciastka/naturalne": {
+  "lines": [
+   "Mąki razem: 337 g",
+   "Ryżowa biała: 236 g",
+   "Skrobia ziemniaczana: 101 g",
+   "Zimne masło: 186 g",
+   "Cukier puder: 101 g",
+   "Żółtka: 54 g",
+   "Kwaśna śmietana 18%: 17 g",
+   "Proszek do pieczenia (bezglutenowy): 3.5 g",
+   "Sól: 1.5 g"
+  ],
+  "oven": "180°C, 10–12 min",
+  "steps": [
+   "Wymieszaj mąki (337 g), cukier puder, proszek do pieczenia i sól.",
+   "Dodaj zimne masło (186 g) pokrojone w kostkę i posiekaj nożem z mąką na drobną kruszonkę.",
+   "Dodaj żółtka (54 g, ok. 3 żółtka) i śmietanę. Szybko zagnieć, bo ciepło rąk topi masło.",
+   "Owiń folią i schłódź 30 minut.",
+   "Rozwałkuj na 4 mm i wykrawaj foremkami (ok. 35 sztuk). Piecz w 180°C 10–12 minut, aż brzegi lekko się zarumienią.",
+   "Studź na blasze ok. 10 minut – ciepłe łatwo się łamią. Potem przełóż na kratkę."
+  ],
+  "warn": []
+ },
+ "biszkopt/schar": {
+  "lines": [
+   "Mąki razem: 157 g",
+   "Ryżowa biała: 47 g",
+   "Skrobia ziemniaczana: 63 g",
+   "Schär Mix C: 47 g",
+   "Jajka (bez skorupek): 299 g",
+   "Cukier: 142 g",
+   "Proszek do pieczenia (bezglutenowy): 2.5 g"
+  ],
+  "oven": "170°C, 30–35 min",
+  "steps": [
+   "Jajka (299 g, ok. 6 jajek) wyjmij z lodówki wcześniej, mają mieć temperaturę pokojową. Oddziel białka od żółtek.",
+   "Białka ubij na sztywno ze szczyptą soli. Dodawaj cukier po łyżce i ubijaj, aż piana będzie gęsta i lśniąca.",
+   "Dodawaj po jednym żółtku, cały czas ubijając.",
+   "Mąki (157 g) przesiej z proszkiem i wmieszaj delikatnie szpatułką, w 3 partiach. Nie używaj miksera, bo piana opadnie.",
+   "Przelej do tortownicy 24 cm wyłożonej papierem tylko na dnie. Piecz w 170°C 30–35 minut. Przez pierwsze 20 minut nie otwieraj piekarnika.",
+   "Po wyjęciu upuść formę z wysokości ok. 30 cm na blat, wtedy biszkopt mniej opadnie. Studź w formie ok. 1 godziny, dopiero potem wyjmij."
+  ],
+  "warn": []
+ },
+ "biszkopt/mleko": {
+  "lines": [
+   "Mąki razem: 157 g",
+   "Ryżowa biała: 47 g",
+   "Skrobia ziemniaczana: 63 g",
+   "Schär Mix C: 47 g",
+   "Jajka (bez skorupek): 299 g",
+   "Cukier: 142 g",
+   "Proszek do pieczenia (bezglutenowy): 2.5 g"
+  ],
+  "oven": "170°C, 30–35 min",
+  "steps": [
+   "Jajka (299 g, ok. 6 jajek) wyjmij z lodówki wcześniej, mają mieć temperaturę pokojową. Oddziel białka od żółtek.",
+   "Białka ubij na sztywno ze szczyptą soli. Dodawaj cukier po łyżce i ubijaj, aż piana będzie gęsta i lśniąca.",
+   "Dodawaj po jednym żółtku, cały czas ubijając.",
+   "Mąki (157 g) przesiej z proszkiem i wmieszaj delikatnie szpatułką, w 3 partiach. Nie używaj miksera, bo piana opadnie.",
+   "Przelej do tortownicy 24 cm wyłożonej papierem tylko na dnie. Piecz w 170°C 30–35 minut. Przez pierwsze 20 minut nie otwieraj piekarnika.",
+   "Po wyjęciu upuść formę z wysokości ok. 30 cm na blat, wtedy biszkopt mniej opadnie. Studź w formie ok. 1 godziny, dopiero potem wyjmij."
+  ],
+  "warn": []
+ },
+ "biszkopt/naturalne": {
+  "lines": [
+   "Mąki razem: 158 g",
+   "Ryżowa biała: 79 g",
+   "Skrobia ziemniaczana: 79 g",
+   "Jajka (bez skorupek): 298 g",
+   "Cukier: 142 g",
+   "Proszek do pieczenia (bezglutenowy): 2.5 g"
+  ],
+  "oven": "170°C, 30–35 min",
+  "steps": [
+   "Jajka (298 g, ok. 6 jajek) wyjmij z lodówki wcześniej, mają mieć temperaturę pokojową. Oddziel białka od żółtek.",
+   "Białka ubij na sztywno ze szczyptą soli. Dodawaj cukier po łyżce i ubijaj, aż piana będzie gęsta i lśniąca.",
+   "Dodawaj po jednym żółtku, cały czas ubijając.",
+   "Mąki (158 g) przesiej z proszkiem i wmieszaj delikatnie szpatułką, w 3 partiach. Nie używaj miksera, bo piana opadnie.",
+   "Przelej do tortownicy 24 cm wyłożonej papierem tylko na dnie. Piecz w 170°C 30–35 minut. Przez pierwsze 20 minut nie otwieraj piekarnika.",
+   "Po wyjęciu upuść formę z wysokości ok. 30 cm na blat, wtedy biszkopt mniej opadnie. Studź w formie ok. 1 godziny, dopiero potem wyjmij."
+  ],
+  "warn": []
+ },
+ "sernik/schar": {
+  "lines": [
+   "Skrobia / mąki razem: 30 g",
+   "Skrobia ziemniaczana: 30 g",
+   "Twaróg sernikowy (zmielony): 836 g",
+   "Jajka (bez skorupek): 167 g",
+   "Cukier: 119 g",
+   "Masło lub śmietanka 30%: 48 g"
+  ],
+  "oven": "160°C, 60–70 min + 1 h w uchylonym piekarniku",
+  "steps": [
+   "Twaróg, jajka i masło wyjmij z lodówki 1–2 godziny wcześniej. Wszystko ma mieć temperaturę pokojową.",
+   "Twaróg (836 g) zmiksuj na niskich obrotach z cukrem i masłem.",
+   "Dodawaj po jednym jajku (razem 167 g, ok. 3 jajka), miksując tylko do połączenia.",
+   "Wsyp skrobię (30 g) i krótko wymieszaj. Nie napowietrzaj masy, bo sernik popęka.",
+   "Przelej do tortownicy 24 cm wyłożonej papierem (spód może być z ciasta kruchego). Piecz w 160°C 60–70 minut.",
+   "Wyłącz piekarnik, uchyl drzwiczki i zostaw sernik w środku na godzinę. Potem schłódź w lodówce przez noc."
+  ],
+  "warn": []
+ },
+ "sernik/mleko": {
+  "lines": [
+   "Skrobia / mąki razem: 30 g",
+   "Skrobia ziemniaczana: 30 g",
+   "Twaróg sernikowy (zmielony): 836 g",
+   "Jajka (bez skorupek): 167 g",
+   "Cukier: 119 g",
+   "Masło lub śmietanka 30%: 48 g"
+  ],
+  "oven": "160°C, 60–70 min + 1 h w uchylonym piekarniku",
+  "steps": [
+   "Twaróg, jajka i masło wyjmij z lodówki 1–2 godziny wcześniej. Wszystko ma mieć temperaturę pokojową.",
+   "Twaróg (836 g) zmiksuj na niskich obrotach z cukrem i masłem.",
+   "Dodawaj po jednym jajku (razem 167 g, ok. 3 jajka), miksując tylko do połączenia.",
+   "Wsyp skrobię (30 g) i krótko wymieszaj. Nie napowietrzaj masy, bo sernik popęka.",
+   "Przelej do tortownicy 24 cm wyłożonej papierem (spód może być z ciasta kruchego). Piecz w 160°C 60–70 minut.",
+   "Wyłącz piekarnik, uchyl drzwiczki i zostaw sernik w środku na godzinę. Potem schłódź w lodówce przez noc."
+  ],
+  "warn": []
+ },
+ "sernik/naturalne": {
+  "lines": [
+   "Skrobia / mąki razem: 30 g",
+   "Skrobia ziemniaczana: 30 g",
+   "Twaróg sernikowy (zmielony): 836 g",
+   "Jajka (bez skorupek): 167 g",
+   "Cukier: 119 g",
+   "Masło lub śmietanka 30%: 48 g"
+  ],
+  "oven": "160°C, 60–70 min + 1 h w uchylonym piekarniku",
+  "steps": [
+   "Twaróg, jajka i masło wyjmij z lodówki 1–2 godziny wcześniej. Wszystko ma mieć temperaturę pokojową.",
+   "Twaróg (836 g) zmiksuj na niskich obrotach z cukrem i masłem.",
+   "Dodawaj po jednym jajku (razem 167 g, ok. 3 jajka), miksując tylko do połączenia.",
+   "Wsyp skrobię (30 g) i krótko wymieszaj. Nie napowietrzaj masy, bo sernik popęka.",
+   "Przelej do tortownicy 24 cm wyłożonej papierem (spód może być z ciasta kruchego). Piecz w 160°C 60–70 minut.",
+   "Wyłącz piekarnik, uchyl drzwiczki i zostaw sernik w środku na godzinę. Potem schłódź w lodówce przez noc."
+  ],
+  "warn": []
+ },
+ "szarlotka/schar": {
+  "lines": [
+   "Mąki razem: 441 g",
+   "Ryżowa biała: 176 g",
+   "Schär Mix C: 265 g",
+   "Zimne masło: 221 g",
+   "Cukier: 124 g",
+   "Jajka (bez skorupek): 79 g",
+   "Kwaśna śmietana 18%: 26 g",
+   "Proszek do pieczenia (bezglutenowy): 9 g"
+  ],
+  "oven": "180°C, 15 min spód + 45–50 min z jabłkami",
+  "steps": [
+   "Wymieszaj mąki (441 g), cukier i proszek. Dodaj zimne masło (221 g) i posiekaj na kruszonkę.",
+   "Dodaj jajka (79 g, ok. 2 jajka) i śmietanę, szybko zagnieć. Odłóż 1/3 ciasta do zamrażarki na 30 minut.",
+   "Większą część rozłóż na blasze 24 × 30 cm wyłożonej papierem i podpiecz w 180°C 15 minut.",
+   "Wyłóż odsączone prażone jabłka z cynamonem (ok. 1,5–2 kg jabłek).",
+   "Zamrożone ciasto zetrzyj na tarce na wierzch.",
+   "Piecz w 180°C 45–50 minut. Krój dopiero po ostudzeniu."
+  ],
+  "warn": []
+ },
+ "szarlotka/mleko": {
+  "lines": [
+   "Mąki razem: 428 g",
+   "Ryżowa biała: 171 g",
+   "Schär Mix C: 257 g",
+   "Zimne masło: 215 g",
+   "Cukier: 120 g",
+   "Jajka (bez skorupek): 77 g",
+   "Kwaśna śmietana 18%: 39 g",
+   "Proszek do pieczenia (bezglutenowy): 8.5 g",
+   "Mleko w proszku (odtłuszczone): 13 g"
+  ],
+  "oven": "180°C, 15 min spód + 45–50 min z jabłkami",
+  "steps": [
+   "Wymieszaj mąki (428 g), cukier i proszek. Dodaj zimne masło (215 g) i posiekaj na kruszonkę.",
+   "Dodaj jajka (77 g, ok. 2 jajka) i śmietanę, szybko zagnieć. Odłóż 1/3 ciasta do zamrażarki na 30 minut.",
+   "Większą część rozłóż na blasze 24 × 30 cm wyłożonej papierem i podpiecz w 180°C 15 minut.",
+   "Wyłóż odsączone prażone jabłka z cynamonem (ok. 1,5–2 kg jabłek).",
+   "Zamrożone ciasto zetrzyj na tarce na wierzch.",
+   "Piecz w 180°C 45–50 minut. Krój dopiero po ostudzeniu."
+  ],
+  "warn": []
+ },
+ "szarlotka/naturalne": {
+  "lines": [
+   "Mąki razem: 441 g",
+   "Ryżowa biała: 309 g",
+   "Skrobia ziemniaczana: 132 g",
+   "Zimne masło: 221 g",
+   "Cukier: 124 g",
+   "Jajka (bez skorupek): 79 g",
+   "Kwaśna śmietana 18%: 26 g",
+   "Proszek do pieczenia (bezglutenowy): 9 g"
+  ],
+  "oven": "180°C, 15 min spód + 45–50 min z jabłkami",
+  "steps": [
+   "Wymieszaj mąki (441 g), cukier i proszek. Dodaj zimne masło (221 g) i posiekaj na kruszonkę.",
+   "Dodaj jajka (79 g, ok. 2 jajka) i śmietanę, szybko zagnieć. Odłóż 1/3 ciasta do zamrażarki na 30 minut.",
+   "Większą część rozłóż na blasze 24 × 30 cm wyłożonej papierem i podpiecz w 180°C 15 minut.",
+   "Wyłóż odsączone prażone jabłka z cynamonem (ok. 1,5–2 kg jabłek).",
+   "Zamrożone ciasto zetrzyj na tarce na wierzch.",
+   "Piecz w 180°C 45–50 minut. Krój dopiero po ostudzeniu."
+  ],
+  "warn": []
+ },
+ "muffinki/schar": {
+  "lines": [
+   "Mąki razem: 263 g",
+   "Ryżowa biała: 79 g",
+   "Schär Mix C: 184 g",
+   "Mleko lub jogurt naturalny: 198 g",
+   "Olej: 100 g",
+   "Jajka (bez skorupek): 100 g",
+   "Cukier: 110 g",
+   "Proszek do pieczenia (bezglutenowy): 7.5 g",
+   "Sól: 2 g"
+  ],
+  "oven": "190°C 5 min, potem 175°C 15–18 min",
+  "steps": [
+   "Nagrzej piekarnik do 190°C. Formę wyłóż papilotkami.",
+   "Wymieszaj mąki (263 g), cukier, proszek i sól.",
+   "W drugiej misce roztrzep mleko lub jogurt (198 g), jajka (100 g, ok. 2 jajka) i olej.",
+   "Połącz obie masy łyżką, tylko do zwilżenia (najwyżej 15 ruchów). Teraz możesz dodać owoce lub czekoladę.",
+   "Nakładaj do 3/4 wysokości papilotek (ok. 65 g). Piecz 5 minut w 190°C, potem zmniejsz do 175°C i piecz 15–18 minut, aż patyczek będzie suchy."
+  ],
+  "warn": []
+ },
+ "muffinki/mleko": {
+  "lines": [
+   "Mąki razem: 263 g",
+   "Ryżowa biała: 79 g",
+   "Schär Mix C: 184 g",
+   "Mleko lub jogurt naturalny: 198 g",
+   "Olej: 100 g",
+   "Jajka (bez skorupek): 100 g",
+   "Cukier: 110 g",
+   "Proszek do pieczenia (bezglutenowy): 7.5 g",
+   "Sól: 2 g"
+  ],
+  "oven": "190°C 5 min, potem 175°C 15–18 min",
+  "steps": [
+   "Nagrzej piekarnik do 190°C. Formę wyłóż papilotkami.",
+   "Wymieszaj mąki (263 g), cukier, proszek i sól.",
+   "W drugiej misce roztrzep mleko lub jogurt (198 g), jajka (100 g, ok. 2 jajka) i olej.",
+   "Połącz obie masy łyżką, tylko do zwilżenia (najwyżej 15 ruchów). Teraz możesz dodać owoce lub czekoladę.",
+   "Nakładaj do 3/4 wysokości papilotek (ok. 65 g). Piecz 5 minut w 190°C, potem zmniejsz do 175°C i piecz 15–18 minut, aż patyczek będzie suchy."
+  ],
+  "warn": []
+ },
+ "muffinki/naturalne": {
+  "lines": [
+   "Mąki razem: 263 g",
+   "Ryżowa biała: 158 g",
+   "Skrobia ziemniaczana: 105 g",
+   "Mleko lub jogurt naturalny: 198 g",
+   "Olej: 100 g",
+   "Jajka (bez skorupek): 100 g",
+   "Cukier: 110 g",
+   "Proszek do pieczenia (bezglutenowy): 7.5 g",
+   "Sól: 2 g"
+  ],
+  "oven": "190°C 5 min, potem 175°C 15–18 min",
+  "steps": [
+   "Nagrzej piekarnik do 190°C. Formę wyłóż papilotkami.",
+   "Wymieszaj mąki (263 g), cukier, proszek i sól.",
+   "W drugiej misce roztrzep mleko lub jogurt (198 g), jajka (100 g, ok. 2 jajka) i olej.",
+   "Połącz obie masy łyżką, tylko do zwilżenia (najwyżej 15 ruchów). Teraz możesz dodać owoce lub czekoladę.",
+   "Nakładaj do 3/4 wysokości papilotek (ok. 65 g). Piecz 5 minut w 190°C, potem zmniejsz do 175°C i piecz 15–18 minut, aż patyczek będzie suchy."
+  ],
+  "warn": []
+ },
+ "uszka/schar": {
+  "lines": [
+   "Mąki razem: 293 g",
+   "Ryżowa biała: 44 g",
+   "Tapioka: 29 g",
+   "Schär Mix B: 220 g",
+   "Woda gorąca (ok. 90°C): 229 g",
+   "Masło lub olej: 15 g",
+   "Jajka (bez skorupek): 15 g",
+   "Psyllium: 3 g",
+   "Sól: 5.5 g"
+  ],
+  "oven": "gotowanie 2 min od wypłynięcia",
+  "steps": [
+   "Najpierw farsz (grzyby muszą się namoczyć): 30 g suszonych grzybów zalej szklanką wrzątku i odstaw na 1 godzinę.",
+   "Ugotuj grzyby w tej samej wodzie przez 20 minut. Odcedź i posiekaj drobno. Wymieszaj z 1 cebulą zeszkloną na łyżce oleju, dopraw solą i pieprzem. Możesz dodać 100 g kapusty kiszonej. Wystudź.",
+   "W misce wymieszaj mąki (293 g), sól i psyllium.",
+   "Wlej gorącą wodę (229 g) z tłuszczem, wymieszaj łyżką, a gdy przestygnie, dodaj jajko i zagnieć gładkie ciasto. Przykryj i odstaw na 15 minut.",
+   "Rozwałkuj cienko (ok. 1,5 mm) porcjami, resztę trzymaj pod miską. Wykrawaj kwadraty 4 × 4 cm.",
+   "Na każdy kwadrat nałóż odrobinę farszu, złóż w trójkąt, zlep i połącz rogi. Wyjdzie ok. 70 uszek.",
+   "Gotuj partiami we wrzątku z solą, 2 minuty od wypłynięcia. Wyjmuj łyżką cedzakową."
+  ],
+  "warn": []
+ },
+ "uszka/mleko": {
+  "lines": [
+   "Mąki razem: 293 g",
+   "Ryżowa biała: 44 g",
+   "Tapioka: 29 g",
+   "Schär Mix B: 220 g",
+   "Woda gorąca (ok. 90°C): 229 g",
+   "Masło lub olej: 15 g",
+   "Jajka (bez skorupek): 15 g",
+   "Psyllium: 3 g",
+   "Sól: 5.5 g"
+  ],
+  "oven": "gotowanie 2 min od wypłynięcia",
+  "steps": [
+   "Najpierw farsz (grzyby muszą się namoczyć): 30 g suszonych grzybów zalej szklanką wrzątku i odstaw na 1 godzinę.",
+   "Ugotuj grzyby w tej samej wodzie przez 20 minut. Odcedź i posiekaj drobno. Wymieszaj z 1 cebulą zeszkloną na łyżce oleju, dopraw solą i pieprzem. Możesz dodać 100 g kapusty kiszonej. Wystudź.",
+   "W misce wymieszaj mąki (293 g), sól i psyllium.",
+   "Wlej gorącą wodę (229 g) z tłuszczem, wymieszaj łyżką, a gdy przestygnie, dodaj jajko i zagnieć gładkie ciasto. Przykryj i odstaw na 15 minut.",
+   "Rozwałkuj cienko (ok. 1,5 mm) porcjami, resztę trzymaj pod miską. Wykrawaj kwadraty 4 × 4 cm.",
+   "Na każdy kwadrat nałóż odrobinę farszu, złóż w trójkąt, zlep i połącz rogi. Wyjdzie ok. 70 uszek.",
+   "Gotuj partiami we wrzątku z solą, 2 minuty od wypłynięcia. Wyjmuj łyżką cedzakową."
+  ],
+  "warn": []
+ },
+ "uszka/naturalne": {
+  "lines": [
+   "Mąki razem: 294 g",
+   "Ryżowa biała: 176 g",
+   "Skrobia ziemniaczana: 59 g",
+   "Tapioka: 59 g",
+   "Woda gorąca (ok. 90°C): 228 g",
+   "Masło lub olej: 15 g",
+   "Jajka (bez skorupek): 15 g",
+   "Psyllium: 3 g",
+   "Sól: 5.5 g"
+  ],
+  "oven": "gotowanie 2 min od wypłynięcia",
+  "steps": [
+   "Najpierw farsz (grzyby muszą się namoczyć): 30 g suszonych grzybów zalej szklanką wrzątku i odstaw na 1 godzinę.",
+   "Ugotuj grzyby w tej samej wodzie przez 20 minut. Odcedź i posiekaj drobno. Wymieszaj z 1 cebulą zeszkloną na łyżce oleju, dopraw solą i pieprzem. Możesz dodać 100 g kapusty kiszonej. Wystudź.",
+   "W misce wymieszaj mąki (294 g), sól i psyllium.",
+   "Wlej gorącą wodę (228 g) z tłuszczem, wymieszaj łyżką, a gdy przestygnie, dodaj jajko i zagnieć gładkie ciasto. Przykryj i odstaw na 15 minut.",
+   "Rozwałkuj cienko (ok. 1,5 mm) porcjami, resztę trzymaj pod miską. Wykrawaj kwadraty 4 × 4 cm.",
+   "Na każdy kwadrat nałóż odrobinę farszu, złóż w trójkąt, zlep i połącz rogi. Wyjdzie ok. 70 uszek.",
+   "Gotuj partiami we wrzątku z solą, 2 minuty od wypłynięcia. Wyjmuj łyżką cedzakową."
+  ],
+  "warn": []
+ },
+ "pyzy/schar": {
+  "lines": [
+   "Skrobia / mąki razem: 80 g",
+   "Skrobia ziemniaczana: 80 g",
+   "Surowe ziemniaki (starte i mocno odciśnięte): 448 g",
+   "Ugotowane ziemniaki (przeciśnięte, zimne): 240 g",
+   "Jajka (bez skorupek): 24 g",
+   "Sól: 8 g"
+  ],
+  "oven": "gotowanie 15–20 min na małym ogniu",
+  "steps": [
+   "Ugotuj część ziemniaków, przeciśnij przez praskę i wystudź. Potrzebujesz 240 g.",
+   "Surowe ziemniaki zetrzyj na najdrobniejszych oczkach i mocno odciśnij w gazie lub ściereczce. Potrzebujesz 448 g. Odciśnięty sok zostaw na 5 minut, wylej wodę, a białą skrobię z dna dodaj do ciasta.",
+   "Połącz oba rodzaje ziemniaków, skrobię (80 g), jajko (24 g, ok. 1 jajko) i sól. Wyrób gładkie ciasto.",
+   "Mokrymi dłońmi formuj kulki wielkości śliwki. W wersji z mięsem spłaszcz kulkę, nałóż łyżeczkę mięsnego farszu i zlep. Wyjdzie ok. 15 pyz.",
+   "Wkładaj do osolonego wrzątku, delikatnie zamieszaj, żeby nie przywarły. Gotuj na małym ogniu 15–20 minut od wypłynięcia. Podawaj ze skwarkami lub sosem."
+  ],
+  "warn": []
+ },
+ "pyzy/mleko": {
+  "lines": [
+   "Skrobia / mąki razem: 80 g",
+   "Skrobia ziemniaczana: 80 g",
+   "Surowe ziemniaki (starte i mocno odciśnięte): 448 g",
+   "Ugotowane ziemniaki (przeciśnięte, zimne): 240 g",
+   "Jajka (bez skorupek): 24 g",
+   "Sól: 8 g"
+  ],
+  "oven": "gotowanie 15–20 min na małym ogniu",
+  "steps": [
+   "Ugotuj część ziemniaków, przeciśnij przez praskę i wystudź. Potrzebujesz 240 g.",
+   "Surowe ziemniaki zetrzyj na najdrobniejszych oczkach i mocno odciśnij w gazie lub ściereczce. Potrzebujesz 448 g. Odciśnięty sok zostaw na 5 minut, wylej wodę, a białą skrobię z dna dodaj do ciasta.",
+   "Połącz oba rodzaje ziemniaków, skrobię (80 g), jajko (24 g, ok. 1 jajko) i sól. Wyrób gładkie ciasto.",
+   "Mokrymi dłońmi formuj kulki wielkości śliwki. W wersji z mięsem spłaszcz kulkę, nałóż łyżeczkę mięsnego farszu i zlep. Wyjdzie ok. 15 pyz.",
+   "Wkładaj do osolonego wrzątku, delikatnie zamieszaj, żeby nie przywarły. Gotuj na małym ogniu 15–20 minut od wypłynięcia. Podawaj ze skwarkami lub sosem."
+  ],
+  "warn": []
+ },
+ "pyzy/naturalne": {
+  "lines": [
+   "Skrobia / mąki razem: 80 g",
+   "Skrobia ziemniaczana: 80 g",
+   "Surowe ziemniaki (starte i mocno odciśnięte): 448 g",
+   "Ugotowane ziemniaki (przeciśnięte, zimne): 240 g",
+   "Jajka (bez skorupek): 24 g",
+   "Sól: 8 g"
+  ],
+  "oven": "gotowanie 15–20 min na małym ogniu",
+  "steps": [
+   "Ugotuj część ziemniaków, przeciśnij przez praskę i wystudź. Potrzebujesz 240 g.",
+   "Surowe ziemniaki zetrzyj na najdrobniejszych oczkach i mocno odciśnij w gazie lub ściereczce. Potrzebujesz 448 g. Odciśnięty sok zostaw na 5 minut, wylej wodę, a białą skrobię z dna dodaj do ciasta.",
+   "Połącz oba rodzaje ziemniaków, skrobię (80 g), jajko (24 g, ok. 1 jajko) i sól. Wyrób gładkie ciasto.",
+   "Mokrymi dłońmi formuj kulki wielkości śliwki. W wersji z mięsem spłaszcz kulkę, nałóż łyżeczkę mięsnego farszu i zlep. Wyjdzie ok. 15 pyz.",
+   "Wkładaj do osolonego wrzątku, delikatnie zamieszaj, żeby nie przywarły. Gotuj na małym ogniu 15–20 minut od wypłynięcia. Podawaj ze skwarkami lub sosem."
+  ],
+  "warn": []
+ }
+}

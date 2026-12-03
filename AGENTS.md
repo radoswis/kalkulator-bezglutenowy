@@ -34,4 +34,6 @@ Kalkulator ciast bezglutenowych (drożdżowe + bezdrożdżowe): z mąk w spiżar
 - Po większych zmianach zaktualizuj `docs/SZCZEGOLY.md`.
 
 ## Testy (przed wdrożeniem zmian w przepisach/krokach/urządzeniach)
-`node tests/proporcje.js`, `node tests/obciazenie.js`, `node tests/synchronizacja.js`, `node tests/minutniki.js`, `node tests/kroki.js` (Playwright). Kod 1 = błąd.
+`node tests/proporcje.js`, `node tests/wzorce.js`, `node tests/obciazenie.js`, `node tests/synchronizacja.js`, `node tests/minutniki.js`, `node tests/kroki.js` (Playwright), `node tests/pisownia.js` (nspell + dictionary-pl@2). Kod 1 = błąd. Uruchamiają się też same w GitHub Actions (`.github/workflows/testy.yml`).
+- `wzorce.js`: 21 przepisów × 3 spiżarnie zapisane w `tests/wzorce.json`. Zmiana zamierzona → `node tests/wzorce.js --update` i commit pliku. `pisownia.js`: słowo poprawne, a nieznane → `tests/slownik.txt`.
+- Zgłoszenia błędów od użytkownika: `GET /api/report` (lista), przycisk „Zgłoszone błędy” pod numerem wersji → „Kopiuj wszystkie”.

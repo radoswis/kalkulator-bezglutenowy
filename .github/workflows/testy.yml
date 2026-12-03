@@ -1,0 +1,34 @@
+# Testy uruchamiane automatycznie przy każdej zmianie na GitHubie (darmowe minuty GitHub Actions).
+# Czerwony znaczek przy commicie = coś się zepsuło; GitHub wyśle też e-mail.
+name: Testy
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  testy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalacja narzędzi testowych
+        run: |
+          npm i --no-save playwright nspell dictionary-pl@2
+          npx playwright install --with-deps chromium
+      - name: Proporcje
+        run: node tests/proporcje.js
+      - name: Wzorcowe przepisy
+        run: node tests/wzorce.js
+      - name: Obciążenie (losowe kombinacje)
+        run: node tests/obciazenie.js
+      - name: Synchronizacja
+        run: node tests/synchronizacja.js
+      - name: Minutniki
+        run: node tests/minutniki.js
+      - name: Kroki (przeglądarka)
+        run: node tests/kroki.js
+      - name: Pisownia
+        run: node tests/pisownia.js

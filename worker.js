@@ -5,6 +5,7 @@
  *  GET  /api/state/backups, POST /api/state/restore {at} – kopie zapasowe (najwyżej 1 na godzinę, 60 dni)
  *  Opcjonalny sekret HOME_CODE → wymagany nagłówek x-home-code (stan i etykiety)
  *  GET  /api/off?q=…     – wyszukiwanie mąki w Open Food Facts (nazwa lub kod kreskowy)
+ *  POST /api/report      – zgłoszenie błędu (krok przepisu lub błąd JS); GET – lista; DELETE ?id= | ?all=1 – usuń (KV "reports:v1", najwyżej 300)
  *  POST /api/label       – zdjęcie etykiety → Workers AI odczytuje skład i wartości odżywcze (brakujące szacuje)
  * Wszystko w darmowym limicie Cloudflare (KV: 1000 zapisów/dzień, zapisy w aplikacji są grupowane).
  */
@@ -97,6 +98,31 @@ async function cgiSearch(params) {
   const r = await fetch("https://world.openfoodfacts.org/cgi/search.pl?" + new URLSearchParams(params), { headers: UA, cf: { cacheTtl: 3600 } });
   if (!r.ok) throw new Error(`kod ${r.status}`);
   return (await r.json()).products || [];
+}
+
+// Zgłoszenia błędów z aplikacji (przycisk „Zgłoś błąd w tym kroku” i automatyczne błędy JS)
+const REPORTS_KEY = "reports:v1", REPORTS_MAX = 300;
+async function handleReport(req, env, url) {
+  const list = JSON.parse((await env.DATA.get(REPORTS_KEY)) || "[]");
+  if (req.method === "GET") return json(list);
+  if (req.method === "DELETE") {
+    const id = url.searchParams.get("id");
+    const left = url.searchParams.get("all") ? [] : list.filter(r => r.id !== id);
+    await env.DATA.put(REPORTS_KEY, JSON.stringify(left));
+    return json({ ok: true, left: left.length });
+  }
+  if (req.method !== "POST") return json({ error: "Metoda niedozwolona" }, 405);
+  const body = await req.text();
+  if (body.length > 8000) return json({ error: "Za długie zgłoszenie" }, 413);
+  let r; try { r = JSON.parse(body); } catch (e) { return json({ error: "Zły format" }, 400); }
+  const cut = (v, n) => String(v ?? "").slice(0, n);
+  const item = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), at: new Date().toISOString(), kind: cut(r.kind, 10) || "krok",
+    bake: cut(r.bake, 60), title: cut(r.title, 120), step: Number(r.step) || 0, text: cut(r.text, 1500), note: cut(r.note, 1000), dev: cut(r.dev, 30), ver: cut(r.ver, 20), err: cut(r.err, 1500) };
+  // ten sam błąd JS tylko raz (oszczędza zapisy KV)
+  if (item.kind === "js" && list.some(x => x.kind === "js" && x.err === item.err && x.ver === item.ver)) return json({ ok: true, dup: true });
+  list.unshift(item);
+  await env.DATA.put(REPORTS_KEY, JSON.stringify(list.slice(0, REPORTS_MAX)));
+  return json({ ok: true, id: item.id });
 }
 
 async function handleOff(url) {
@@ -300,6 +326,7 @@ export default {
       if (url.pathname === "/api/state" || url.pathname.startsWith("/api/state/")) return await handleState(req, env, url);
       if (url.pathname === "/api/timers" || url.pathname.startsWith("/api/timers/")) return await handleTimers(req, env, url);
       if (url.pathname === "/api/off") return await handleOff(url);
+      if (url.pathname === "/api/report") return codeOk(req, env) ? await handleReport(req, env, url) : needCode();
       if (url.pathname === "/api/label") return codeOk(req, env) ? await handleLabel(req, env) : needCode();
       if (url.pathname.startsWith("/api/")) return json({ error: "Nie ma takiego adresu." }, 404);
     } catch (e) {

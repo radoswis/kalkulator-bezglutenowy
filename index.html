@@ -931,7 +931,8 @@ function showStep(){if(!cur)return;if(!cur.view)cur.view=cookView(cur);const n=c
  $("cookNum").textContent=`Krok ${ci+1} z ${n}`;$("cookText").textContent=cur.view[ci];
  const fr=FRY[cur.id],isFry=fr&&FRY_STEP.test(cur.view[ci]);
  $("cookTimerBtns").innerHTML=(isFry?`<button type="button" class="btn" data-frystart>▶ Licznik ${fr[4]?"gotowania":"smażenia"}: ${frN()} ${fr[2]>1?"partii":"szt."} (${fr[1]?"odwróć po "+fmtDur(fr[0])+", gotowe po "+fmtDur(fr[1]):fmtDur(fr[0])})</button>`:"")
-  +riseBtn(cur.view[ci])+findTimes(cur.view[ci]).map(m=>`<button type="button" class="chip" data-timer="${m}">Minutnik ${fmtDur(m)}</button>`).join("");
+  +riseBtn(cur.view[ci])+findTimes(cur.view[ci]).map(m=>`<button type="button" class="chip" data-timer="${m}">Minutnik ${fmtDur(m)}</button>`).join("")
+  +`<button type="button" class="linkbtn" data-report>Zgłoś błąd w tym kroku</button><div data-reportbox hidden></div>`;
  document.querySelector("[data-cookprev]").disabled=ci===0;const nx=document.querySelector("[data-cooknext]");nx.textContent=ci===n-1?"Koniec":"Dalej →"}
 // Tryb gotowania (v2.22.1): kroki uzupełnione o MUM5 i wybrane urządzenie
 const txt=h=>{const d=document.createElement("div");d.innerHTML=h;d.querySelectorAll("svg").forEach(x=>x.remove());return d.textContent.replace(/\s+/g," ").trim()};
@@ -1090,6 +1091,31 @@ $("openSamsung").onclick=()=>{const t=location.origin+"/";location.href="intent:
 
 // ===== Wersja, lista zmian, aktualizacja =====
 $("appVer").textContent=`Wersja ${self.APP_VERSION} (${self.APP_CHANGELOG[0].d})`;
+// ===== Zgłoszenia błędów (v2.36) =====
+// Krok: przycisk w trybie gotowania → krótka notka → serwer (KV). Błędy JS wysyłane same (najwyżej 3 na sesję).
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const devName=()=>{try{return curDev+(useMum?"+MUM5":"")}catch(e){return ""}};
+function sendReport(o){return fetch("/api/report",{method:"POST",headers:apiHeaders({"content-type":"application/json"}),body:JSON.stringify(Object.assign({ver:self.APP_VERSION,dev:devName()},o))}).then(r=>r.ok).catch(()=>false)}
+document.addEventListener("click",e=>{
+ const rb=e.target.closest("[data-report]");if(rb){const box=document.querySelector("[data-reportbox]");box.hidden=!box.hidden;
+  if(!box.hidden){box.innerHTML=`<label for="repNote">Co jest nie tak? (np. literówka, niejasne zdanie, zły czas)</label><textarea id="repNote" rows="3" style="width:100%"></textarea><button type="button" class="btn" data-repsend>Wyślij zgłoszenie</button> <span id="repMsg" role="status"></span>`;$("repNote").focus()}return}
+ if(e.target.closest("[data-repsend]")){const note=$("repNote").value.trim();$("repMsg").textContent="Wysyłam…";
+  sendReport({kind:"krok",bake:cur&&cur.id,title:cur&&cur.title,step:ci+1,text:cur&&cur.view?cur.view[ci]:"",note}).then(ok=>{$("repMsg").textContent=ok?"Dziękuję, zgłoszenie zapisane.":"Nie udało się wysłać – sprawdź internet i spróbuj ponownie.";if(ok)setTimeout(()=>{const b=document.querySelector("[data-reportbox]");if(b)b.hidden=true},1500)});return}
+ if(e.target.closest("[data-replist]")){showReports();return}
+ const del=e.target.closest("[data-repdel]");if(del){fetch("/api/report?"+(del.dataset.repdel==="all"?"all=1":"id="+del.dataset.repdel),{method:"DELETE",headers:apiHeaders()}).then(showReports);return}
+ if(e.target.closest("[data-repcopy]")){navigator.clipboard&&navigator.clipboard.writeText($("repAll").textContent).then(()=>{$("repCopyMsg").textContent="Skopiowane – wklej w rozmowie z Claude."});return}
+});
+let jsErrs=0;const jsErr=(msg)=>{if(jsErrs++>=3)return;sendReport({kind:"js",bake:cur&&cur.id,title:cur&&cur.title,step:$("cook").hidden?0:ci+1,err:String(msg).slice(0,1500)})};
+window.addEventListener("error",e=>jsErr((e.message||"")+" @ "+(e.filename||"").split("/").pop()+":"+(e.lineno||"")));
+window.addEventListener("unhandledrejection",e=>{const m=String(e.reason&&e.reason.message||e.reason||"");if(!/fetch|network|Failed to fetch|aborted|NetworkError/i.test(m))jsErr("Promise: "+m)});
+// Lista zgłoszeń – pod numerem wersji
+{const w=document.createElement("div");w.innerHTML=`<button type="button" class="linkbtn" data-replist>Zgłoszone błędy</button><div id="repList"></div>`;$("appVer").after(w)}
+function showReports(){$("repList").textContent="Wczytuję…";fetch("/api/report",{headers:apiHeaders()}).then(r=>r.json()).then(L=>{
+ if(!Array.isArray(L)||!L.length){$("repList").textContent="Brak zgłoszeń.";return}
+ const txt=L.map(r=>`[${r.at.slice(0,16).replace("T"," ")}] ${r.kind==="js"?"BŁĄD JS":"KROK"} | ${r.title||r.bake||"-"}${r.step?" | krok "+r.step:""} | ${r.dev} | v${r.ver}\n${r.note?"Uwaga: "+r.note+"\n":""}${r.text?"Tekst: "+r.text+"\n":""}${r.err?"Błąd: "+r.err+"\n":""}`).join("\n");
+ $("repList").innerHTML=`<p>${L.length} zgłoszeń. <button type="button" class="btn" data-repcopy>Kopiuj wszystkie</button> <button type="button" class="linkbtn" data-repdel="all">Usuń wszystkie</button> <span id="repCopyMsg" role="status"></span></p>`
+  +L.map(r=>`<div class="note"><b>${r.kind==="js"?"Błąd aplikacji":"Krok "+r.step}</b> – ${esc(r.title||r.bake||"")} <small>(${r.at.slice(0,10)}, ${esc(r.dev)})</small><br>${esc(r.note||r.err||"")}<br><small>${esc((r.text||"").slice(0,200))}</small> <button type="button" class="linkbtn" data-repdel="${r.id}">Usuń</button></div>`).join("")
+  +`<pre id="repAll" hidden>${esc(txt)}</pre>`}).catch(()=>{$("repList").textContent="Nie udało się pobrać zgłoszeń."})}
 $("chgBody").innerHTML=self.APP_CHANGELOG.map(c=>`<h3>${c.v} · ${c.d}</h3><ul>${c.t.map(x=>`<li>${x}</li>`).join("")}</ul>`).join("");
 $("chgBtn").onclick=()=>{const d=$("chgList");d.hidden=false;d.open=!d.open;if(d.open)d.scrollIntoView({behavior:"smooth",block:"start"})};
 let swReg=null,reloading=false;

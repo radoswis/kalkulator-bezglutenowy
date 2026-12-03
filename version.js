@@ -1,6 +1,9 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.36.0", d: "03.12.2026", t: ["W trybie krok po kroku: przycisk „Zgłoś błąd w tym kroku” – napisz, co jest nie tak (literówka, niejasne zdanie, zły czas), a zgłoszenie zapisze się na serwerze razem z przepisem i numerem kroku.",
+    "Pod numerem wersji: „Zgłoszone błędy” – lista zgłoszeń z przyciskiem „Kopiuj wszystkie” (do wklejenia w rozmowie z Claude). Błędy aplikacji zapisują się same.",
+    "Testy uruchamiają się same przy każdej zmianie; doszły testy wzorcowych przepisów i pisowni."] },
   { v: "2.35.0", d: "29.11.2026", t: ["Nowy dodatek w spiżarni: mleko w proszku odtłuszczone. Zaznacz je, a przepisy same dobiorą ilość: chleby i bułki 4%, słodkie drożdżowe 3%, pizza i placki 1,5%, kruche 3%; smażone, biszkopty i ciasta lane – bez mleka.",
     "Z mlekiem w proszku skórka ładniej się rumieni, a miękisz jest miększy i wolniej czerstwieje. Aplikacja dodaje tyle samo wody co mleka i obniża temperaturę o ok. 5°C. Ocena „Blady wierzch” zwiększa, a „Za ciemne” zmniejsza dawkę."] },
   { v: "2.34.0", d: "29.11.2026", t: ["Przegląd kroków wszystkich 140 przepisów: w ok. 40 ciastach i ciastkach doszedł krok „Włącz piekarnik” we właściwym momencie (z minutnikiem 15 min).",
