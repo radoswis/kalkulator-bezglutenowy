@@ -1,6 +1,7 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.37.0", d: "04.12.2026", t: ["Nowy przepis: chrupiące nuggetsy ziemniaczane – z ugotowanych ziemniaków i sera, bez chleba (mąki dobiera aplikacja), smażone w oleju albo pieczone w air fryerze."] },
   { v: "2.36.0", d: "03.12.2026", t: ["W trybie krok po kroku: przycisk „Zgłoś błąd w tym kroku” – napisz, co jest nie tak (literówka, niejasne zdanie, zły czas), a zgłoszenie zapisze się na serwerze razem z przepisem i numerem kroku.",
     "Pod numerem wersji: „Zgłoszone błędy” – lista zgłoszeń z przyciskiem „Kopiuj wszystkie” (do wklejenia w rozmowie z Claude). Błędy aplikacji zapisują się same.",
     "Testy uruchamiają się same przy każdej zmianie; doszły testy wzorcowych przepisów i pisowni."] },

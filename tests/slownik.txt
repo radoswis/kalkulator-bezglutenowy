@@ -77,3 +77,4 @@ flexi
 fryer
 xiaomi
 optigrillu
+nuggetsy

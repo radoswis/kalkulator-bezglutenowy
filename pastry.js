@@ -994,6 +994,20 @@
         "Smaż po 4 plastry, 7–8 minut, w połowie obróć szczypcami, aż będą złote.",
         "Odsącz na podniesionym koszu i na ręczniku papierowym. Posyp cukrem pudrem z cynamonem."
       ] },
+    // Chrupiące nuggetsy ziemniaczane (inspiracja: „Crispy Potato Nuggets”, Zach Choi ASMR). Oryginał wiąże ciasto chlebem tostowym –
+    // tu zamiast chleba mąka dobierana przez silnik (skrobia + mąka ryżowa/mix wchłaniają wilgoć ziemniaków i rozluźniają środek).
+    { id: "nuggetsy_ziemniaczane", name: "Chrupiące nuggetsy ziemniaczane", category: "Przekąski i wytrawne", rheologyClass: "RHEO_CURD_POTATO_DUMPLINGS",
+      basis: "total", flourPct: 14, components: [["potatoes", 68.2], ["cheese", 12], ["eggs", 5], ["salt", 0.8]], target: { starch: [60, 85], protein: [0, 6], fiber: [0, 3] }, prefer: { szi: 0.5 },
+      unitWeight: 20, defaultCount: 30, unit: "sztuka", bakeNote: "smażenie w oleju 175°C, 2–3 min z każdej strony",
+      steps: c => [
+        `Ugotuj ziemniaki w osolonej wodzie, przeciśnij przez praskę jeszcze gorące i wystudź całkowicie – najlepiej 30 minut w lodówce. Potrzebujesz ${c.g("potatoes")}.`,
+        `Dodaj drobno starty ser (${c.g("cheese")}, np. gouda lub parmezan), jajko (${c.g("eggs")}), sól, pół łyżeczki czosnku w proszku i szczyptę pieprzu. Wsyp mąki (${c.flour}) i szybko zagnieć gładkie ciasto.`,
+        `Uformuj wałki grubości ok. 2 cm i pokrój na kawałki po ok. ${c.pw} g (wyjdzie ok. ${c.pcs} sztuk). Każdy lekko spłaszcz i obtocz w 2 łyżkach skrobi ziemniaczanej – dzięki temu skórka będzie chrupiąca.`,
+        "Ułóż na talerzu i schłódź w lodówce 15 minut – nie rozpadną się w oleju.",
+        "W garnku lub na głębokiej patelni rozgrzej olej (ok. 2 cm) do 175°C. Bez termometru: wrzuć mały kawałek ciasta – ma od razu mocno skwierczeć.",
+        "Smaż partiami, po 8–10 sztuk, 2–3 minuty z każdej strony, aż będą złote. Nie wrzucaj wszystkich naraz, bo olej ostygnie i nasiąkną tłuszczem.",
+        "Wyjmij łyżką cedzakową na ręcznik papierowy i od razu lekko posól. Podawaj gorące z ketchupem albo sosem czosnkowym."
+      ] },
     { id: "krazki_cebulowe", device: "fry", name: "Krążki cebulowe w cieście (lub kalmary)", category: "Przekąski i wytrawne", rheologyClass: "RHEO_BATTER_COATING_SUSPENSION",
       basis: "flour", components: [["iceWater", 115], ["eggs", 15], ["oil", 5], ["bakingPowder", 2.5], ["salt", 2.0]], prefer: { kuk: 0.15 },
       unitWeight: 450, defaultCount: 1, unit: "porcja na ok. 500 g cebuli", bakeNote: "frytkownica olejowa, 180°C, 4–5 min",
