@@ -998,7 +998,25 @@
     // tu zamiast chleba mąka dobierana przez silnik (skrobia + mąka ryżowa/mix wchłaniają wilgoć ziemniaków i rozluźniają środek).
     { id: "nuggetsy_ziemniaczane", name: "Chrupiące nuggetsy ziemniaczane", category: "Przekąski i wytrawne", rheologyClass: "RHEO_CURD_POTATO_DUMPLINGS",
       basis: "total", flourPct: 14, components: [["potatoes", 68.2], ["cheese", 12], ["eggs", 5], ["salt", 0.8]], target: { starch: [60, 85], protein: [0, 6], fiber: [0, 3] }, prefer: { szi: 0.5 },
-      unitWeight: 20, defaultCount: 30, unit: "sztuka", bakeNote: "smażenie w oleju 175°C, 2–3 min z każdej strony",
+      unitWeight: 20, defaultCount: 30, unit: "sztuka", bakeNote: "smażenie w oleju 175°C, 4–5 min",
+      // Inne urządzenia: od kroku 4 (indeks 3) zamiast smażenia na patelni – wersja dla urządzenia (index.html: renderPastry)
+      ovenAlt: { mode: "pizza", note: "piekarnik 210°C, 20–25 min" }, devFrom: 3,
+      devSteps: k => k === "fry" ? [
+        "Ułóż na talerzu i schłódź w lodówce 15 minut – nie rozpadną się w oleju.",
+        "Wlej olej do frytkownicy między znaczniki MIN i MAX, ustaw termostat na 175°C i poczekaj, aż zgaśnie lampka (ok. 10 minut).",
+        "Smaż w koszyku partiami, po ok. 10 sztuk, 4–5 minut, aż będą złote. Gdy zadzwoni minutnik „odwróć”, potrząśnij koszykiem, żeby się nie posklejały.",
+        "Podnieś koszyk, odcieknij chwilę nad olejem, przełóż na ręcznik papierowy i od razu lekko posól. Podawaj gorące z ketchupem albo sosem czosnkowym."
+      ] : k === "air" ? [
+        "Ułóż na talerzu i schłódź w lodówce 15 minut – lepiej trzymają kształt.",
+        "Nuggetsy posmaruj pędzelkiem albo spryskaj olejem (ok. 1 łyżka na całą porcję) – bez oleju nie będą chrupiące.",
+        "Ułóż je w koszu w jednej warstwie, z odstępami (ok. 12–15 sztuk naraz). Piecz 12–15 minut, w połowie przewróć.",
+        "Od razu lekko posól. Kolejną partię wkładaj do gorącej frytkownicy. Podawaj gorące z ketchupem albo sosem czosnkowym."
+      ] : k === "oven" ? [
+        "Ułóż nuggetsy na blasze wyłożonej papierem do pieczenia, z odstępami, i schłódź w lodówce 15 minut. W tym czasie włącz piekarnik, żeby się nagrzał.",
+        "Posmaruj nuggetsy pędzelkiem albo spryskaj olejem (ok. 2 łyżki na całą porcję) – bez oleju nie będą chrupiące.",
+        "Piecz w 210°C przez 20–25 minut. Po 12 minutach przewróć je łopatką, żeby zarumieniły się z obu stron.",
+        "Od razu lekko posól. Podawaj gorące z ketchupem albo sosem czosnkowym."
+      ] : null,
       steps: c => [
         `Ugotuj ziemniaki w osolonej wodzie, przeciśnij przez praskę jeszcze gorące i wystudź całkowicie – najlepiej 30 minut w lodówce. Potrzebujesz ${c.g("potatoes")}.`,
         `Dodaj drobno starty ser (${c.g("cheese")}, np. gouda lub parmezan), jajko (${c.g("eggs")}), sól, pół łyżeczki czosnku w proszku i szczyptę pieprzu. Wsyp mąki (${c.flour}) i szybko zagnieć gładkie ciasto.`,

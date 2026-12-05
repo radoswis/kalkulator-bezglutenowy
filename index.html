@@ -860,6 +860,8 @@ function withPreheat(st){const dev=(()=>{try{return curDev}catch(e){return "uni"
 function withMilk(st,r){const l=(r.lines||[]).find(x=>x.key==="milkpow");if(!l)return st;const i=st.findIndex(x=>/mąk/i.test(x));if(i<0)return st;
  return st.map((x,k)=>k===i?x+` Razem z mąkami wsyp mleko w proszku (${l.grams} g).`:x)}
 function renderPastry(r,b,D){
+ // przepis z wersjami na urządzenia (np. nuggetsy): od b.devFrom kroki dla wybranego urządzenia
+ {const k=(()=>{try{return curDev==="gorenje"?"oven":curDev}catch(e){return "uni"}})(),alt=b.devSteps&&b.devSteps(k);if(alt)r=Object.assign({},r,{steps:[...r.steps.slice(0,b.devFrom),...alt]})}
  r=Object.assign({},r,{steps:withMilk(withPreheat(r.steps),r)});
  cur={id:b.id,title:b.name,steps:r.steps,lines:r.lines,pcs:pcsOf(b,D)};
  const p=r.profile,t=p.target;
@@ -1325,7 +1327,7 @@ const GOR_HOT={pizza_neapol:"Ustaw 300°C (maksimum). Blachę lub kamień rozgrz
 const GOR_MULTI=new Set("pierniczki kruche_ciastka cookies biscoff krakersy lamance taralli cantucci rogaliki_serowe paluszki_serowe biszkopty_tiramisu tartaletki muffinki muffinki_wytrawne gougeres parzone scones".split(" "));
 const NO_OVEN=/smaż|patelni|^gotowanie|na parze|gofrownic|rondel|^olej/i;
 const isGor=()=>curDev==="gorenje";
-function gorMode(b){return NO_OVEN.test(b.bakeNote||"")?null:GOR[GOR_ID[b.id]||"gd"]}
+function gorMode(b){if(b.ovenAlt)return GOR[b.ovenAlt.mode];return NO_OVEN.test(b.bakeNote||"")?null:GOR[GOR_ID[b.id]||"gd"]}
 // Tryb z wybranym wariantem pary (prefs.gorSteam): „para” = woda w głębokiej blasze na 2. poziomie, wypiek na 3.; „bez” = bez pary
 function gorModeV(b){const m=gorMode(b);if(!m||!m.steam)return m;return prefs.gorSteam==="bez"?Object.assign({},m,{name:m.name.replace(" + para",""),steam:0}):Object.assign({},m,{lvl:"3. poziom"})}
 // Tekst kroków drożdżowych (ovenPlan) w wersji pod Gorenje
@@ -1339,7 +1341,7 @@ function gorCard(b){if(!isGor())return "";let m=gorMode(b);
  const canSteam=m&&m.steam,noSteam=canSteam&&prefs.gorSteam==="bez";m=gorModeV(b);
  const seg=canSteam?`<div class="seg" role="group" aria-label="Para"><button type="button" data-gsteam="para" aria-pressed="${!noSteam}">Pieczenie z parą</button><button type="button" data-gsteam="bez" aria-pressed="${noSteam}">Pieczenie bez pary</button></div>`:"";
  if(!m)return `<div class="ovencard"><div><b>Gorenje</b><span>Ten przepis nie używa piekarnika (patelnia, garnek, gofrownica lub para).</span></div></div>`;
- const hot=GOR_HOT[b.id],T=tOf(b.bakeNote),lv=parseInt(m.lvl)||2;
+ const hot=GOR_HOT[b.id],T=tOf(b.ovenAlt?b.ovenAlt.note:b.bakeNote),lv=parseInt(m.lvl)||2;
  const shelves=[4,3,2,1].map(n=>`<rect x="14" y="${8+(4-n)*14}" width="72" height="3" rx="1.5" class="${n===lv?"sh on":"sh"}"/><text x="92" y="${11+(4-n)*14}" class="sn">${n}</text>`).join("")+(m.steam?`<rect x="18" y="31" width="64" height="5" rx="2" class="wt"/>`:"");
  const oven=`<svg viewBox="0 0 104 72" class="ovsvg" role="img" aria-label="Poziom ${lv}${m.steam?", blacha z wodą na poziomie 2":""}"><rect x="4" y="2" width="86" height="66" rx="8" class="ob"/>${shelves}</svg>`;
  const st=[`Pokrętło trybu: <img src="gorenje/${m.img}.png" alt="" class="inl2"> <b>${m.name}</b>`,`Temperatura: <b>${hot?hot.match(/\d{3}°C/)[0]:T?T+"°C":"jak w przepisie"}</b>`,`Blacha: <b>${m.lvl}</b>`];
@@ -1381,7 +1383,8 @@ const AIR_PART={
  bread:[L("chleb_jasny chleb_gryczany chleb_ziarnisty chleb_proteinowy chleb_owsiany bagietka ciabatta bulka_tarta chalka brioche babka"),"Tylko mały bochenek lub keks: połowa porcji (do ok. 450 g ciasta), forma do 16 cm. Po 15 minutach przykryj wierzch folią, żeby się nie przypalił."],
  pizza:[L("pizza_patelnia pizza_blacha pizza_neapol pinsa focaccia calzone"),"Jeden placek do 18 cm średnicy naraz, na papierze perforowanym. Dodatki dopiero na podpieczony spód (po 4–5 min)."],
  cake:[L("banana_bread babka_piaskowa marchewkowe ciasto_jogurtowe murzynek piernik placek_kruszonka quiche tarta szarlotka crostata mazurek francuskie lasagne"),"Połowa porcji w foremce 16–18 cm. Wierzch szybko się rumieni – po 10 minutach przykryj folią."],
- fried:[L("paczki bomboloni oponki panzerotti paczki_serowe langosz panierka nuggetsy_ziemniaczane"),"Wersja pieczona zamiast smażonej: posmaruj lub spryskaj olejem, układaj w jednej warstwie z odstępami. Wyjdą mniej puszyste i mniej rumiane niż z oleju."],
+ nug:[L("nuggetsy_ziemniaczane"),"Wersja pieczona: posmaruj olejem, w jednej warstwie z odstępami, 200°C, 12–15 min, w połowie przewróć."],
+ fried:[L("paczki bomboloni oponki panzerotti paczki_serowe langosz panierka"),"Wersja pieczona zamiast smażonej: posmaruj lub spryskaj olejem, układaj w jednej warstwie z odstępami. Wyjdą mniej puszyste i mniej rumiane niż z oleju."],
  zap:[L("zapiekanki"),"Bułki są tu krótsze, ok. 16 cm po ok. 100 g (przeliczone w kroku formowania) – piecz po 2 naraz. Same zapiekanki z gotowych bułek wychodzą tu szybko – ser rumieni się w kilka minut."],
  boiled:[L("pierogi kopytka gnocchi placki_ziemniaczane"),"Najpierw zrób jak w przepisie (ugotuj lub uformuj), potem odsmaż bez tłuszczu: posmaruj olejem, 200°C, 8–12 min, w połowie obróć."]};
 const AIR_NO=[[L("biszkopt biszkopt_kakaowy rolada biszkopty_tiramisu torta_caprese sernik"),"Silny nawiew i mała komora: biszkopt opadnie, a sernik upiecze się nierówno."],
@@ -1395,7 +1398,7 @@ const OPTI_PLATE=L("piadina tortilla czapati podplomyki naan pita gozleme placki
 const OPTI_WAFFLE=L("gofry gofry_bialkowe gofry_ziemniaczane gofry_pizzowe");
 const OPTI_TRAY=L("brownie ciasto_jogurtowe placek_kruszonka crumble clafoutis pizza_patelnia focaccia quiche lasagne cookies murzynek");
 const OPTI_PART=L("placki_ziemniaczane placki_twarogowe");
-const FRY_YES=L("paczki bomboloni oponki faworki roze_karnawalowe paczki_serowe panzerotti langosz racuchy tempura panierka parzone");
+const FRY_YES=L("nuggetsy_ziemniaczane paczki bomboloni oponki faworki roze_karnawalowe paczki_serowe panzerotti langosz racuchy tempura panierka parzone");
 const FRY_PART=L("pierogi placki_ziemniaczane");
 const OPTI_T=[110,150,165,190,205,230,255,270];
 const tOf=n=>{const t=[...String(n||"").matchAll(/(\d{3})°C/g)].map(m=>+m[1]);return t.length?t[t.length-1]:0};
@@ -1403,7 +1406,7 @@ const minOf=n=>{const m=[...String(n||"").matchAll(/(\d+)–(\d+) min/g)];return
 function devFit(b,k){
  if(k==="uni")return{ok:"yes"};
  if(b.device)return k===b.device?{ok:"yes",acc:b.optiAcc}:{ok:"no",why:`Przepis przygotowany pod: ${DEVS[b.device].short}.`};
- if(k==="stove")return gorMode(b)?{ok:"no",why:"Ten przepis piecze się w piekarniku."}:{ok:"yes"};
+ if(k==="stove")return gorMode(b)&&!b.ovenAlt?{ok:"no",why:"Ten przepis piecze się w piekarniku."}:{ok:"yes"};
  if(k==="gorenje")return gorMode(b)?{ok:"yes"}:{ok:"no",why:"Ten przepis nie używa piekarnika."};
  if(k==="air"){if(AIR_YES.has(b.id))return{ok:"yes"};for(const g in AIR_PART)if(AIR_PART[g][0].has(b.id))return{ok:"part",why:AIR_PART[g][1]};
   for(const [s,w] of AIR_NO)if(s.has(b.id))return{ok:"no",why:w};return{ok:"no",why:"Ten przepis nie nadaje się do frytkownicy beztłuszczowej."}}

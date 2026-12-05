@@ -1,6 +1,7 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.38.0", d: "05.12.2026", t: ["Nuggetsy ziemniaczane na każde urządzenie: frytkownica olejowa (175°C, 4–5 min w koszyku), air fryer (200°C, 12–15 min), piekarnik Gorenje (210°C, 20–25 min z przewracaniem) i patelnia. Kroki zmieniają się po wybraniu urządzenia."] },
   { v: "2.37.0", d: "04.12.2026", t: ["Nowy przepis: chrupiące nuggetsy ziemniaczane – z ugotowanych ziemniaków i sera, bez chleba (mąki dobiera aplikacja), smażone w oleju albo pieczone w air fryerze."] },
   { v: "2.36.0", d: "03.12.2026", t: ["W trybie krok po kroku: przycisk „Zgłoś błąd w tym kroku” – napisz, co jest nie tak (literówka, niejasne zdanie, zły czas), a zgłoszenie zapisze się na serwerze razem z przepisem i numerem kroku.",
     "Pod numerem wersji: „Zgłoszone błędy” – lista zgłoszeń z przyciskiem „Kopiuj wszystkie” (do wklejenia w rozmowie z Claude). Błędy aplikacji zapisują się same.",
