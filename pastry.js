@@ -81,6 +81,8 @@
     cheesecakeQuark: { label: "Twaróg sernikowy (zmielony)" },
     potatoes:      { label: "Ugotowane ziemniaki (przeciśnięte, zimne)" },
     rawPotatoes:   { label: "Surowe ziemniaki (starte i mocno odciśnięte)" },
+    onion:         { label: "Cebula (obrana, starta)" },
+    pepper:        { label: "Pieprz mielony", micro: true },
     darkChocolate: { label: "Czekolada gorzka 64–70%" },
     chocolateChips:{ label: "Czekolada posiekana lub kropelki" },
     banana:        { label: "Dojrzałe banany (rozgniecione)" },
@@ -539,15 +541,56 @@
         `Na każdy kwadrat nałóż odrobinę farszu, złóż w trójkąt, zlep i połącz rogi. Wyjdzie ok. ${c.pcs} uszek.`,
         "Gotuj partiami we wrzątku z solą, 2 minuty od wypłynięcia. Wyjmuj łyżką cedzakową."
       ] },
-    { id: "placki_ziemniaczane", name: "Placki ziemniaczane", category: "Naleśniki, gofry i panierki", rheologyClass: "RHEO_CURD_POTATO_DUMPLINGS",
-      basis: "total", flourPct: 8, components: [["rawPotatoes", 82], ["eggs", 8], ["salt", 1.0]], target: { starch: [70, 100], protein: [0, 4], fiber: [0, 3] }, prefer: { szi: 0.5 },
-      unitWeight: 70, defaultCount: 10, unit: "placek", bakeNote: "smażenie na oleju, 3–4 min z każdej strony",
-      steps: c => [
-        `Zetrzyj surowe ziemniaki na drobnych oczkach razem z 1 małą cebulą i mocno odciśnij przez ściereczkę. Potrzebujesz ${c.g("rawPotatoes")}. Odlany sok odstaw na chwilę i zlej wodę, a osiadłą na dnie skrobię dodaj z powrotem do ziemniaków.`,
-        `Dodaj jajka (${c.g("eggs")}), mąki (${c.flour}) i sól. Wymieszaj.`,
-        `Smaż na rozgrzanym oleju, nakładając po ok. ${c.pw} g i rozpłaszczając łyżką, 3–4 minuty z każdej strony, aż będą złote i chrupiące.`,
-        "Odsącz na ręczniku papierowym. Podawaj ze śmietaną, cukrem albo gulaszem."
-      ] },
+    // Placki ziemniaczane – receptura dopracowana (v2.39). Źródła i założenia:
+    // • proporcje z najwyżej ocenianych polskich przepisów (Smaker, Moje Wypieki: ok. 1 kg ziemniaków, 1 cebula, 1 jajko, 2–3 łyżki mąki)
+    //   i metody latkes (Serious Eats / America's Test Kitchen: mocne odciśnięcie, powrót skrobi z soku, małe placki);
+    // • skład ziemniaka: ok. 79% wody, 15–18% skrobi, 2% białka (tabele IŻŻ/USDA); po odciśnięciu ok. 25–30% soku i oddaniu skrobi z dna
+    //   masa ma ok. 72% wody – mąki wystarcza ok. 6% masy (więcej = placki gumowate, „ciastowate”);
+    // • cebula starta wcześniej: związki siarki z cebuli hamują oksydazę polifenolową (ciemnienie masy);
+    // • olej 170–175°C i kolor złoty, piekarnik do 220°C: zalecenia Rozporządzenia Komisji (UE) 2017/2158 (akryloamid) dla produktów
+    //   ziemniaczanych; ziemniaki przechowywane powyżej 6°C (w lodówce rosną cukry redukujące → ciemniejsze placki, więcej akryloamidu).
+    // Kroki od indeksu 5 (devFrom) zależą od urządzenia: patelnia (domyślnie), frytkownica, OptiGrill, air fryer, piekarnik Gorenje (ovenAlt).
+    { id: "placki_ziemniaczane", name: "Placki ziemniaczane (chrupiące)", category: "Naleśniki, gofry i panierki", rheologyClass: "RHEO_CURD_POTATO_DUMPLINGS",
+      basis: "total", flourPct: 6, components: [["rawPotatoes", 77], ["onion", 8], ["eggs", 8], ["salt", 1.0], ["pepper", 0.1]],
+      target: { starch: [70, 100], protein: [0, 4], fiber: [0, 3] }, prefer: { szi: 0.7 },
+      unitWeight: 70, defaultCount: 10, unit: "placek", bakeNote: "patelnia, olej 170–175°C, łącznie 5–7 min (3–4 i 2–3 na stronę)",
+      ovenAlt: { mode: "gd", note: "piekarnik 220°C, łącznie 22–26 min" }, devFrom: 5,
+      devSteps: k => k === "fry" ? [
+        "Wlej olej do frytkownicy między znaczniki MIN i MAX, ustaw termostat na 170°C i poczekaj, aż zgaśnie lampka. Kosz opuść do oleju pusty – placki położone na koszu by się do niego przykleiły.",
+        "Smaż po 4 placki: nabierz ok. 70 g masy na łyżkę zwilżoną w oleju, rozpłaszcz w łyżce na grubość ok. 7 mm i zsuń prosto do oleju. Wypłyną po ok. 1 minucie. Po 2–3 minutach obróć je łyżką cedzakową i smaż jeszcze ok. 2 minuty, aż będą złote, nie brązowe. Przed każdą partią zamieszaj masę i poczekaj, aż zgaśnie lampka.",
+        "Podnieś kosz, odcieknij chwilę nad olejem i odkładaj placki na kratkę, nie jeden na drugi.",
+        "Podawaj od razu: ze śmietaną 18%, z cukrem, z wędzonym łososiem albo jako placek po węgiersku (z gulaszem)."
+      ] : k === "opti" ? [
+        "Płyty OptiGrilla posmaruj cienko olejem rzepakowym (pędzelkiem albo ręcznikiem papierowym).",
+        "Na nagrzane płyty kładź po 4 placki: po ok. 70 g masy, rozpłaszczone na grubość ok. 7 mm, z wierzchu posmarowane olejem. Zamknij pokrywę i smaż 6–8 minut bez obracania, aż będą złote. Przed każdą partią zamieszaj masę i posmaruj płyty.",
+        "Gotowe placki odkładaj na kratkę, nie jeden na drugi, bo para od spodu zmiękcza skórkę.",
+        "Podawaj od razu: ze śmietaną 18%, z cukrem, z wędzonym łososiem albo jako placek po węgiersku (z gulaszem)."
+      ] : k === "air" ? [
+        "Wytnij krążek papieru perforowanego na dno kosza i posmaruj go olejem. Na całą porcję zużyjesz ok. 2 g oleju na placek (papier i wierzchy).",
+        "Układaj po 3 placki: po ok. 70 g masy, rozpłaszczone na grubość ok. 7 mm, z odstępami, z wierzchu posmarowane olejem. Piecz 9 minut w 200°C, obróć i piecz jeszcze 5–9 minut, aż będą złote, nie brązowe. Przed każdą partią zamieszaj masę.",
+        "Gotowe placki odkładaj na kratkę, nie jeden na drugi. Kolejną partię wkładaj do gorącej frytkownicy.",
+        "Podawaj od razu: ze śmietaną, z tzatzikami albo z gulaszem."
+      ] : k === "oven" ? [
+        "Nagrzej piekarnik do 220°C razem z pustą blachą na drugim poziomie od dołu. Gorąca blacha od spodu działa jak patelnia – na zimnej placki się duszą.",
+        "Arkusz papieru do pieczenia posmaruj cienko olejem. Nakładaj po ok. 70 g masy i rozpłaszczaj na placki grubości 6–7 mm, z odstępami ok. 2 cm. Wierzch posmaruj olejem (razem ok. 2 g oleju na placek).",
+        "Przenieś papier z plackami na gorącą blachę i piecz 14 minut w 220°C. Obróć placki szeroką łopatką i piecz jeszcze 8–12 minut, aż będą złote, nie brązowe.",
+        "Podawaj od razu: ze śmietaną, z tzatzikami albo z gulaszem."
+      ] : null,
+      steps: c => {
+        const pot = parseFloat(c.g("rawPotatoes")) || 0, peeled = Math.round(pot / 0.72 / 50) * 50, whole = Math.round(peeled / 0.87 / 50) * 50;
+        return [
+          `Weź ziemniaki mączyste (typ C lub BC, w sklepie „do placków” lub „do frytek”), trzymane w chłodnym miejscu, ale nie w lodówce. Z lodówki są słodsze, w gorącym tłuszczu za szybko ciemnieją i robią się gorzkawe. Obierz ok. ${peeled} g ziemniaków (ok. ${whole} g przed obraniem).`,
+          `Do dużej miski zetrzyj na drobnych oczkach cebulę (${c.g("onion")}). Ziemniaki ścieraj na tych samych drobnych oczkach partiami, po 2–3 sztuki, i każdą partię od razu odciśnij w ściereczce lub gazie nad drugą miską. Odciśnięte ziemniaki od razu wymieszaj z cebulą, wtedy masa nie ciemnieje. Jeśli wolisz placki bardziej chrupiące, z koronkowym brzegiem, połowę ziemniaków zetrzyj na grubych oczkach.`,
+          `Zważ odciśniętą masę bez cebuli: potrzebujesz ${c.g("rawPotatoes")}, czyli ok. 70–75% wagi obranych ziemniaków. Jeśli waży więcej, odciśnij mocniej. Woda z masy zamienia się w gorącym tłuszczu w parę, a wtedy placki wychodzą miękkie i nasiąkają olejem.`,
+          "Sok z ziemniaków zostaw na 10 minut. Ostrożnie zlej wodę. Białą skrobię z dna dodaj do masy, bo to najlepsze spoiwo i źródło chrupkości.",
+          `Dodaj jajko (${c.g("eggs")}), mąki (${c.flour}) i pieprz (${c.g("pepper")}). Wymieszaj łyżką. Sól (${c.g("salt")}) wmieszaj dopiero tuż przed pierwszą partią, bo wyciąga z ziemniaków wodę i masa rzednie.`,
+          "Na żeliwną lub stalową patelnię (26–28 cm) wlej olej rzepakowy rafinowany, warstwą 3–4 mm (ok. 60–80 ml). Rozgrzej go do 170–175°C: kropla masy od razu skwierczy i otacza się bąbelkami. Nie grzej mocniej, bo powyżej 175°C powstaje dużo więcej szkodliwego akryloamidu.",
+          `Smaż po 3–4 placki naraz, żeby olej nie stygł. Nakładaj po ok. ${c.pw} g masy (ok. 2 łyżki) i rozpłaszczaj na grubość 6–8 mm (średnica ok. 10 cm). Smaż 3–4 minuty, aż brzegi będą złote i chrupiące, obróć raz i smaż jeszcze 2–3 minuty. Mają być złote, nie brązowe. Przed każdą partią zamieszaj masę i dolej oleju.`,
+          "Gotowe placki odkładaj na kratkę ustawioną na blasze, nie jeden na drugi, bo para od spodu zmiękcza skórkę. Ręcznik papierowy przyłóż tylko na chwilę, żeby odsączyć olej.",
+          "Podawaj od razu: ze śmietaną 18%, z cukrem, z wędzonym łososiem albo jako placek po węgiersku (z gulaszem)."
+        ];
+      },
+      tip: "<b>Dlaczego tak:</b> ziemniak ma ok. 79% wody i 15–18% skrobi. Mocne odciśnięcie (ok. 25–30% soku) i oddanie skrobi z dna zostawia w masie ok. 72% wody, dlatego wystarczy tylko ok. 6% mąki (najlepiej skrobia ziemniaczana z odrobiną mąki ryżowej). Więcej mąki daje placki gumowate. Skrobia ścina się w 58–66°C i spaja placek, jajko wiąże go od 62°C, a złota skórka powstaje dopiero po odparowaniu wody z powierzchni. <b>Ciepłe na później:</b> trzymaj na kratce w piekarniku nagrzanym do 100°C, najwyżej 20 minut. <b>Odgrzewanie:</b> air fryer 190°C przez 4–5 minut albo sucha patelnia (mikrofalówka je rozmiękcza). <b>Mrożenie:</b> usmażone i wystudzone zamroź pojedynczo na tacy, potem przełóż do woreczka. Odgrzewaj bez rozmrażania: 200°C, 8–10 minut." },
     { id: "knedle", name: "Knedle ze śliwkami", category: "Pierogi, kluski i makarony (bez drożdży)", rheologyClass: "RHEO_CURD_POTATO_DUMPLINGS",
       basis: "total", flourPct: 30, components: [["potatoes", 62], ["eggs", 7], ["salt", 0.8]], target: { starch: [55, 75] }, prefer: { szi: 0.3 },
       unitWeight: 70, defaultCount: 10, unit: "knedel", bakeNote: "gotowanie 5–6 min od wypłynięcia", sweet: true,
@@ -1265,6 +1308,13 @@
     if (calib.water) {
       const liq = comps.filter(([k]) => LIQUIDS.includes(k)).sort((a, z) => z[1] - a[1])[0];
       if (liq) comps = comps.map(([k, p]) => (k === liq[0] ? [k, Math.max(0, p + calib.water)] : [k, p]));
+      // Bez płynu (placki, kopytka, leniwe): wilgoć niesie ziemniak lub twaróg – zmień jego stosunek do mąk
+      // (1 pkt oceny = 1,5% tego składnika; „za mokre” −2 → ok. 3% mniej ziemniaków na tę samą ilość mąki).
+      else {
+        const WET = ["rawPotatoes", "potatoes", "quark", "cheesecakeQuark", "banana"];
+        const wet = comps.filter(([k]) => WET.includes(k)).sort((a, z) => z[1] - a[1])[0];
+        if (wet) comps = comps.map(([k, p]) => (k === wet[0] ? [k, Math.max(0, p * (1 + calib.water * 0.015))] : [k, p]));
+      }
     }
     // Mleko w proszku (jeśli w spiżarni): tylko tam, gdzie pomaga (kruche: kolor), +1 g płynu na 1 g
     const milkP = pantryIds.includes("milkpow") ? G.milkDose(bake, calib) : 0;

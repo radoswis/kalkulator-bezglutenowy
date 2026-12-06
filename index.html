@@ -931,7 +931,7 @@ function riseBtn(t){const r=/(urosn|urośnie|napusz)/i.test(t)&&!/nie jest wyras
 function startRise(v){const [a,p,what]=v.split("|");if(p)startTimer(+p*60,`włącz ${what}`);startTimer(+a*60,"koniec wyrastania – sprawdź, czy urosły (najwyżej 15 min dłużej)")}
 function showStep(){if(!cur)return;if(!cur.view)cur.view=cookView(cur);const n=cur.view.length;ci=Math.max(0,Math.min(n-1,ci));
  $("cookNum").textContent=`Krok ${ci+1} z ${n}`;$("cookText").textContent=cur.view[ci];
- const fr=FRY[cur.id],isFry=fr&&FRY_STEP.test(cur.view[ci]);
+ const fr=fryOf(cur.id),isFry=fr&&FRY_STEP.test(cur.view[ci]);
  $("cookTimerBtns").innerHTML=(isFry?`<button type="button" class="btn" data-frystart>▶ Licznik ${fr[4]?"gotowania":"smażenia"}: ${frN()} ${fr[2]>1?"partii":"szt."} (${fr[1]?"odwróć po "+fmtDur(fr[0])+", gotowe po "+fmtDur(fr[1]):fmtDur(fr[0])})</button>`:"")
   +riseBtn(cur.view[ci])+findTimes(cur.view[ci]).map(m=>`<button type="button" class="chip" data-timer="${m}">Minutnik ${fmtDur(m)}</button>`).join("")
   +`<button type="button" class="linkbtn" data-report>Zgłoś błąd w tym kroku</button><div data-reportbox hidden></div>`;
@@ -997,15 +997,18 @@ const FRY={tortilla:[50,50,1,"Placek"],nalesniki:[75,30,1,"Naleśnik"],pancakes:
  oponki:[150,150,4,"Partia"],paczki:[150,150,3,"Partia"],langosz:[150,150,1,"Langosz"],faworki:[8,8,4,"Partia"],naan:[120,120,1,"Placek"],
  english_muffin:[480,480,4,"Partia"],tempura:[270,0,5,"Partia"],bajgle:[60,60,2,"Partia"],precle:[60,60,2,"Partia"],
  pierogi:[150,0,12,"Partia",1],leniwe:[120,0,15,"Partia",1],kopytka:[150,0,20,"Partia",1],kluski_slaskie:[150,0,15,"Partia",1],gnocchi:[60,0,25,"Partia",1],pyzy:[1050,0,8,"Partia",1],
- uszka:[120,0,20,"Partia",1],knedle:[330,0,6,"Partia",1],kluski_kladzione:[210,0,15,"Partia",1],placki_ziemniaczane:[210,210,4,"Partia"],nuggetsy_ziemniaczane:[150,150,10,"Partia"],placki_twarogowe:[180,180,4,"Partia"],
+ uszka:[120,0,20,"Partia",1],knedle:[330,0,6,"Partia",1],kluski_kladzione:[210,0,15,"Partia",1],placki_ziemniaczane:[210,165,4,"Partia"],nuggetsy_ziemniaczane:[150,150,10,"Partia"],placki_twarogowe:[180,180,4,"Partia"],
  paczki_serowe:[270,0,6,"Partia"],bliny:[90,60,4,"Partia"],podplomyki:[90,90,1,"Placek"],
  gyoza:[120,0,10,"Partia"],czapati:[60,60,1,"Placek"],placki_dymka:[180,180,1,"Placek"],gozleme:[180,180,1,"Placek"],piadina:[90,90,1,"Placek"],ravioli:[210,0,15,"Partia",1],
  panzerotti:[120,120,3,"Partia"],bomboloni:[150,150,4,"Partia"],roze_karnawalowe:[60,20,3,"Partia"],placuszki_bananowe:[120,90,4,"Partia"],taralli:[60,0,10,"Partia",1],
  jablka_w_ciescie:[240,210,4,"Partia"],krazki_cebulowe:[270,0,1,"Partia"],pieczarki_w_ciescie:[210,210,8,"Partia"]};
+// Inne czasy w innym urządzeniu (v2.39): placki ziemniaczane – frytkownica (pływają, krócej), OptiGrill (bez obracania)
+const FRY_DEV={fry:{placki_ziemniaczane:[150,120,4,"Partia"]},opti:{placki_ziemniaczane:[390,0,4,"Partia"]}};
+const fryOf=id=>{const d=(()=>{try{return curDev}catch(e){return "uni"}})();return (FRY_DEV[d]&&FRY_DEV[d][id])||FRY[id]};
 const FRY_STEP=/smaż|patelni|obgotuj|wrzątk|gotuj partiami/i;
 let fry=null;
-const frN=()=>{const f=FRY[cur.id];return Math.max(1,Math.ceil((cur.pcs||1)/f[2]))};
-function fryStart(){const f=FRY[cur.id],k=1+(calFor(cur.id).time||0)/100;fry={title:cur.title,a:Math.round(f[0]*k),b:Math.round(f[1]*k),word:f[3],float:!!f[4],n:frN(),i:1,phase:f[4]?0:1,end:f[4]?0:Date.now()+f[0]*1000,left:0};renderTimers()}
+const frN=()=>{const f=fryOf(cur.id);return Math.max(1,Math.ceil((cur.pcs||1)/f[2]))};
+function fryStart(){const f=fryOf(cur.id),k=1+(calFor(cur.id).time||0)/100;fry={title:cur.title,a:Math.round(f[0]*k),b:Math.round(f[1]*k),word:f[3],float:!!f[4],n:frN(),i:1,phase:f[4]?0:1,end:f[4]?0:Date.now()+f[0]*1000,left:0};renderTimers()}
 function fryTick(now){if(!fry||fry.left||!fry.end||now<fry.end)return;
  if(fry.phase===1&&fry.b){fry.phase=2;fry.end=now+fry.b*1000;beep()}else{fry.phase=3;fry.end=0;beep()}timersChanged()}
 function fryHtml(now){if(!fry)return"";const f=fry,rem=f.left||Math.max(0,Math.ceil((f.end-now)/1000));
@@ -1386,7 +1389,8 @@ const AIR_PART={
  nug:[L("nuggetsy_ziemniaczane"),"Wersja pieczona: posmaruj olejem, w jednej warstwie z odstępami, 200°C, 12–15 min, w połowie przewróć."],
  fried:[L("paczki bomboloni oponki panzerotti paczki_serowe langosz panierka"),"Wersja pieczona zamiast smażonej: posmaruj lub spryskaj olejem, układaj w jednej warstwie z odstępami. Wyjdą mniej puszyste i mniej rumiane niż z oleju."],
  zap:[L("zapiekanki"),"Bułki są tu krótsze, ok. 16 cm po ok. 100 g (przeliczone w kroku formowania) – piecz po 2 naraz. Same zapiekanki z gotowych bułek wychodzą tu szybko – ser rumieni się w kilka minut."],
- boiled:[L("pierogi kopytka gnocchi placki_ziemniaczane"),"Najpierw zrób jak w przepisie (ugotuj lub uformuj), potem odsmaż bez tłuszczu: posmaruj olejem, 200°C, 8–12 min, w połowie obróć."]};
+ placki:[L("placki_ziemniaczane"),"Wersja pieczona zamiast smażenia: placki grubości 7 mm na papierze perforowanym posmarowanym olejem, wierzch też posmaruj olejem. 200°C, 14–18 min, obróć po 9 min. Brzegi mniej chrupiące niż z patelni."],
+ boiled:[L("pierogi kopytka gnocchi"),"Najpierw zrób jak w przepisie (ugotuj lub uformuj), potem odsmaż bez tłuszczu: posmaruj olejem, 200°C, 8–12 min, w połowie obróć."]};
 const AIR_NO=[[L("biszkopt biszkopt_kakaowy rolada biszkopty_tiramisu torta_caprese sernik"),"Silny nawiew i mała komora: biszkopt opadnie, a sernik upiecze się nierówno."],
  [L("nalesniki pancakes racuchy bliny placuszki_bananowe placki_twarogowe gofry gofry_bialkowe gofry_ziemniaczane gofry_pizzowe"),"Ciasto lejące – potrzebna patelnia albo gofrownica (gofry: OptiGrill z płytami do gofrów)."],
  [L("faworki roze_karnawalowe tempura"),"Za lekkie i cienkie – nawiew je porwie, a bez oleju nie zrobią się chrupiące. Użyj frytkownicy olejowej."],
@@ -1398,6 +1402,8 @@ const OPTI_PLATE=L("piadina tortilla czapati podplomyki naan pita gozleme placki
 const OPTI_WAFFLE=L("gofry gofry_bialkowe gofry_ziemniaczane gofry_pizzowe");
 const OPTI_TRAY=L("brownie ciasto_jogurtowe placek_kruszonka crumble clafoutis pizza_patelnia focaccia quiche lasagne cookies murzynek");
 const OPTI_PART=L("placki_ziemniaczane placki_twarogowe");
+// Przepisy z OPTI_PART z własną temperaturą, czasem i opisem: [°C, czas, dlaczego]
+const OPTI_SET={placki_ziemniaczane:[230,"6–8 min","Płyty grillowe i placki cienko posmaruj olejem. Placki grubości ok. 7 mm, zamknij pokrywę: 230°C, 6–8 min bez obracania (surowy ziemniak potrzebuje dłużej niż 2–4 min). Wyjdą płaskie, z paskami z grilla i mniej chrupiące niż z patelni."]};
 const FRY_YES=L("nuggetsy_ziemniaczane paczki bomboloni oponki faworki roze_karnawalowe paczki_serowe panzerotti langosz racuchy tempura panierka parzone");
 const FRY_PART=L("pierogi placki_ziemniaczane");
 const OPTI_T=[110,150,165,190,205,230,255,270];
@@ -1411,9 +1417,9 @@ function devFit(b,k){
  if(k==="air"){if(AIR_YES.has(b.id))return{ok:"yes"};for(const g in AIR_PART)if(AIR_PART[g][0].has(b.id))return{ok:"part",why:AIR_PART[g][1]};
   for(const [s,w] of AIR_NO)if(s.has(b.id))return{ok:"no",why:w};return{ok:"no",why:"Ten przepis nie nadaje się do frytkownicy beztłuszczowej."}}
  if(k==="opti"){if(OPTI_PLATE.has(b.id))return{ok:"yes",acc:"plate"};if(OPTI_WAFFLE.has(b.id))return{ok:"yes",acc:"waffle"};if(OPTI_TRAY.has(b.id))return{ok:"part",acc:"tray",why:"Na brytfance Snacking & Baking: połowa porcji, warstwa ciasta do ok. 3 cm."};
-  if(OPTI_PART.has(b.id))return{ok:"part",acc:"plate",why:"Na płytach grillowych posmarowanych olejem – placki wyjdą płaskie, z paskami z grilla."};
+  if(OPTI_PART.has(b.id))return{ok:"part",acc:"plate",why:OPTI_SET[b.id]?OPTI_SET[b.id][2]:"Na płytach grillowych posmarowanych olejem – placki wyjdą płaskie, z paskami z grilla."};
   return{ok:"no",why:"OptiGrill dociska płytami (wysokość do 4 cm) – wyrośnięte ciasto, chleb i ciasta lejące się nie upieką."}}
- if(k==="fry"){if(FRY_YES.has(b.id))return{ok:"yes"};if(FRY_PART.has(b.id))return{ok:"part",why:b.id==="pierogi"?"Pierogi smażone: najpierw ugotuj, osusz, potem 2–3 min w 180°C.":"Placki w głębokim oleju: 170°C, nakładaj łyżką, 3–4 min."};
+ if(k==="fry"){if(FRY_YES.has(b.id))return{ok:"yes"};if(FRY_PART.has(b.id))return{ok:"part",why:b.id==="pierogi"?"Pierogi smażone: najpierw ugotuj, osusz, potem 2–3 min w 180°C.":"Placki w głębokim oleju, 170°C: zsuwaj je z łyżki prosto do oleju, po 4 naraz (z kosza by się przykleiły), obróć po 2–3 min, razem ok. 4–5 min. Brzegi mniej koronkowe niż z patelni, środek bardziej równy."};
   return{ok:"no",why:"Frytkownica olejowa służy tylko do smażenia w głębokim tłuszczu."}}
  return{ok:"no"}}
 const VB=()=>curDev==="uni"?BAKES:BAKES.filter(b=>devFit(b,curDev).ok!=="no");
@@ -1437,11 +1443,11 @@ function devCard(b){const k=curDev;if(k==="uni"||k==="stove")return "";if(k==="g
   body=`<div class="drow">${airDial(t,ms)}${STEPS(["Pokrętłem wybierz „Ręczne”",`Naciśnij, ustaw <b>${t}°C</b>`,`Naciśnij, ustaw <b>${ms}</b>`,"Naciśnij – start"])}</div>
   ${two?airLayers(false):""}
   <small>Rozgrzej pustą frytkownicę 3–5 min. Ciasto na papierze perforowanym lub w foremce silikonowej, z odstępami, nie wyżej niż do linii MAX. Napis <span class="pilldark">Potrząśnij</span> przy cieście zignoruj – sprawdź tylko kolor.${done?"":" Temperatura o 20°C niższa i czas krótszy niż w piekarniku."}</small>`}
- if(k==="opti"){const t=b.device==="opti"&&T?T:f.acc==="waffle"?200:f.acc==="plate"?240:OPTI_T.reduce((a,c)=>Math.abs(c-(T||180))<Math.abs(a-(T||180))?c:a,190),acc=f.acc||"tray";
-  const tm=acc==="waffle"?(mm?`${mm[0]}–${mm[1]} min`:"5–7 min"):acc==="plate"?(b.device?`${mm?mm[0]+"–"+mm[1]:"8–10"} min`:"2–4 min"):(mm?`${mm[0]}–${mm[1]} min`:"wg przepisu");
+ if(k==="opti"){const os=OPTI_SET[b.id],t=os?os[0]:b.device==="opti"&&T?T:f.acc==="waffle"?200:f.acc==="plate"?240:OPTI_T.reduce((a,c)=>Math.abs(c-(T||180))<Math.abs(a-(T||180))?c:a,190),acc=f.acc||"tray";
+  const tm=os?os[1]:acc==="waffle"?(mm?`${mm[0]}–${mm[1]} min`:"5–7 min"):acc==="plate"?(b.device?`${mm?mm[0]+"–"+mm[1]:"8–10"} min`:"2–4 min"):(mm?`${mm[0]}–${mm[1]} min`:"wg przepisu");
   body=`${optiPanel(t,acc)}<div class="facts"><span>${tm}</span><span>${acc==="waffle"?"2 gofry naraz":acc==="plate"?"bez obracania":"warstwa do 3 cm"}</span><span>czekaj na sygnał</span></div>
   ${STEPS(acc==="tray"?["Ciasto do zimnej brytfanki","Wymień dolną płytę na brytfankę, zamknij",`Tryb ręczny, ustaw <b>${t}°C</b>, OK`,"Piecze po sygnale nagrzania"]:[acc==="waffle"?"Załóż płyty do gofrów":"Załóż płyty grillowe","Zamknij, wybierz tryb ręczny",`Ustaw <b>${t}°C</b>, OK – czekaj na sygnał (4–7 min)`,acc==="waffle"?"Wlej ciasto do połowy wgłębień, zamknij":"Połóż placki, zamknij pokrywę"])}`}
- if(k==="fry"){const t=Math.max(150,Math.min(190,T||175)),n=(FRY[b.id]&&FRY[b.id][2])||4;
+ if(k==="fry"){const t=Math.max(150,Math.min(190,(f.ok==="part"&&tOf(f.why))||T||175)),fo=FRY_DEV.fry[b.id]||FRY[b.id],n=(fo&&fo[2])||4;
   body=`${fryGauge(t)}<div class="facts">${batch(n)}<span>${n} w partii</span>${mm?`<span>${mm[0]}–${mm[1]} min</span>`:""}${b.device==="fry"?"<span>wg tabeli producenta</span>":""}</div>
   <small>Opuszczaj kosz dopiero, gdy zgaśnie kontrolka grzania. Nie przepełniaj kosza – olej za bardzo stygnie. Odsącz na podniesionym koszu, potem na ręczniku. Nigdy nie wkładaj mokrego ani oszronionego ciasta.</small>`}
  return `<div class="ovencard${f.ok==="part"?" part":""}">${devIcon(k,40)}<div><b>${d.short}${f.ok==="part"?": da się, ale…":""}</b>${f.ok==="part"?`<span>${f.why}</span>`:""}${body}</div></div>`}
@@ -1451,10 +1457,10 @@ function renderDevSeg(b){const box=$("devSeg");if(!box||!b)return;const fits=DEV
 let useMum=false;try{useMum=localStorage.getItem("gf_mum")==="1"}catch(e){}
 const MUM_T={hak:"Hak do zagniatania",flexi:"Końcówka Profi Flexi",whisk:"Końcówka do ubijania",hand:"Ręcznie"};
 const MUM_LIM={hak:1600,flexi:2200,whisk:1500};
-const MUM_HAND=new Set(["leniwe","kopytka","nuggetsy_ziemniaczane","kluski_slaskie","gnocchi","pyzy","knedle","beszamel","panierka"]);
+const MUM_HAND=new Set(["leniwe","kopytka","nuggetsy_ziemniaczane","placki_ziemniaczane","kluski_slaskie","gnocchi","pyzy","knedle","beszamel","panierka"]);
 const MUM_LAM=new Set(["croissant","rogale_marcinskie","francuskie","paluchy_francuskie","lamance"]);
 function mumSpec(b){const c=b.rheologyClass||"",id=b.id,W="Składniki odważ wcześniej na dokładnej wadze kuchennej (co 1 g) – waga w MUM5 mierzy co 5 g, za mało precyzyjnie do drożdży, soli i psyllium.",T="Czasy odliczysz minutnikiem w „Gotuj krok po kroku”.";
- if(MUM_HAND.has(id))return{tool:"hand",sp:[0,0],steps:[id==="beszamel"?"Beszamel gotujesz w rondlu – MUM5 nie jest tu potrzebny.":id==="panierka"?"Panierkę wymieszasz widelcem w misce – MUM5 nie jest potrzebny.":"To ciasto zagnieć ręcznie: w misce MUM5 robi się klejące i za rzadkie."]};
+ if(MUM_HAND.has(id))return{tool:"hand",sp:[0,0],steps:[id==="beszamel"?"Beszamel gotujesz w rondlu – MUM5 nie jest tu potrzebny.":id==="panierka"?"Panierkę wymieszasz widelcem w misce – MUM5 nie jest potrzebny.":id==="placki_ziemniaczane"?"Masę wymieszasz łyżką w pół minuty. Mieszanie w MUM5 wyciska z ziemniaków sok i masa robi się rzadka.":"To ciasto zagnieć ręcznie: w misce MUM5 robi się klejące i za rzadkie."]};
  if(/^RHEO_(POURABLE|FREE_STANDING|TENSILE|LAMINATED|STIFF|ENRICHED)/.test(c)){const pour=/POURABLE/.test(c),rich=/ENRICHED/.test(c),min=pour?4:rich?5:/STIFF/.test(c)?6:5;
   const s=["Załóż <b>hak do zagniatania</b>. "+W,"Najpierw wlej <b>płyny</b> (woda, mleko, jajka), potem mąki, psyllium i drożdże – instrukcja Bosch zaleca płyny jako pierwsze przy mokrych ciastach drożdżowych.",`<b>30 s na 1</b>, potem <b>${min} min na ${pour?"2":"2–3"}</b>. ${T}`];
   if(rich)s.push("Miękkie masło dodawaj po kawałku przez otwór w pokrywie, na 2.");
