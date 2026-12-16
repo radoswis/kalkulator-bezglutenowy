@@ -12,7 +12,7 @@ for(const b of G.ALL_BAKES){const D=b.unitWeight*b.defaultCount;
   if(Math.abs(r.total-d)>Math.max(2,d*0.01))err.push(`${tag}: bilans ${r.total}`);
   const fl=L.find(l=>l.key==="flour"),subs=L.filter(l=>l.sub);if(fl&&subs.length){const s=subs.reduce((a,l)=>a+l.grams,0);if(Math.abs(s-fl.grams)>subs.length)err.push(`${tag}: suma mąk ${s}≠${fl.grams}`)}
   const st=(r.steps||[]).join(" ");if(/NaN|undefined|\b0 g\b/.test(st))err.push(`${tag}: pusta wartość w krokach`);
-  if(b.family!=="pastry"){const pc=k=>(L.find(x=>x.key===k)||{}).pct;const s=pc("salt"),y=pc("yeast");
+  if(b.family!=="pastry"){const pc=k=>(L.find(x=>x.key===k)||{}).pct;const mixS=(r.blend||[]).reduce((a,x)=>a+(x.ingredient.saltPct||0)*x.share,0),s=pc("salt")==null?null:pc("salt")+mixS,y=pc("yeast");
    if(s!=null&&(s<1.2||s>2.6))warn.push(`${tag}: sól ${s}%`);if(y!=null&&(y<0.5||y>7.5))warn.push(`${tag}: drożdże ${y}%`)}
   if(b.preferFlour&&pn==="pelna"&&f===1)for(const id of Object.keys(b.preferFlour))if(!subs.some(l=>l.key===id))err.push(`${tag}: brak mąki z nazwy (${id})`);
  }}

@@ -5,9 +5,9 @@
    "Schär Mix B: 233 g",
    "Tapioka: 15 g",
    "Ryżowa biała: 44 g",
-   "Woda do dolania: 260 g",
+   "Woda do dolania: 261 g",
    "Psyllium: 9.5 g",
-   "Sól: 5.5 g",
+   "Sól: 4 g",
    "Drożdże świeże: 13 g",
    "Olej rzepakowy: 12 g",
    "Cukier: 8.5 g"
@@ -18,13 +18,13 @@
  },
  "zapiekanki/mleko": {
   "lines": [
-   "Mąki razem: 280 g",
-   "Schär Mix B: 224 g",
+   "Mąki razem: 281 g",
+   "Schär Mix B: 225 g",
    "Tapioka: 14 g",
    "Ryżowa biała: 42 g",
-   "Woda do dolania: 263 g",
+   "Woda do dolania: 264 g",
    "Psyllium: 9 g",
-   "Sól: 5.5 g",
+   "Sól: 3.5 g",
    "Drożdże świeże: 12 g",
    "Olej rzepakowy: 11 g",
    "Cukier: 8.5 g",
@@ -53,12 +53,12 @@
  },
  "chleb_jasny/schar": {
   "lines": [
-   "Mąki razem: 335 g",
-   "Schär Mix B: 268 g",
+   "Mąki razem: 336 g",
+   "Schär Mix B: 269 g",
    "Ryżowa biała: 67 g",
    "Woda do dolania: 323 g",
    "Psyllium: 11 g",
-   "Sól: 6.5 g",
+   "Sól: 5 g",
    "Drożdże świeże: 15 g",
    "Oliwa / masło: 6.5 g",
    "Cukier: 3.5 g"
@@ -69,12 +69,12 @@
  },
  "chleb_jasny/mleko": {
   "lines": [
-   "Mąki razem: 323 g",
-   "Schär Mix B: 258 g",
+   "Mąki razem: 324 g",
+   "Schär Mix B: 259 g",
    "Ryżowa biała: 65 g",
-   "Woda do dolania: 324 g",
+   "Woda do dolania: 325 g",
    "Psyllium: 10 g",
-   "Sól: 6.5 g",
+   "Sól: 4.5 g",
    "Drożdże świeże: 14 g",
    "Oliwa / masło: 6.5 g",
    "Cukier: 3 g",
@@ -103,12 +103,12 @@
  },
  "chleb_tostowy/schar": {
   "lines": [
-   "Mąki razem: 305 g",
-   "Schär Mix B: 244 g",
+   "Mąki razem: 306 g",
+   "Schär Mix B: 245 g",
    "Ryżowa biała: 61 g",
    "Woda do dolania: 348 g",
    "Psyllium: 7.5 g",
-   "Sól: 6 g",
+   "Sól: 4.5 g",
    "Drożdże świeże: 13 g",
    "Oliwa / masło: 12 g",
    "Cukier: 9 g"
@@ -119,12 +119,12 @@
  },
  "chleb_tostowy/mleko": {
   "lines": [
-   "Mąki razem: 295 g",
-   "Schär Mix B: 236 g",
+   "Mąki razem: 296 g",
+   "Schär Mix B: 237 g",
    "Ryżowa biała: 59 g",
-   "Woda do dolania: 346 g",
+   "Woda do dolania: 347 g",
    "Psyllium: 7 g",
-   "Sól: 6 g",
+   "Sól: 4 g",
    "Drożdże świeże: 13 g",
    "Oliwa / masło: 12 g",
    "Cukier: 9 g",
@@ -153,13 +153,13 @@
  },
  "english_muffin/schar": {
   "lines": [
-   "Mąki razem: 307 g",
-   "Schär Mix B: 246 g",
+   "Mąki razem: 308 g",
+   "Schär Mix B: 247 g",
    "Tapioka: 15 g",
    "Ryżowa biała: 46 g",
-   "Woda do dolania: 281 g",
+   "Woda do dolania: 282 g",
    "Psyllium: 10 g",
-   "Sól: 5.5 g",
+   "Sól: 3.5 g",
    "Drożdże świeże: 13 g",
    "Oliwa / masło: 15 g",
    "Cukier: 9 g"
@@ -170,13 +170,13 @@
  },
  "english_muffin/mleko": {
   "lines": [
-   "Mąki razem: 302 g",
-   "Schär Mix B: 242 g",
+   "Mąki razem: 304 g",
+   "Schär Mix B: 243 g",
    "Tapioka: 15 g",
-   "Ryżowa biała: 45 g",
+   "Ryżowa biała: 46 g",
    "Woda do dolania: 281 g",
    "Psyllium: 10 g",
-   "Sól: 5.5 g",
+   "Sól: 3.5 g",
    "Drożdże świeże: 13 g",
    "Oliwa / masło: 15 g",
    "Cukier: 9 g",
@@ -205,13 +205,13 @@
  },
  "kajzerki/schar": {
   "lines": [
-   "Mąki razem: 315 g",
-   "Schär Mix B: 252 g",
+   "Mąki razem: 316 g",
+   "Schär Mix B: 253 g",
    "Tapioka: 16 g",
    "Ryżowa biała: 47 g",
-   "Woda do dolania: 275 g",
+   "Woda do dolania: 276 g",
    "Psyllium: 10 g",
-   "Sól: 6.5 g",
+   "Sól: 4.5 g",
    "Drożdże świeże: 14 g",
    "Oliwa / masło: 13 g",
    "Cukier: 6.5 g"
@@ -226,9 +226,9 @@
    "Schär Mix B: 243 g",
    "Tapioka: 15 g",
    "Ryżowa biała: 46 g",
-   "Woda do dolania: 277 g",
+   "Woda do dolania: 279 g",
    "Psyllium: 10 g",
-   "Sól: 6 g",
+   "Sól: 4.5 g",
    "Drożdże świeże: 13 g",
    "Oliwa / masło: 12 g",
    "Cukier: 6 g",
@@ -257,13 +257,13 @@
  },
  "pizza_neapol/schar": {
   "lines": [
-   "Mąki razem: 327 g",
-   "Schär Mix B: 262 g",
+   "Mąki razem: 328 g",
+   "Schär Mix B: 263 g",
    "Tapioka: 16 g",
    "Ryżowa biała: 49 g",
-   "Woda do dolania: 288 g",
+   "Woda do dolania: 289 g",
    "Psyllium: 11 g",
-   "Sól: 7 g",
+   "Sól: 5.5 g",
    "Drożdże świeże: 14 g",
    "Oliwa / masło: 13 g"
   ],
@@ -273,13 +273,13 @@
  },
  "pizza_neapol/mleko": {
   "lines": [
-   "Mąki razem: 323 g",
+   "Mąki razem: 324 g",
    "Schär Mix B: 259 g",
    "Tapioka: 16 g",
-   "Ryżowa biała: 48 g",
-   "Woda do dolania: 288 g",
+   "Ryżowa biała: 49 g",
+   "Woda do dolania: 289 g",
    "Psyllium: 10 g",
-   "Sól: 7 g",
+   "Sól: 5 g",
    "Drożdże świeże: 14 g",
    "Oliwa / masło: 13 g",
    "Mleko w proszku (odtłuszczone): 5 g"
@@ -306,19 +306,19 @@
  },
  "drozdzowki/schar": {
   "lines": [
-   "Mąki razem: 293 g",
-   "Schär Mix B: 234 g",
+   "Mąki razem: 294 g",
+   "Schär Mix B: 235 g",
    "Tapioka: 15 g",
    "Ryżowa biała: 44 g",
    "Woda do dolania: 161 g",
    "Jajka (roztrzepane): 59 g",
    "Psyllium: 10 g",
-   "Sól: 4.5 g",
+   "Sól: 3 g",
    "Drożdże świeże: 18 g",
    "Masło: 44 g",
    "Cukier: 41 g"
   ],
-  "oven": "160°C, góra–dół bez termoobiegu, środkowa półka, 26–29 min",
+  "oven": "175°C, góra–dół bez termoobiegu, środkowa półka, 23–25 min",
   "steps": [],
   "warn": []
  },
@@ -328,16 +328,16 @@
    "Schär Mix B: 228 g",
    "Tapioka: 14 g",
    "Ryżowa biała: 43 g",
-   "Woda do dolania: 165 g",
+   "Woda do dolania: 166 g",
    "Jajka (roztrzepane): 57 g",
    "Psyllium: 9.5 g",
-   "Sól: 4.5 g",
+   "Sól: 3 g",
    "Drożdże świeże: 18 g",
    "Masło: 43 g",
    "Cukier: 40 g",
    "Mleko w proszku (odtłuszczone): 8.5 g"
   ],
-  "oven": "160°C, góra–dół bez termoobiegu, środkowa półka, 26–29 min",
+  "oven": "175°C, góra–dół bez termoobiegu, środkowa półka, 23–25 min",
   "steps": [],
   "warn": []
  },
@@ -354,20 +354,20 @@
    "Masło: 45 g",
    "Cukier: 42 g"
   ],
-  "oven": "160°C, góra–dół bez termoobiegu, środkowa półka, 26–29 min",
+  "oven": "175°C, góra–dół bez termoobiegu, środkowa półka, 23–25 min",
   "steps": [],
   "warn": []
  },
  "drozdzowki_budyn/schar": {
   "lines": [
-   "Mąki razem: 298 g",
-   "Schär Mix B: 238 g",
+   "Mąki razem: 299 g",
+   "Schär Mix B: 239 g",
    "Tapioka: 15 g",
    "Ryżowa biała: 45 g",
    "Woda do dolania: 163 g",
-   "Jajka (roztrzepane): 59 g",
+   "Jajka (roztrzepane): 60 g",
    "Psyllium: 10 g",
-   "Sól: 4.5 g",
+   "Sól: 2.5 g",
    "Drożdże świeże: 19 g",
    "Masło: 45 g",
    "Cukier: 42 g"
@@ -378,17 +378,17 @@
  },
  "drozdzowki_budyn/mleko": {
   "lines": [
-   "Mąki razem: 288 g",
-   "Schär Mix B: 231 g",
-   "Tapioka: 14 g",
-   "Ryżowa biała: 43 g",
-   "Woda do dolania: 171 g",
+   "Mąki razem: 291 g",
+   "Schär Mix B: 232 g",
+   "Tapioka: 15 g",
+   "Ryżowa biała: 44 g",
+   "Woda do dolania: 168 g",
    "Jajka (roztrzepane): 58 g",
    "Psyllium: 9.5 g",
-   "Sól: 4.5 g",
+   "Sól: 2.5 g",
    "Drożdże świeże: 18 g",
-   "Masło: 43 g",
-   "Cukier: 40 g",
+   "Masło: 44 g",
+   "Cukier: 41 g",
    "Mleko w proszku (odtłuszczone): 8.5 g"
   ],
   "oven": "",
@@ -414,14 +414,14 @@
  },
  "paczki/schar": {
   "lines": [
-   "Mąki razem: 260 g",
-   "Schär Mix B: 208 g",
+   "Mąki razem: 261 g",
+   "Schär Mix B: 209 g",
    "Tapioka: 13 g",
    "Ryżowa biała: 39 g",
-   "Woda do dolania: 142 g",
+   "Woda do dolania: 143 g",
    "Jajka (roztrzepane): 57 g",
    "Psyllium: 8.5 g",
-   "Sól: 4.5 g",
+   "Sól: 3 g",
    "Drożdże świeże: 16 g",
    "Masło: 36 g",
    "Cukier: 36 g"
@@ -432,14 +432,14 @@
  },
  "paczki/mleko": {
   "lines": [
-   "Mąki razem: 260 g",
-   "Schär Mix B: 208 g",
+   "Mąki razem: 261 g",
+   "Schär Mix B: 209 g",
    "Tapioka: 13 g",
    "Ryżowa biała: 39 g",
-   "Woda do dolania: 142 g",
+   "Woda do dolania: 143 g",
    "Jajka (roztrzepane): 57 g",
    "Psyllium: 8.5 g",
-   "Sól: 4.5 g",
+   "Sól: 3 g",
    "Drożdże świeże: 16 g",
    "Masło: 36 g",
    "Cukier: 36 g"
@@ -467,19 +467,19 @@
  },
  "croissant/schar": {
   "lines": [
-   "Mąki razem: 293 g",
-   "Schär Mix B: 234 g",
+   "Mąki razem: 294 g",
+   "Schär Mix B: 235 g",
    "Tapioka: 15 g",
    "Ryżowa biała: 44 g",
    "Woda do dolania: 196 g",
    "Jajka (roztrzepane): 29 g",
    "Psyllium: 10 g",
-   "Sól: 5.5 g",
+   "Sól: 3.5 g",
    "Drożdże świeże: 15 g",
-   "Masło: 23 g",
+   "Masło: 24 g",
    "Cukier: 29 g"
   ],
-  "oven": "185°C, góra–dół bez termoobiegu, środkowa półka, 25–28 min",
+  "oven": "200°C, góra–dół bez termoobiegu, środkowa półka, 22–24 min",
   "steps": [],
   "warn": []
  },
@@ -490,15 +490,15 @@
    "Tapioka: 14 g",
    "Ryżowa biała: 43 g",
    "Woda do dolania: 198 g",
-   "Jajka (roztrzepane): 28 g",
+   "Jajka (roztrzepane): 29 g",
    "Psyllium: 9.5 g",
-   "Sól: 5 g",
+   "Sól: 3.5 g",
    "Drożdże świeże: 15 g",
    "Masło: 23 g",
-   "Cukier: 28 g",
+   "Cukier: 29 g",
    "Mleko w proszku (odtłuszczone): 8.5 g"
   ],
-  "oven": "185°C, góra–dół bez termoobiegu, środkowa półka, 25–28 min",
+  "oven": "200°C, góra–dół bez termoobiegu, środkowa półka, 22–24 min",
   "steps": [],
   "warn": []
  },
@@ -515,7 +515,7 @@
    "Masło: 24 g",
    "Cukier: 30 g"
   ],
-  "oven": "185°C, góra–dół bez termoobiegu, środkowa półka, 25–28 min",
+  "oven": "200°C, góra–dół bez termoobiegu, środkowa półka, 22–24 min",
   "steps": [],
   "warn": []
  },
@@ -524,9 +524,9 @@
    "Mąki razem: 289 g",
    "Schär Mix B: 231 g",
    "Ryżowa biała: 58 g",
-   "Woda do dolania: 277 g",
+   "Woda do dolania: 279 g",
    "Psyllium: 9 g",
-   "Sól: 6 g",
+   "Sól: 4 g",
    "Drożdże świeże: 13 g",
    "Oliwa / masło: 6 g"
   ],
@@ -536,12 +536,12 @@
  },
  "bagietka/mleko": {
   "lines": [
-   "Mąki razem: 278 g",
-   "Schär Mix B: 222 g",
+   "Mąki razem: 279 g",
+   "Schär Mix B: 223 g",
    "Ryżowa biała: 56 g",
    "Woda do dolania: 280 g",
    "Psyllium: 8.5 g",
-   "Sól: 5.5 g",
+   "Sól: 4 g",
    "Drożdże świeże: 12 g",
    "Oliwa / masło: 5.5 g",
    "Mleko w proszku (odtłuszczone): 11 g"
@@ -568,20 +568,20 @@
  },
  "pierogi/schar": {
   "lines": [
-   "Mąki razem: 314 g",
+   "Mąki razem: 316 g",
    "Ryżowa biała: 47 g",
-   "Tapioka: 31 g",
-   "Schär Mix B: 236 g",
-   "Woda gorąca (ok. 90°C): 246 g",
+   "Tapioka: 32 g",
+   "Schär Mix B: 237 g",
+   "Woda gorąca (ok. 90°C): 245 g",
    "Masło lub olej: 16 g",
    "Jajka (bez skorupek): 16 g",
    "Psyllium: 3 g",
-   "Sól: 5.5 g"
+   "Sól: 4 g"
   ],
   "oven": "gotowanie 2–3 min od wypłynięcia",
   "steps": [
-   "W misce wymieszaj mąki (314 g), sól i psyllium.",
-   "Zagotuj wodę i odmierz 246 g. Dodaj do niej masło lub olej i od razu wlej do mąki, mieszając łyżką. Gorąca woda parzy skrobię, dzięki temu ciasto jest elastyczne i nie pęka przy lepieniu.",
+   "W misce wymieszaj mąki (316 g), sól i psyllium.",
+   "Zagotuj wodę i odmierz 245 g. Dodaj do niej masło lub olej i od razu wlej do mąki, mieszając łyżką. Gorąca woda parzy skrobię, dzięki temu ciasto jest elastyczne i nie pęka przy lepieniu.",
    "Gdy ciasto przestygnie tak, że można je dotknąć, dodaj jajko (16 g, ok. 1 jajko) i wyrabiaj ręką 3–4 minuty na gładką kulę. Przykryj miską i zostaw na 10 minut.",
    "Wałkuj partiami na grubość 1,5–2 mm, podsypując skrobią lub mąką ryżową. Wykrawaj krążki szklanką, nakładaj farsz i mocno sklejaj brzegi. Wyjdzie ok. 30 pierogów.",
    "Gotuj partiami w dużym garnku osolonej wody na małym wrzeniu. Od wypłynięcia gotuj 2–3 minuty i wyjmuj łyżką cedzakową."
@@ -590,20 +590,20 @@
  },
  "pierogi/mleko": {
   "lines": [
-   "Mąki razem: 314 g",
+   "Mąki razem: 316 g",
    "Ryżowa biała: 47 g",
-   "Tapioka: 31 g",
-   "Schär Mix B: 236 g",
-   "Woda gorąca (ok. 90°C): 246 g",
+   "Tapioka: 32 g",
+   "Schär Mix B: 237 g",
+   "Woda gorąca (ok. 90°C): 245 g",
    "Masło lub olej: 16 g",
    "Jajka (bez skorupek): 16 g",
    "Psyllium: 3 g",
-   "Sól: 5.5 g"
+   "Sól: 4 g"
   ],
   "oven": "gotowanie 2–3 min od wypłynięcia",
   "steps": [
-   "W misce wymieszaj mąki (314 g), sól i psyllium.",
-   "Zagotuj wodę i odmierz 246 g. Dodaj do niej masło lub olej i od razu wlej do mąki, mieszając łyżką. Gorąca woda parzy skrobię, dzięki temu ciasto jest elastyczne i nie pęka przy lepieniu.",
+   "W misce wymieszaj mąki (316 g), sól i psyllium.",
+   "Zagotuj wodę i odmierz 245 g. Dodaj do niej masło lub olej i od razu wlej do mąki, mieszając łyżką. Gorąca woda parzy skrobię, dzięki temu ciasto jest elastyczne i nie pęka przy lepieniu.",
    "Gdy ciasto przestygnie tak, że można je dotknąć, dodaj jajko (16 g, ok. 1 jajko) i wyrabiaj ręką 3–4 minuty na gładką kulę. Przykryj miską i zostaw na 10 minut.",
    "Wałkuj partiami na grubość 1,5–2 mm, podsypując skrobią lub mąką ryżową. Wykrawaj krążki szklanką, nakładaj farsz i mocno sklejaj brzegi. Wyjdzie ok. 30 pierogów.",
    "Gotuj partiami w dużym garnku osolonej wody na małym wrzeniu. Od wypłynięcia gotuj 2–3 minuty i wyjmuj łyżką cedzakową."
@@ -634,18 +634,18 @@
  },
  "kopytka/schar": {
   "lines": [
-   "Mąki razem: 176 g",
+   "Mąki razem: 177 g",
    "Ryżowa biała: 35 g",
    "Skrobia ziemniaczana: 53 g",
-   "Schär Mix B: 88 g",
+   "Schär Mix B: 89 g",
    "Ugotowane ziemniaki (przeciśnięte, zimne): 548 g",
    "Jajka (bez skorupek): 64 g",
-   "Sól: 12 g"
+   "Sól: 11 g"
   ],
   "oven": "gotowanie 2–3 min od wypłynięcia",
   "steps": [
    "Ugotuj ziemniaki w osolonej wodzie, przeciśnij przez praskę jeszcze gorące i całkowicie wystudź. Potrzebujesz 548 g.",
-   "Dodaj jajko (64 g, ok. 1 jajko), sól i mąki (176 g).",
+   "Dodaj jajko (64 g, ok. 1 jajko), sól i mąki (177 g).",
    "Szybko zagnieć gładkie ciasto. Nie wyrabiaj długo, bo zrobi się klejące.",
    "Formuj wałki grubości ok. 2 cm, lekko je spłaszcz i pokrój ukośnie w romby.",
    "Gotuj partiami w osolonym wrzątku, 2–3 minuty od wypłynięcia."
@@ -654,18 +654,18 @@
  },
  "kopytka/mleko": {
   "lines": [
-   "Mąki razem: 176 g",
+   "Mąki razem: 177 g",
    "Ryżowa biała: 35 g",
    "Skrobia ziemniaczana: 53 g",
-   "Schär Mix B: 88 g",
+   "Schär Mix B: 89 g",
    "Ugotowane ziemniaki (przeciśnięte, zimne): 548 g",
    "Jajka (bez skorupek): 64 g",
-   "Sól: 12 g"
+   "Sól: 11 g"
   ],
   "oven": "gotowanie 2–3 min od wypłynięcia",
   "steps": [
    "Ugotuj ziemniaki w osolonej wodzie, przeciśnij przez praskę jeszcze gorące i całkowicie wystudź. Potrzebujesz 548 g.",
-   "Dodaj jajko (64 g, ok. 1 jajko), sól i mąki (176 g).",
+   "Dodaj jajko (64 g, ok. 1 jajko), sól i mąki (177 g).",
    "Szybko zagnieć gładkie ciasto. Nie wyrabiaj długo, bo zrobi się klejące.",
    "Formuj wałki grubości ok. 2 cm, lekko je spłaszcz i pokrój ukośnie w romby.",
    "Gotuj partiami w osolonym wrzątku, 2–3 minuty od wypłynięcia."
@@ -1085,22 +1085,22 @@
  },
  "uszka/schar": {
   "lines": [
-   "Mąki razem: 293 g",
+   "Mąki razem: 294 g",
    "Ryżowa biała: 44 g",
    "Tapioka: 29 g",
-   "Schär Mix B: 220 g",
-   "Woda gorąca (ok. 90°C): 229 g",
+   "Schär Mix B: 221 g",
+   "Woda gorąca (ok. 90°C): 230 g",
    "Masło lub olej: 15 g",
    "Jajka (bez skorupek): 15 g",
    "Psyllium: 3 g",
-   "Sól: 5.5 g"
+   "Sól: 3.5 g"
   ],
   "oven": "gotowanie 2 min od wypłynięcia",
   "steps": [
    "Najpierw farsz (grzyby muszą się namoczyć): 30 g suszonych grzybów zalej szklanką wrzątku i odstaw na 1 godzinę.",
    "Ugotuj grzyby w tej samej wodzie przez 20 minut. Odcedź i posiekaj drobno. Wymieszaj z 1 cebulą zeszkloną na łyżce oleju, dopraw solą i pieprzem. Możesz dodać 100 g kapusty kiszonej. Wystudź.",
-   "W misce wymieszaj mąki (293 g), sól i psyllium.",
-   "Wlej gorącą wodę (229 g) z tłuszczem, wymieszaj łyżką, a gdy przestygnie, dodaj jajko i zagnieć gładkie ciasto. Przykryj i odstaw na 15 minut.",
+   "W misce wymieszaj mąki (294 g), sól i psyllium.",
+   "Wlej gorącą wodę (230 g) z tłuszczem, wymieszaj łyżką, a gdy przestygnie, dodaj jajko i zagnieć gładkie ciasto. Przykryj i odstaw na 15 minut.",
    "Rozwałkuj cienko (ok. 1,5 mm) porcjami, resztę trzymaj pod miską. Wykrawaj kwadraty 4 × 4 cm.",
    "Na każdy kwadrat nałóż odrobinę farszu, złóż w trójkąt, zlep i połącz rogi. Wyjdzie ok. 70 uszek.",
    "Gotuj partiami we wrzątku z solą, 2 minuty od wypłynięcia. Wyjmuj łyżką cedzakową."
@@ -1109,22 +1109,22 @@
  },
  "uszka/mleko": {
   "lines": [
-   "Mąki razem: 293 g",
+   "Mąki razem: 294 g",
    "Ryżowa biała: 44 g",
    "Tapioka: 29 g",
-   "Schär Mix B: 220 g",
-   "Woda gorąca (ok. 90°C): 229 g",
+   "Schär Mix B: 221 g",
+   "Woda gorąca (ok. 90°C): 230 g",
    "Masło lub olej: 15 g",
    "Jajka (bez skorupek): 15 g",
    "Psyllium: 3 g",
-   "Sól: 5.5 g"
+   "Sól: 3.5 g"
   ],
   "oven": "gotowanie 2 min od wypłynięcia",
   "steps": [
    "Najpierw farsz (grzyby muszą się namoczyć): 30 g suszonych grzybów zalej szklanką wrzątku i odstaw na 1 godzinę.",
    "Ugotuj grzyby w tej samej wodzie przez 20 minut. Odcedź i posiekaj drobno. Wymieszaj z 1 cebulą zeszkloną na łyżce oleju, dopraw solą i pieprzem. Możesz dodać 100 g kapusty kiszonej. Wystudź.",
-   "W misce wymieszaj mąki (293 g), sól i psyllium.",
-   "Wlej gorącą wodę (229 g) z tłuszczem, wymieszaj łyżką, a gdy przestygnie, dodaj jajko i zagnieć gładkie ciasto. Przykryj i odstaw na 15 minut.",
+   "W misce wymieszaj mąki (294 g), sól i psyllium.",
+   "Wlej gorącą wodę (230 g) z tłuszczem, wymieszaj łyżką, a gdy przestygnie, dodaj jajko i zagnieć gładkie ciasto. Przykryj i odstaw na 15 minut.",
    "Rozwałkuj cienko (ok. 1,5 mm) porcjami, resztę trzymaj pod miską. Wykrawaj kwadraty 4 × 4 cm.",
    "Na każdy kwadrat nałóż odrobinę farszu, złóż w trójkąt, zlep i połącz rogi. Wyjdzie ok. 70 uszek.",
    "Gotuj partiami we wrzątku z solą, 2 minuty od wypłynięcia. Wyjmuj łyżką cedzakową."

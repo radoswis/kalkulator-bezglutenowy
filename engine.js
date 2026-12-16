@@ -37,6 +37,7 @@
    * @property {boolean} [leavened]    zawiera spulchniacz – nie do ciast drożdżowych
    * @property {boolean} [batterOnly]  tylko do ciast lejących (naleśniki, pancakes)
    * @property {boolean} [savoryOnly]  nie do słodkich
+   * @property {boolean} [guarOnly]     jedyne spoiwo to guar: wystarcza w cukiernictwie, za słabe do drożdżowych
    * @property {number} [saltPct]      sól zawarta w mieszance, g/100 g
    * @property {boolean} [idealExclude] produkt niszowy – nie podpowiadany w „najlepszym zestawie”
    * @property {number} [starchLike]   udział, w jakim mąka działa jak skrobia (0–1)
@@ -62,12 +63,13 @@
     { id: "szi",   name: "Skrobia ziemniaczana",  role: "pure_starch",          flavorProfile: "neutral",    macros: M(0.3, 0, 85, 0.1, 0.3), wac_cold: 0.62, wac_hot: 10 },
     { id: "skk", brands: "Amizea il Molino",   name: "Skrobia kukurydziana",  role: "pure_starch",          flavorProfile: "neutral",    macros: M(0.3, 0, 86, 0.1, 0.1), wac_cold: 0.68, wac_hot: 7 },
     { id: "tap",   name: "Tapioka",               role: "pure_starch",          flavorProfile: "neutral",    macros: M(0.2, 0, 87, 0.1, 0.1), wac_cold: 0.65, wac_hot: 9 },
-    { id: "mixb",  name: "Schär Mix B",           role: "commercial_base",      flavorProfile: "neutral",    macros: M(3.7, 6, 70, 1.5, 1),  wac_cold: 1.02, wac_hot: 3.2, isCommercialMix: true, hasHPMC: true,  starchBase: 0.45, mixPriority: 3 },
-    { id: "mixit", name: "Schär Mix It! Universal", role: "commercial_base",    flavorProfile: "neutral",    macros: M(1.5, 4.5, 78, 0.5, 0.5),  wac_cold: 0.88, wac_hot: 3.0, isCommercialMix: true, hasHPMC: true,  starchBase: 0.50, mixPriority: 2 },
+    { id: "mixb",  name: "Schär Mix B",           role: "commercial_base",      flavorProfile: "neutral",    macros: M(3.7, 6, 70, 1.5, 1),  wac_cold: 1.02, wac_hot: 3.2, isCommercialMix: true, hasHPMC: true,  starchBase: 0.45, mixPriority: 3, saltPct: 0.73 },
+    { id: "mixit", name: "Schär Mix It! Universal", role: "commercial_base",    flavorProfile: "neutral",    macros: M(1.5, 4.5, 78, 0.5, 0.5),  wac_cold: 0.88, wac_hot: 3.0, isCommercialMix: true, hasHPMC: true,  starchBase: 0.50, mixPriority: 2, saltPct: 0.75 },
     // Domowa mieszanka uniwersalna 5:3:2 (drobna mąka ryżowa : skrobia ziemniaczana : mąka kukurydziana) – wg The Loopy Whisk; makro = średnia ważona składników
     { id: "mixdom", name: "Domowa mieszanka uniwersalna (zrób sam)", role: "commercial_base", flavorProfile: "neutral", macros: M(5, 2.6, 78.5, 1.5, 0.6), wac_cold: 0.74, wac_hot: 4.6, isCommercialMix: true, hasHPMC: false, starchBase: 0.3, mixPriority: 4, idealExclude: true,
       composition: "zrób sam: 500 g drobno mielonej (pudrowej) mąki ryżowej + 300 g skrobi ziemniaczanej + 200 g mąki kukurydzianej (nie skrobi); wymieszaj, przechowuj w szczelnym słoju; bez spoiwa" },
-    { id: "mixc",  name: "Schär Mix C",           role: "commercial_base",      flavorProfile: "neutral",    macros: M(3, 3, 75, 1, 0.8),    wac_cold: 0.82, wac_hot: 2.8, isCommercialMix: true, hasHPMC: false, starchBase: 0.55, mixPriority: 1 },
+    { id: "mixc",  name: "Schär Mix C",           role: "commercial_base",      flavorProfile: "neutral",    macros: M(3, 3, 75, 1, 0.8),    wac_cold: 0.82, wac_hot: 2.8, isCommercialMix: true, hasHPMC: false, starchBase: 0.55, mixPriority: 1, guarOnly: true,
+      composition: "skrobia kukurydziana, mąka kukurydziana, mąka ryżowa, mąka z soczewicy, modyfikowana skrobia tapiokowa, guma guar" },
     // --- Mieszanki ze sklepów (Auchan, Carrefour i in.) – skład z etykiet producentów ---
     { id: "bzbread", name: "Bezgluten Bread Mix (chleb i pizza)", brands: "Bezgluten", role: "commercial_base", flavorProfile: "neutral", macros: M(1.9, 3.5, 78, 0.9, 1), wac_cold: 1.0, wac_hot: 3.2, isCommercialMix: true, hasHPMC: true, starchBase: 0.7, mixPriority: 2.5,
       composition: "skrobia kukurydziana, pełnoziarnista mąka owsiana BG (6%), mąka ryżowa, guma ksantanowa, HPMC, błonnik z babki płesznik" },
@@ -318,7 +320,7 @@
     english_muffin: [0, 7, 9, "griddle"], brioche: [190, 15, 18], placek_kruszonka: [180, 30, 35],
     chleb_ziarnisty: [220, 50, 55, "twoStage"], chleb_owsiany: [200, 45, 50], bulki_ziarniste: [220, 18, 20, "steam"], cebularze: [230, 12, 14], pide: [230, 12, 14],
     bulki_czosnkowe: [190, 22, 25], szneki: [180, 18, 20], jagodzianki: [180, 18, 20], strucla_makowa: [175, 35, 40], rogaliki_drozdzowe: [180, 13, 15],
-    croissant: [200, 18, 20], rogale_marcinskie: [180, 22, 25], pinsa: [250, 10, 12], panzerotti: [175, 0, 0, "fry"], bomboloni: [170, 0, 0, "fry"], paska: [170, 45, 50],
+    croissant: [200, 18, 20], rogale_marcinskie: [180, 22, 25], pinsa: [250, 10, 12], panzerotti: [175, 0, 0, "fry"], bomboloni: [170, 0, 0, "fry"], paska: [175, 45, 50],
     pizzerinki: [220, 12, 14], chleb_proteinowy: [220, 50, 55, "twoStage"], bulka_tarta: [220, 45, 55, "twoStage"]
     // bao: na parze – bez piekarnika
     // pampuchy: na parze – bez piekarnika (ovenPlan zwraca null, używany bakeNote)
@@ -343,6 +345,9 @@
   const PASTRY_LIKE = b => !!b.components;
   function browningDrop(b) {
     const score = b.sugar + 0.4 * b.eggs + 0.3 * b.fat;
+    if (b.laminate) return 0; // listkowane: masło musi szybko odparować, inaczej wypływa i warstwy się sklejają
+    // słodkie drożdżowe: OVEN_BASE to już temperatury dla ciast słodkich – obniżamy tylko o 5°C (dalsze obniżanie = blade i przesuszone)
+    if (b.rheologyClass === "RHEO_ENRICHED_BRIOCHE_FRIED") return score < 5 ? 0 : 5;
     return score < 5 ? 0 : score < 15 ? 10 : score < 25 ? 15 : 20;
   }
 
@@ -666,7 +671,8 @@
     const mixShare = sol.blend.filter(([i]) => i.isCommercialMix).reduce((s, [, x]) => s + x, 0);
     const hpmcShare = sol.blend.filter(([i]) => i.hasHPMC).reduce((s, [, x]) => s + x, 0);
 
-    const binderShare = binderShareOf(sol.blend);
+    // sama guma guar (Mix C) nie utrzyma ciasta drożdżowego: psyllium liczone jak przy mąkach bez spoiwa
+    const binderShare = binderShareOf(sol.blend.filter(([i]) => !i.guarOnly));
     const psyBase = bake.psyllium ?? mid(cls.psyllium); // zakresy klas zakładają obecność spoiwa w mieszance
     const psyPure = Math.max(psyBase, PSY_PURE[bake.rheologyClass] || psyBase * 2);
     const psyHusk = (psyBase + (psyPure - psyBase) * (1 - binderShare)) * (1 + (calib.psy || 0) / 100);
@@ -731,7 +737,7 @@
     if (!pantryFlours.some(i => i.role === "pure_starch" || i.isCommercialMix)) warnings.push("W spiżarni brak skrobi i gotowej mieszanki: ciasto będzie zbite. Dokup skrobię ziemniaczaną lub tapiokę.");
     if (pantryFlours.length && pantryFlours.every(i => i.role === "pure_starch")) warnings.push("W spiżarni są same skrobie: ciasto będzie gumowate. Dodaj np. mąkę ryżową lub z sorgo.");
     if (sol.blend.some(([i]) => i.id === "mixc")) warnings.push("Schär Mix C jest do ciast na proszku do pieczenia. Do drożdżowego lepszy Mix B lub Mix It!.");
-    for (const l of lines) if (["psy", "salt", "yeast"].includes(l.key) && l.grams < MIN_FUNCTIONAL_G) warnings.push(`${l.label}: ${l.grams} g to mniej niż ${MIN_FUNCTIONAL_G} g. Zwiększ ilość ciasta, bo kuchenna waga może przekłamać.`);
+    for (const l of lines) if (["psy", "salt", "yeast"].includes(l.key) && l.grams < MIN_FUNCTIONAL_G && !(l.key === "salt" && mixSalt > 0) /* resztę soli wnosi mieszanka */) warnings.push(`${l.label}: ${l.grams} g to mniej niż ${MIN_FUNCTIONAL_G} g. Zwiększ ilość ciasta, bo kuchenna waga może przekłamać.`);
 
     const used = new Set(sol.blend.map(([i]) => i.id));
     return {

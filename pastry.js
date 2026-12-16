@@ -139,6 +139,7 @@
    * @property {string} bakeNote
    * @property {boolean} [sweet]
    * @property {{starch?:[number,number], protein?:[number,number], fiber?:[number,number]}} [target]  nadpisanie celu klasy
+   * @property {Record<string, number>} [maxShare]  limit udziału mąki tylko w tym przepisie (np. kukurydziana w arepach)
    * @property {Record<string, number>} [prefer]  preferowany udział składnika mąk (0–1), jeśli jest w spiżarni
    * @property {(c: StepCtx) => string[]} steps
    * @property {string} [tip]
@@ -179,12 +180,12 @@
 
     // ===== KLASA 8: twarogowe i ziemniaczane =====
     { id: "leniwe", name: "Pierogi leniwe (twarogowe)", category: "Pierogi, kluski i makarony (bez drożdży)", rheologyClass: "RHEO_CURD_POTATO_DUMPLINGS",
-      basis: "total", flourPct: 25, components: [["quark", 60], ["eggs", 11], ["meltedButter", 3], ["salt", 0.5], ["sugar", 0.5]],
+      basis: "total", flourPct: 20, components: [["quark", 67], ["eggs", 9], ["meltedButter", 3], ["salt", 0.5], ["sugar", 0.5]],
       unitWeight: 175, defaultCount: 4, unit: "porcja", bakeNote: "gotowanie 2 min od wypłynięcia", sweet: true,
       steps: c => [
         `Twaróg (${c.g("quark")}) zmiel lub dokładnie rozgnieć widelcem na gładko.`,
         `Dodaj jajka (${c.g("eggs")}), roztopione masło, sól i cukier. Wymieszaj.`,
-        `Wsyp mąki (${c.flour}) i szybko zagnieć, tylko do połączenia. Od długiego wyrabiania ciasto robi się klejące.`,
+        `Wsyp mąki (${c.flour}) i szybko zagnieć, tylko do połączenia. Od długiego wyrabiania ciasto robi się klejące. Ma być miękkie – jeśli twaróg był mokry i nie da się go formować, dosyp 1–2 łyżki mąki.`,
         "Podziel na 4 części. Na podsypanej skrobią stolnicy uformuj wałki grubości ok. 2,5 cm i pokrój ukośnie na kawałki.",
         "Gotuj partiami w osolonym wrzątku, 2 minuty od wypłynięcia. Podawaj z masłem i cukrem lub bezglutenową bułką tartą."
       ] },
@@ -900,7 +901,7 @@
         "Odsącz na ręczniku papierowym. Mąka ryżowa i skrobia dają bardziej chrupiącą panierkę niż pszenna."
       ] },
     { id: "beszamel", name: "Sos beszamelowy (i zasmażka do sosów)", category: "W kuchni: panierki, sosy, dodatki", rheologyClass: "RHEO_BATTER_COATING_SUSPENSION",
-      basis: "flour", components: [["milk", 1000], ["butter", 100], ["salt", 6]], target: { starch: [80, 100], protein: [0, 8], fiber: [0, 3] }, prefer: { ryz: 0.5 },
+      basis: "flour", components: [["milk", 1400], ["butter", 100], ["salt", 8]], target: { starch: [80, 100], protein: [0, 8], fiber: [0, 3] }, prefer: { ryz: 0.5 },
       unitWeight: 600, defaultCount: 1, unit: "porcja (do lasagne lub zapiekanki)", bakeNote: "rondel, 5–8 min mieszania",
       steps: c => [
         `W rondlu roztop masło (${c.g("butter")}). Wsyp mąki (${c.flour}) i mieszaj na małym ogniu 1–2 minuty – to zasmażka. Jeśli potrzebujesz tylko zasmażki do zupy lub sosu, na tym możesz skończyć.`,
@@ -1122,10 +1123,10 @@
         "Podawaj do chili, gulaszu albo z jajkiem sadzonym i awokado."
       ] },
     { id: "arepy", device: "opti", optiAcc: "plate", name: "Arepy (placki kukurydziane do nadziewania)", category: "Pizza, placki i chlebki płaskie", rheologyClass: "RHEO_SCALDED_BOILED_DOUGH",
-      basis: "flour", components: [["hotWater", 95], ["oil", 5], ["psy", 0.8], ["salt", 1.5]], prefer: { kuk: 0.7 },
+      basis: "flour", components: [["hotWater", 95], ["oil", 5], ["psy", 1.5], ["salt", 1.5]], prefer: { kuk: 0.8 }, maxShare: { kuk: 0.8 }, target: { starch: [0, 25], protein: [4, 8], fiber: [3, 7] },
       unitWeight: 90, defaultCount: 6, unit: "arepa", bakeNote: "OptiGrill, płyty grillowe, tryb ręczny 200°C, 8–10 min",
       steps: c => [
-        `Mąki (${c.flour}) – głównie kukurydzianą – wymieszaj z psyllium i solą. Zalej gorącą wodą (${c.g("hotWater")}), dodaj olej, wymieszaj i odstaw na 10 minut.`,
+        `Mąki (${c.flour}) – głównie kukurydzianą – wymieszaj z psyllium i solą. Zalej gorącą wodą (${c.g("hotWater")}), dodaj olej, wymieszaj i odstaw na 10 minut. Najlepsza jest wstępnie gotowana mąka kukurydziana (na opakowaniu: masarepa) – wypije więcej wody, więc dolewaj ją po łyżce, aż ciasto będzie miękkie.`,
         `Zagnieć gładkie ciasto (jeśli pęka, dodaj łyżkę wody). Podziel na ${c.pcs} kulek po ok. ${c.pw} g i spłaszcz na placki grubości 1,5 cm.`,
         "Na płytach grillowych w trybie ręcznym ustaw 200°C i poczekaj na sygnał nagrzania. Posmaruj płyty odrobiną oleju.",
         "Połóż arepy, zamknij grill i piecz 8–10 minut, aż będą złote z obu stron, a po postukaniu brzmią głucho.",
@@ -1177,7 +1178,7 @@
   const mid = r => (r[0] + r[1]) / 2;
   const SWEET_ALLOWED = new Set(["jag", "ows", "ryz", "ryzb", "mig", "sor", "kasztan", "ryzklei"]);
   const starchFraction = i => (i.role === "pure_starch" ? 1 : i.isCommercialMix ? (i.starchBase ?? 0.5) : (i.starchLike ?? 0));
-  const maxShareOf = i => PASTRY_MAX_SHARE[i.id] ?? i.maxShare;
+  const maxShareOf = (i, b) => (b && b.maxShare && b.maxShare[i.id]) ?? PASTRY_MAX_SHARE[i.id] ?? i.maxShare;
 
   function flavorAllowed(i, b) {
     if (i.batterOnly && b.rheologyClass !== "RHEO_BATTER_COATING_SUSPENSION") return false;
@@ -1195,7 +1196,7 @@
       P += x * ing.macros.protein; F += x * ing.macros.fiber; S += x * starchFraction(ing) * 100;
       c += 0.15;
       if (tasteW) c += tasteW * x * G.flavorOf(ing, b);
-      const cap = maxShareOf(ing);
+      const cap = maxShareOf(ing, b);
       if (cap && x > cap + 1e-9) c += (x - cap) * 200;
       if (ing.isCommercialMix && !(b.target && b.target.starch && b.target.starch[0] >= 90)) c -= (cls.mixPriority[ing.id] ?? 1) * x;
       // tapioka daje gumowatość: w cukiernictwie preferuj skrobię ziemniaczaną/kukurydzianą, chyba że przepis chce tapioki
@@ -1326,7 +1327,8 @@
     const psyC = comps.find(([k]) => k === "psy"), liqSum = comps.filter(([k]) => LIQUIDS.includes(k)).reduce((a, [, p]) => a + p, 0);
     if (psyC && liqSum < psyC[1] * 10) warnings.push("Mało płynu na psyllium (potrzeba ok. 10 g płynu na 1 g łuski): ciasto może pękać.");
     const mixSalt = blend.reduce((s, [i, x]) => s + (i.saltPct || 0) * x, 0);
-    if (mixSalt > 0) comps = comps.map(([k, p]) => (k === "salt" ? [k, Math.max(0, p - mixSalt)] : [k, p]));
+    if (mixSalt > 0 && comps.some(([k, p]) => k === "salt" && p > 0 && p - mixSalt < 0.1)) warnings.push("Soli nie dodawaj: wystarczy ta, która jest już w gotowej mieszance.");
+    if (mixSalt > 0) comps = comps.map(([k, p]) => (k === "salt" ? [k, p - mixSalt < 0.1 ? 0 : p - mixSalt] : [k, p]));
     if (blend.some(([i]) => i.wheatStarch)) warnings.push("Wybrana mieszanka zawiera skrobię pszenną bezglutenową (do 20 ppm glutenu). Jeśli jej unikasz, odznacz ją w spiżarni.");
     const sum = comps.reduce((s, [, p]) => s + p, 0);
     const flour = doughWeight / (1 + sum / 100);
@@ -1373,7 +1375,7 @@
     const st = blend.reduce((s, [i, x]) => s + x * starchFraction(i), 0) * 100;
     const t = Object.assign({}, cls.target, bake.target || {});
     if (st < t.starch[0] - 10 && !pantryFlours.some(i => i.role === "pure_starch")) warnings.push("W spiżarni brak skrobi: wyrób będzie cięższy i mniej delikatny. Najlepiej dokupić skrobię ziemniaczaną lub kukurydzianą.");
-    if (bake.rheologyClass === "RHEO_SCALDED_BOILED_DOUGH" && blend.some(([i]) => i.id === "mixc")) warnings.push("Schär Mix C nie ma zagęstnika: ciasto może rwać się przy gotowaniu. Lepszy Mix B lub Mix It!.");
+    if (bake.rheologyClass === "RHEO_SCALDED_BOILED_DOUGH" && blend.some(([i]) => i.id === "mixc")) warnings.push("Schär Mix C ma tylko gumę guar (bez HPMC i babki płesznik): ciasto może rwać się przy gotowaniu. Lepszy Mix B lub Mix It!.");
 
     const P = blend.reduce((s, [i, x]) => s + x * i.macros.protein, 0), F = blend.reduce((s, [i, x]) => s + x * i.macros.fiber, 0);
     const used = new Set(blend.map(([i]) => i.id));

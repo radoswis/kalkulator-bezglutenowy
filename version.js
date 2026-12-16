@@ -1,6 +1,10 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.40.0", d: "16.12.2026", t: ["Sól: Schär Mix B i Mix It! mają już sól w składzie, więc przepisy dodają jej teraz mniej. Wcześniej chleb wychodził za słony.",
+    "Słodkie wypieki drożdżowe (babka, chałka, drożdżówki, strucla, paska) pieką się w wyższej temperaturze i krócej: mają być rumiane, a nie blade i suche. Croissanty w 200°C, żeby warstwy się nie skleiły.",
+    "Schär Mix C ma w składzie gumę guar, więc do ciast z tą mieszanką nie dokładamy już tyle gumy ksantanowej.",
+    "Poprawione proporcje: arepy są naprawdę kukurydziane, pierogi leniwe mają mniej mąki i są lżejsze, beszamel jest rzadszy."] },
   { v: "2.39.0", d: "06.12.2026", t: ["Placki ziemniaczane od nowa: dokładne proporcje (odciśnięte ziemniaki ważone na wadze, cebula, jajko, ok. 6% mąki), skrobia z soku wraca do masy, sól na końcu, olej 170–175°C, placki złote, nie brązowe. Kroki mówią, ile ziemniaków obrać i jakie wybrać, a pod przepisem – dlaczego tak oraz jak odgrzewać i mrozić.", "Placki na każde urządzenie: patelnia, frytkownica (170°C, placki prosto do oleju), OptiGrill (230°C, 6–8 min bez obracania), air fryer (200°C, obrót w połowie), piekarnik Gorenje (220°C na nagrzanej blasze). Licznik smażenia z czasami dla wybranego urządzenia.", "„Jak wyszło?”: „za mokre” lub „za suche” działa też przy plackach, kopytkach i leniwych – zmienia ilość ziemniaków albo twarogu na tę samą ilość mąki."] },
   { v: "2.38.0", d: "05.12.2026", t: ["Nuggetsy ziemniaczane na każde urządzenie: frytkownica olejowa (175°C, 4–5 min w koszyku), air fryer (200°C, 12–15 min), piekarnik Gorenje (210°C, 20–25 min z przewracaniem) i patelnia. Kroki zmieniają się po wybraniu urządzenia."] },
   { v: "2.37.0", d: "04.12.2026", t: ["Nowy przepis: chrupiące nuggetsy ziemniaczane – z ugotowanych ziemniaków i sera, bez chleba (mąki dobiera aplikacja), smażone w oleju albo pieczone w air fryerze."] },
