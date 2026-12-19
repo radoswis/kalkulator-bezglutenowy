@@ -73,7 +73,8 @@ Czytaj tylko fragment potrzebny do zadania (grep po nazwie funkcji/pola). Skrót
 - `useMum` (localStorage `gf_mum`), przełącznik `.mumseg` na Starcie i w przepisie, niezależny od `curDev`.
 - `mumSpec(b)` mapuje rheologyClass (+ wyjątki MUM_HAND, MUM_LAM, id) na końcówkę, zakres prędkości i kroki; `mumCard` wstawia kartę przed „Jak zrobić” (przez `mumDecor` w `decorateOut`) i li `.mumli` na początku kroków.
 - Limity misy `MUM_LIM` (hak 1600 g, Flexi 2200 g, ubijanie 1500 g) liczone z „ciasta wyjdzie” w `.hyd`.
-- Nowy przepis: sprawdź, czy jego klasa daje sensowną kartę MUM5; wyjątki dopisz do MUM_HAND/MUM_LAM.
+- 2.41: `mumSpec(b, kroki)` wybiera technikę z `MUM_FAM` (id → SC, EP, OD, FAW, FR, KR, CR, POT, MUF, CHX, EP, FW, BS, BT, BL, CU; drożdżowe = Y). Każdy punkt karty ma `at` (wzorzec kroku przepisu, 0 = tylko karta); `cookView` dopisuje go jako „MUM5: …” do tego kroku. `k` = punkt wyrabiania (zastępuje czas „wyrabiaj N–M minut”).
+- Nowy przepis: dopisz id do właściwej techniki w `MUM_FAM` (lub MUM_HAND/MUM_LAM) i sprawdź, że każdy punkt karty trafia w krok.
 - Tryb gotowania: `cookView(cur)` buduje `cur.view` z `cur.steps` + kroki MUM5 (narzędzie i „płyny najpierw” przed mieszaniem, czasy po kroku wyrabiania) + ustawienia/wskazówki z karty urządzenia (Gorenje przed nagrzewaniem, reszta przed ostatnim krokiem pieczenia). Karta urządzenia to źródło – zmieniaj ją, nie cookView.
 - Audyt 2.23: /tmp-owe skrypty sprawdzały 1644 kombinacji (przepis × urządzenie × MUM5) regułami kolejności: brak mieszania po pieczeniu, MUM przed pieczeniem, ustawienia urządzenia przed pierwszym pieczeniem, brak „piekarnik” w air/opti/fry, brak pustych wartości. Po zmianach w krokach powtórz taki test.
 - preferFlour jest prawie twardy: brak mąki z nazwy = kara 80 w blendCost.

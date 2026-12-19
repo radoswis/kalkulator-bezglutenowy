@@ -48,7 +48,7 @@ const DEVN = { air: "Air fryer", opti: "OptiGrill", fry: "Frytkownica", gorenje:
         for (const b of BAKES) {
           const s = document.getElementById("bake"); s.value = b.id; s.dispatchEvent(new Event("change"));
           await new Promise(r => setTimeout(r, 0));
-          res.push({ d, m, id: b.id, fit: ["uni", "stove", "gorenje"].includes(d) ? "yes" : devFit(b, d).ok, view: cookView(cur) });
+          res.push({ d, m, id: b.id, fit: ["uni", "stove", "gorenje"].includes(d) ? "yes" : devFit(b, d).ok, view: cookView(cur), miss: m ? (() => { const sp = mumSpec(b, cur.steps); if (!sp || sp.tool === "hand") return 0; const v = cookView(cur).join(" "); return sp.steps.filter((h, n) => n && sp.at[n] && !v.includes("MUM5: " + txt(h).replace(/\s*Czasy odliczysz minutnikiem.*$/, "").replace(/\.$/, ""))).length; })() : 0 });
         }
       }
       setDev("uni"); useMum = false;
@@ -75,6 +75,7 @@ const DEVN = { air: "Air fryer", opti: "OptiGrill", fry: "Frytkownica", gorenje:
       if (new Set(s).size < s.length) add("duplikat kroku", key);
       if (s.some(x => /NaN|undefined|\b0 g\b|ok\. 0 /.test(x))) add("pusta wartość", key);
       if (v.m && s.some(x => /mikserem/.test(x))) add("mikser przy MUM5", key);
+      if (v.miss) add("punkt karty MUM5 bez kroku", key);
     }
     console.log(`Kroki: ${V.length} kombinacji, błędy JS: ${errs.length}`);
     errs.slice(0, 5).forEach(e => console.log("   JS:", e));

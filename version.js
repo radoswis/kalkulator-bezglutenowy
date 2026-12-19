@@ -1,6 +1,9 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.41.0", d: "19.12.2026", t: ["Bosch MUM5: każdy przepis ma teraz własną kartę, zgodną z jego krokami. Wcześniej np. ciastka Biscoff dostawały kartę z „zimnym masłem w kostce”, choć masło się w nich uciera.",
+    "Nowe karty dla: ucierania masła, mas z garnka (murzynek, piernik), ciast jajecznych (makaron, ravioli), ciast na jogurcie i oleju, faworków, ciasta francuskiego, ubijanych jajek (brownie), biszkoptów i gofrów z pianą.",
+    "W „Gotuj krok po kroku” każda wskazówka MUM5 jest dopisana do kroku, którego dotyczy – bez sprzecznych czasów i narzędzi."] },
   { v: "2.40.0", d: "16.12.2026", t: ["Sól: Schär Mix B i Mix It! mają już sól w składzie, więc przepisy dodają jej teraz mniej. Wcześniej chleb wychodził za słony.",
     "Słodkie wypieki drożdżowe (babka, chałka, drożdżówki, strucla, paska) pieką się w wyższej temperaturze i krócej: mają być rumiane, a nie blade i suche. Croissanty w 200°C, żeby warstwy się nie skleiły.",
     "Schär Mix C ma w składzie gumę guar, więc do ciast z tą mieszanką nie dokładamy już tyle gumy ksantanowej.",

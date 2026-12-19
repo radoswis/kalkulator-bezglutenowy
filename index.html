@@ -941,23 +941,16 @@ const txt=h=>{const d=document.createElement("div");d.innerHTML=h;d.querySelecto
 function cookView(c){const b=BAKES.find(x=>x.id===c.id);let s=[...c.steps];if(!b)return s;const cap=a=>a.filter(x=>x&&x.trim()).map(x=>(x.charAt(0).toUpperCase()+x.slice(1)).replace(/(\S+)\. ([a-ząćęłńóśźż])/g,(m,a,c)=>/^(\(?np|ok|m\.in|tzw|wg|ew|godz|min|szt|łyż|łyżecz|ml|cm|mm|ul)$/i.test(a)||/\d$/.test(a)?m:a+". "+c.toUpperCase()));
  const plM=n=>n==1?"minutę":(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?"minuty":"minut";
  // --- MUM5: wplecione w istniejące kroki zamiast osobnych
- if(useMum){const m=mumSpec(b);if(m&&m.tool!=="hand"){const T=MUM_T[m.tool],late=/SCALDED|FOAM/.test(b.rheologyClass||""),plain=m.steps.map(x=>txt(x).replace(/\s*Czasy odliczysz minutnikiem.*$/,""));
-  s=s.map(x=>x.replace(/ręką lub mikserem|mikserem lub ręką/gi,"w MUM5").replace(/\bmikserem\b/gi,"w MUM5"));
-  let i=s.findIndex(x=>(late?/wyrabiaj|zagnieć|mikser|ubij|utrzyj|zmiksuj/i:/wyrabiaj|zagnieć|mikser|ubij|utrzyj|zmiksuj|misk|wymieszaj|połącz|roztrzep/i).test(x));if(i<0)i=0;
-  const dm=s.findIndex(x=>/^Do dużej miski/i.test(x));if(dm>=0&&!late)i=dm;
-  let K=s.findIndex((x,j)=>j>=i&&/wyrabiaj|zagnieć|ubij|utrzyj|zmiksuj|w MUM5/i.test(x));if(K<0)K=s.findIndex((x,j)=>j>=i&&/połącz|na gładko/i.test(x));if(K<0)K=i;
-  const head=`MUM5: załóż ${{hak:"hak do zagniatania",flexi:"końcówkę Profi Flexi",whisk:"końcówkę do ubijania"}[m.tool]}. Składniki odważ wcześniej na dokładnej wadze (co 1 g).`;
-  if(m.tool==="hak"){const tm=plain.find(x=>/30 s na 1/.test(x))||"",extra=plain.filter(x=>/masło dodawaj|Laminowanie|Wkładanie masła|klei się do ścianek/i.test(x));
-   if(dm>=0&&!late)s[dm]=s[dm].replace(/^Do dużej miski/i,"Do misy MUM5");
-   const kn=tm.replace(/^.*?(30 s na 1)/,"$1").replace(/\.$/,"");
-   if(/wyrabiaj (w MUM5 |ręką )?\d+–\d+ minut[y]?/i.test(s[K]))s[K]=s[K].replace(/wyrabiaj (w MUM5 |ręką )?\d+–\d+ minut[y]?/i,(late?"przełóż do misy MUM5, wyrabiaj hakiem: ":"wyrabiaj hakiem: ")+kn);else s[K]+=` W MUM5: ${kn}.`;
-   if(extra.length)s[K]+=" "+extra.join(" ");s.splice(i,0,head)}
-  else{const tips=plain.slice(1).filter(x=>!/^Najpierw płyny/.test(x)||!s.some(y=>/płyn|mleko|wod/i.test(y)));
-   s[K]=s[K].replace(/(^|\s)(łyżką|ręką|widelcem|trzepaczką)(?=[\s,.]|$)/i,"$1w MUM5").replace(/\s*\(najwyżej \d+ ruchów\)/,"");
-   const FB=s.findIndex(x=>/\bpiecz(?!eni)|\bsmaż|gotuj partiami|nakładaj|przelej|wylej do/i.test(x)),end=FB<0?s.length:FB,left=[];
-   const KEY=[[/^Białka/i,/białk/i],[/^Żółtka/i,/żółtk/i],[/^Mąki/i,/mąk|skrobi/i],[/^(Ser|Masa)/i,/twaróg|\bser|mas[ęa]/i],[/^Mokre|^Dodaj suche/i,/połącz|wymieszaj|zmiksuj/i],[/^Najpierw płyny/i,/mlek|wod|płyn|jajk/i],[/^Wszystkie składniki/i,/utrzyj|zmiksuj|wymieszaj|połącz/i],[/^Bakalie/i,/bakali|czekolad|owoc|rodzyn/i],[/^Zimne masło/i,/masło/i],[/^Jajko lub płyn/i,/jajk|żółtk|wod|śmietan/i],[/^Przed użyciem/i,/odstaw/i],[/^Masło z cukrem/i,/utrzyj|ucier/i],[/^Jajka i płyny/i,/mąk/i],[/^Zaparz/i,/zaparz|garn/i],[/^Jajka dodawaj/i,/jajk/i],[/^Skończ/i,/jajk/i],[/^Przełącz na 7/i,/cukier po łyżce/i],[/^Pastę ze skrobi/i,/dodaj pastę/i]];
-   for(const t of tips){const kw=(KEY.find(([a])=>a.test(t))||[])[1];let j=-1;if(kw){for(let x=i;x<end;x++)if(kw.test(s[x])){j=x;break}if(j<0)continue}else if(K>=i&&K<end)j=K;if(j<0){left.push(t);continue}s[j]=s[j].replace(/\s*$/,"")+" MUM5: "+t.replace(/\.$/,"")+"."}
-   s.splice(i,0,head+(left.length?" "+left.map(x=>x.replace(/\.$/,"")).join("; ")+".":""))}}}
+ if(useMum){const m=mumSpec(b,s);if(m&&m.tool!=="hand"){
+  s=s.map(x=>x.replace(/ręką lub mikserem|mikserem lub ręką/gi,"w MUM5").replace(/\bmikserem\b/gi,"w MUM5").replace(/^Do dużej miski/i,"Do misy MUM5"));
+  const FB=s.findIndex(x=>/\bpiecz(?!eni)|\bsmaż(?!eni)|gotuj partiami|nakładaj|przelej do|wylej (na|do)|rozlej do|wyciśnij|wrzucaj/i.test(x)),end=FB<0?s.length:FB,left=[];let from=0,first=-1;
+  m.steps.forEach((h,n)=>{const at=m.at[n];if(!n||!at)return;const t=txt(h).replace(/\s*Czasy odliczysz minutnikiem.*$/,"");let j=-1;for(let x=from;x<end;x++)if(at.test(s[x])){j=x;break}
+   if(j<0){left.push(t);return}from=j;if(first<0)first=j;
+   let y=s[j];if(n===m.k)y=y.replace(/(wyrabiaj|zagniataj)( ręką| w MUM5)? \d+(–\d+)? minut[y]?/i,"$1 w MUM5");
+   y=y.replace(/\s*\(najwyżej \d+ ruchów\)/,"").replace(/(łyżką|widelcem|trzepaczką)(?=[\s,.]|$)/,"w MUM5").replace(/(posiekaj nożem( z mąką)?|rozetrzyj( palcami)?)( lub (posiekaj nożem|rozetrzyj)( palcami)?)?/i,"zmiksuj w MUM5");
+   s[j]=y.replace(/\s*$/,"")+" MUM5: "+t.replace(/\.$/,"")+"."});
+  const dm=s.findIndex(x=>/^Do misy MUM5/.test(x)),at0=dm>=0&&(first<0||dm<first)?dm:first<0?0:first;
+  s.splice(at0,0,`MUM5: załóż ${{hak:"hak do zagniatania",flexi:"końcówkę Profi Flexi",whisk:"końcówkę do ubijania"}[m.tool]}. Składniki odważ wcześniej na dokładnej wadze (co 1 g).`+(left.length?" "+left.map(x=>x.replace(/\.$/,"")).join("; ")+".":""))}}
  const k=curDev;if(k==="uni"||k==="stove")return cap(s);const f=k==="gorenje"?{ok:"yes"}:devFit(b,k),h=devCard(b);if(!h)return cap(s);
  const d=document.createElement("div");d.innerHTML=h;const card=d.querySelector(".ovencard"),body=card&&card.querySelector(":scope>div:last-child");if(!body)return cap(s);
  const name=k==="gorenje"?"Gorenje":DEVS[k].short;
@@ -1459,25 +1452,104 @@ const MUM_T={hak:"Hak do zagniatania",flexi:"Końcówka Profi Flexi",whisk:"Koń
 const MUM_LIM={hak:1600,flexi:2200,whisk:1500};
 const MUM_HAND=new Set(["leniwe","kopytka","nuggetsy_ziemniaczane","placki_ziemniaczane","kluski_slaskie","gnocchi","pyzy","knedle","beszamel","panierka"]);
 const MUM_LAM=new Set(["croissant","rogale_marcinskie","francuskie","paluchy_francuskie","lamance"]);
-function mumSpec(b){const c=b.rheologyClass||"",id=b.id,W="Składniki odważ wcześniej na dokładnej wadze kuchennej (co 1 g) – waga w MUM5 mierzy co 5 g, za mało precyzyjnie do drożdży, soli i psyllium.",T="Czasy odliczysz minutnikiem w „Gotuj krok po kroku”.";
- if(MUM_HAND.has(id))return{tool:"hand",sp:[0,0],steps:[id==="beszamel"?"Beszamel gotujesz w rondlu – MUM5 nie jest tu potrzebny.":id==="panierka"?"Panierkę wymieszasz widelcem w misce – MUM5 nie jest potrzebny.":id==="placki_ziemniaczane"?"Masę wymieszasz łyżką w pół minuty. Mieszanie w MUM5 wyciska z ziemniaków sok i masa robi się rzadka.":"To ciasto zagnieć ręcznie: w misce MUM5 robi się klejące i za rzadkie."]};
- if(/^RHEO_(POURABLE|FREE_STANDING|TENSILE|LAMINATED|STIFF|ENRICHED)/.test(c)){const pour=/POURABLE/.test(c),rich=/ENRICHED/.test(c),min=pour?4:rich?5:/STIFF/.test(c)?6:5;
-  const s=["Załóż <b>hak do zagniatania</b>. "+W,"Najpierw wlej <b>płyny</b> (woda, mleko, jajka), potem mąki, psyllium i drożdże – instrukcja Bosch zaleca płyny jako pierwsze przy mokrych ciastach drożdżowych.",`<b>30 s na 1</b>, potem <b>${min} min na ${pour?"2":"2–3"}</b>. ${T}`];
-  if(rich)s.push("Miękkie masło dodawaj po kawałku przez otwór w pokrywie, na 2.");
-  if(MUM_LAM.has(id))s.push("Laminowanie (wkładanie masła i składanie) rób ręcznie – MUM5 tylko do ciasta bazowego.");
-  s.push(pour?"Ciasto będzie luźne i lepkie – tak ma być. Wylej je szpatułką.":"Bez glutenu nie trzeba długo wyrabiać: wystarczy gładkie, jednolite ciasto.");
-  return{tool:"hak",sp:[1,pour?2:3],main:2,steps:s}}
- if(/SCALDED/.test(c))return{tool:"hak",sp:[1,2],main:2,steps:["Załóż <b>hak</b>. "+W,"Zaparzone ciasto przełóż do misy MUM5, gdy przestygnie tak, że można go dotknąć.",`<b>30 s na 1</b>, potem <b>3 min na 2</b>, aż ciasto zbierze się w kulę. ${T}`,"Jeśli klei się do ścianek, dosyp łyżkę skrobi i zmiksuj 20 s na 2."]};
- if(/CURD_POTATO/.test(c))return{tool:"flexi",sp:[1,2],main:1,steps:["Załóż <b>Profi Flexi</b>. "+W,`Mieszaj tylko <b>30–60 s na 1–2</b>, do połączenia – dłużej i masa zrobi się rzadka. ${T}`]};
- if(/SHORTCRUST/.test(c)){if(MUM_LAM.has(id))return{tool:"hak",sp:[1,2],main:2,steps:["Załóż <b>hak</b>. "+W,"Ciasto bazowe: <b>30 s na 1, potem 2 min na 2</b>. "+T,"Wkładanie masła i składanie rób ręcznie."]};
-  return{tool:"flexi",sp:[1,2],main:2,steps:["Załóż <b>Profi Flexi</b>. "+W,"Zimne masło w kostce, mąki i cukier: <b>30–60 s na 2</b>, aż powstanie kruszonka.",`Jajko lub płyn dodaj na 1 i mieszaj <b>najwyżej 30 s</b>, tylko do połączenia. Resztę zagnieć ręką w kulę. ${T}`]}}
- if(id==="pavlova")return{tool:"whisk",sp:[4,7],main:7,steps:["Załóż <b>końcówkę do ubijania</b>. Misę i końcówkę przetrzyj octem – nawet ślad tłuszczu niszczy pianę. "+W,"Białka: <b>1–2 min na 4</b>, aż powstanie miękka piana.",`Przełącz na <b>7</b> i dosypuj cukier po łyżce przez otwór w pokrywie co 20–30 s. Po dodaniu całego cukru ubijaj jeszcze <b>5–8 min na 7</b>, aż w masie nie będzie czuć kryształków. ${T}`,"Pastę ze skrobi i octu wmieszaj ręcznie szpatułką (albo 10 s na 1)."]};
- if(/FOAM/.test(c)){if(/sernik|brownie|lava/.test(id))return{tool:"flexi",sp:[1,3],main:2,steps:["Załóż <b>Profi Flexi</b>. "+W,`${id==="sernik"?"Ser z cukrem":"Masa"}: <b>1 min na 2</b>, potem jajka po jednym, każde ok. 20 s na 2.`,`Mąki na końcu: <b>15 s na 1</b> – nie napowietrzaj za mocno. ${T}`]};
-  return{tool:"whisk",sp:[4,7],main:7,steps:["Załóż <b>końcówkę do ubijania</b>. Miska i końcówka muszą być czyste i suche. "+W,`Białka: <b>3–4 min na 7</b>, cukier dosypuj łyżką przez otwór w pokrywie. ${T}`,"Żółtka dodawaj po jednym na 4.","Mąki wmieszaj ręcznie szpatułką albo Profi Flexi <b>10–15 s na 1</b>."]}}
- if(/BATTER/.test(c))return{tool:"flexi",sp:[1,3],main:3,steps:["Załóż <b>Profi Flexi</b>. "+W,"Najpierw płyny i jajka, potem mąki.",`<b>30 s na 1</b>, potem <b>1 min na 3</b>, aż bez grudek. ${T}`,"Przed użyciem zmiksuj jeszcze 10 s na 2."]};
- if(/CHEM/.test(c)){if(/parzone|gougeres/.test(id))return{tool:"flexi",sp:[2,3],main:2,steps:["Zaparz masę w garnku i przestudź 5 min w misce MUM5.","Załóż <b>Profi Flexi</b>, ustaw <b>2</b>. Jajka dodawaj po jednym przez otwór, każde ok. 30 s.","Skończ, gdy masa jest lśniąca i opada z łyżki w kształt litery V."]};
-  if(/muffin|banana|scones|donuty|marchew/.test(id))return{tool:"flexi",sp:[1,2],main:1,steps:["Załóż <b>Profi Flexi</b>. "+W,`Mokre składniki <b>30 s na 2</b>, potem dodaj suche i mieszaj <b>tylko 20–30 s na 1</b> – przemieszane wyjdą zbite. ${T}`]};
-  return{tool:"flexi",sp:[1,5],main:5,steps:["Załóż <b>Profi Flexi</b>. "+W,`Masło z cukrem ucieraj <b>3–5 min na 5</b> (prędkość z instrukcji Bosch). ${T}`,"Jajka i płyny dodawaj na 3, mąki na 1 – tylko do połączenia, ok. 30 s.","Bakalie lub czekoladę dodaj na końcu: <b>30–60 s na 2</b>."]}}
+// Bosch MUM5 (v2.41): plan dla KAŻDEGO przepisu osobno, według jego techniki.
+// Każdy punkt karty ma „at” = wzorzec kroku przepisu, do którego należy (0 = tylko na karcie).
+// Tryb „Gotuj krok po kroku” dopisuje punkt do tego kroku, więc karta i kroki mówią to samo.
+// Prędkości: hak 1–2, Profi Flexi 1–5, końcówka do ubijania 4–7 (instrukcja Bosch MUM5).
+const MUM_FAM={};Object.entries({
+ SC:"pierogi tortilla gyoza czapati placki_dymka piadina arepy uszka",
+ EP:"makaron ravioli lasagne",
+ OD:"krakersy taralli lamance podplomyki gozleme",
+ FAW:"faworki roze_karnawalowe",
+ FR:"francuskie paluchy_francuskie",
+ KR:"kruche_ciastka tarta szarlotka quiche mazurek tartaletki crostata paluszki_serowe rogaliki_serowe scones crumble",
+ CR:"cookies biscoff babka_piaskowa baranek cantucci",
+ POT:"murzynek piernik pierniczki",
+ MUF:"muffinki muffinki_wytrawne donuty_air banana_bread marchewkowe",
+ CHX:"parzone gougeres",
+ EF:"brownie lava_cake ciasto_jogurtowe",
+ FW:"biszkopt rolada biszkopt_kakaowy biszkopty_tiramisu torta_caprese pavlova sernik",
+ BS:"nalesniki clafoutis bliny gofry_czekoladowe kluski_lane gofry_bialkowe",
+ BT:"racuchy kluski_kladzione placuszki_bananowe gofry_pizzowe gofry_kukurydziane jablka_w_ciescie pieczarki_w_ciescie gofry",
+ BL:"pancakes tempura krazki_cebulowe",
+ CU:"oponki paczki_serowe placki_twarogowe gofry_ziemniaczane"
+}).forEach(([f,l])=>l.split(" ").forEach(i=>MUM_FAM[i]=f));
+function mumSpec(b,rs){const c=b.rheologyClass||"",id=b.id,W="Składniki odważ wcześniej na dokładnej wadze kuchennej (co 1 g) – waga w MUM5 mierzy co 5 g, za mało precyzyjnie do drożdży, soli i psyllium.",T=" Czasy odliczysz minutnikiem w „Gotuj krok po kroku”.";
+ if(!rs)rs=(typeof cur!=="undefined"&&cur&&cur.id===id&&cur.steps)||[];const has=r=>rs.some(x=>r.test(x));
+ if(MUM_HAND.has(id))return{tool:"hand",sp:[0,0],at:[0],steps:[id==="beszamel"?"Beszamel gotujesz w rondlu – MUM5 nie jest tu potrzebny.":id==="panierka"?"Panierkę wymieszasz widelcem w misce – MUM5 nie jest potrzebny.":id==="placki_ziemniaczane"?"Masę wymieszasz łyżką w pół minuty. Mieszanie w MUM5 wyciska z ziemniaków sok i masa robi się rzadka.":"To ciasto zagnieć ręcznie: w misce MUM5 robi się klejące i za rzadkie."]};
+ const P=(tool,sp,main,L,k)=>{const head={hak:"Załóż <b>hak do zagniatania</b>. ",flexi:"Załóż <b>Profi Flexi</b>. ",whisk:"Załóż <b>końcówkę do ubijania</b>. "}[tool]+W;
+  return{tool,sp,main,k:k||0,steps:[head,...L.map(x=>x[0])],at:[0,...L.map(x=>x[1])]}};
+ let f=MUM_FAM[id];
+ if(!f){if(/drożdż/i.test(rs.join(" "))||/^RHEO_(POURABLE|FREE_STANDING|TENSILE|LAMINATED|STIFF|ENRICHED)/.test(c))f="Y";
+  else f=/SCALDED/.test(c)?"SC":/CURD/.test(c)?"CU":/SHORTCRUST/.test(c)?"KR":/FOAM/.test(c)?"FW":/BATTER/.test(c)?"BT":"MUF"}
+ const KN=/wyrabiaj|zagnieć|zagniataj|zbierz/i;
+ switch(f){
+ case "Y":{const pour=/POURABLE/.test(c),rich=has(/roztopione masło/),L=[
+   ["Do misy wlej najpierw <b>ciepłą wodę z drożdżami</b>, potem "+(has(/zaparzk/)?"zaparzkę, ":"")+"mąki, sól i "+(rich?"roztopione masło z jajkami":has(/jajka/)?"tłuszcz z jajkami":"tłuszcz")+" – Bosch zaleca płyny jako pierwsze.",0],
+   [`Wyrabiaj hakiem: <b>30 s na 1</b>, potem <b>3–4 min na 2</b>.${T}`,/Wyrabiaj/],
+   [pour?"Ciasto będzie luźne i lepkie – tak ma być. Wyłóż je szpatułką.":"Bez glutenu nie trzeba długo wyrabiać: wystarczy gładkie, jednolite ciasto.",0]];
+  if(MUM_LAM.has(id))L.push(["Wkładanie masła i składanie rób ręcznie – MUM5 tylko do ciasta bazowego.",/masło|złóż/i]);
+  if(has(/Kruszonka|kruszonką/))L.push(["Kruszonkę możesz zrobić w MUM5 na <b>Profi Flexi</b>: <b>20–30 s na 1–2</b>, do grudek.",/Kruszonka|kruszonką/]);
+  return P("hak",[1,2],2,L,2)}
+ case "SC":return P("hak",[1,2],2,[
+   ["Mąki, sól i psyllium wsyp od razu do misy MUM5.",/(W misce )?[Ww]ymieszaj mąki|Mąki \(/],
+   ["Gorącą wodę wlej do mąk i zamiast łyżki wymieszaj <b>20 s na 1</b> (bez pokrywy, uważaj na parę).",/gorąc|Zagotuj wodę|Zalej gorącą/i],
+   [`Gdy ciasto przestygnie do ciepłego: hak <b>30 s na 1</b>, potem <b>2–3 min na 2</b>, aż zbierze się w kulę.${T}`,KN],
+   ["Jeśli klei się do ścianek, dosyp łyżkę skrobi i zmiksuj 20 s na 2.",0]],3);
+ case "EP":return P("hak",[1,2],2,[
+   ["Zamiast dołka na stolnicy: wsyp do misy mąki, psyllium i sól, potem jajka, żółtka i oliwę.",/dołek|Wbij|jajkami/i],
+   [`Hak: <b>30 s na 1</b>, potem <b>3 min na 2</b>, aż ciasto zbierze się w kulę. Ma być twarde – tak ma być.${T}`,KN],
+   ["Jeśli się kruszy, dodaj łyżeczkę wody i zmiksuj 20 s na 2.",0]],2);
+ case "OD":return P("hak",[1,2],2,[
+   ["Suche składniki: <b>10 s na 1</b>.",/Wymieszaj mąki|Mąki/],
+   [`Wlej płyny i olej, hak: <b>30 s na 1</b>, potem <b>2 min na 2</b>, do gładkiej kuli.${T}`,KN]],2);
+ case "FAW":{const L=[["Mąki z cukrem pudrem, proszkiem i solą: <b>10 s na 1</b>.",/mąki/i],
+   [`Żółtka, śmietanę, roztopione masło i spirytus dodaj na 1, potem hak <b>2–3 min na 2</b>, aż ciasto będzie gładkie.${T}`,/Żółtka|żółtka/]];
+  if(has(/Wybijaj/))L.push(["Wybijanie wałkiem zostaje ręczne – MUM5 go nie zastąpi.",/Wybijaj/]);
+  return P("hak",[1,2],2,L,2)}
+ case "FR":return P("flexi",[1,1],1,[
+   ["Zimne masło w kostce z mąkami: tylko <b>10 s na 1</b> – kostki mają zostać całe, obtoczone mąką.",/zimn\w* masł|Zimne masło/i],
+   ["Lodowatą wodę wlej na 1 i mieszaj <b>najwyżej 10 s</b>. Potem zbierz ciasto rękami.",/lodowat|Rozwałkuj i złóż/i],
+   ["Wałkowanie i składanie rób ręcznie.",0]]);
+ case "KR":{if(id==="crumble")return P("flexi",[1,2],1,[["Mąki, cukier, cynamon i zimne masło: <b>20–30 s na 1–2</b>, aż powstaną grube grudki – dłużej i zrobi się ciasto.",/zimn\w* masł/i]]);
+  const cold=id==="rogaliki_serowe"?"Zimne masło i twaróg z mąkami: <b>30–45 s na 2</b>, tylko do połączenia.":"Zimne masło w kostce z mąkami: <b>30–60 s na 2</b>, aż powstanie kruszonka (zamiast siekania nożem).";
+  const L=[[cold,/zimn\w* masł/i]];
+  if(id==="scones")L.push(["Wlej jajko z mlekiem i mieszaj <b>najwyżej 15 s na 1</b> – ciasto ma zostać grudkowate.",/Wlej jajko|zbierz/]);
+  else if(id!=="rogaliki_serowe")L.push([`${id==="paluszki_serowe"?"Ser i jajko":"Jajko, żółtka lub płyn"} dodaj na 1 i mieszaj <b>najwyżej 30 s</b>, tylko do zlepienia. Resztę zbierz ręką w kulę.${T}`,/zagnieć|Zagnieć|żółtk|jajk/]);
+  return P("flexi",[1,2],2,L)}
+ case "CR":{if(id==="cantucci")return P("flexi",[1,3],3,[
+   ["Jajka, cukier, miękkie masło i skórkę: <b>1 min na 3</b>.",/Jajka/],
+   [`Mąki z migdałami: <b>na 1, 30–40 s</b>. Ciasto ma być klejące.${T}`,/mąki/i]]);
+  const t={cookies:"2 min",biscoff:"2–3 min",babka_piaskowa:"5 min",baranek:"3–5 min"}[id]||"3 min";
+  const L=[[`Miękkie masło z cukrem: <b>${t} na 4</b>, aż masa zjaśnieje.${T}`,/Miękkie masło/],
+   [has(/po jednym jajku/)?"Jajka dodawaj po jednym na 2, każde ok. 20 s.":has(/Dodaj mleko/)?"Mleko: <b>15 s na 2</b>.":"Jajko: <b>20–30 s na 2</b>.",/po jednym jajku|Dodaj jajk|Dodaj mleko/],
+   [id==="biscoff"?"Mąki z przyprawami: na 1, potem <b>30 s na 2</b>, aż ciasto zbierze się w kulę.":"Mąki: <b>na 1, 20–30 s</b>, tylko do połączenia"+(id==="cookies"?". Czekoladę: 10 s na 1.":"."),/mąki|Mąki/]];
+  return P("flexi",[1,4],4,L)}
+ case "POT":{const L=[["Masę podgrzej w garnku i przestudź – do misy MUM5 przełóż ją letnią.",/garnku/]];
+  if(id==="pierniczki")L.push(["Mąki z przyprawami: 10 s na 1.",/Mąki/],[`Masę, jajko i mleko dodaj na 1, potem <b>1–2 min na 2</b>, aż ciasto będzie gładkie.${T}`,/Zagnieć/]);
+  else L.push(["Jajka"+(id==="piernik"?" i mleko":"")+": <b>30 s na 2</b>.",/jajka/],[`Mąki: <b>20–30 s na 1</b>, do połączenia${id==="piernik"?"; bakalie 10 s na 1":""}.${T}`,/mąki/i]);
+  return P("flexi",[1,2],2,L)}
+ case "MUF":{if(id==="marchewkowe")return P("flexi",[1,5],5,[["Jajka z cukrem: <b>3 min na 5</b>, potem olej wlewaj cienkim strumieniem na 3.",/Jajka/],[`Mąki z marchewką: <b>20–30 s na 1</b>.${T}`,/mąki/i]]);
+  if(id==="banana_bread")return P("flexi",[1,2],2,[["Banany: <b>30 s na 2</b> – Profi Flexi rozgniecie je zamiast widelca.",/Banany/],["Masło, jajka i cukier: <b>30 s na 2</b>.",/roztopione masło/],[`Mąki: <b>15–20 s na 1</b>, tylko do połączenia.${T}`,/Wsyp mąki/]]);
+  return P("flexi",[1,2],1,[["Mokre składniki: <b>20 s na 2</b>. Suche wymieszaj w drugiej misce.",/roztrzep/],[`Wsyp suche i mieszaj <b>tylko 15–20 s na 1</b> – grudki mogą zostać, przemieszane wyjdą zbite.${T}`,/Połącz/]])}
+ case "CHX":{const L=[["Zaparz masę w garnku (MUM5 nie grzeje).",/garnku/],["Przełóż do misy MUM5 i studź 5 min.",/Przełóż do miski|Studź/i],[`Profi Flexi na <b>2</b>: jajka dodawaj po jednym przez otwór, każde ok. 30 s. Skończ, gdy masa lśni i opada z łyżki w kształt litery V.${T}`,/jajka/i]];
+  if(id==="gougeres")L.push(["Ser: 10 s na 1.",/ser/]);return P("flexi",[2,2],2,L)}
+ case "EF":{if(id==="ciasto_jogurtowe")return P("whisk",[1,6],6,[["Jajka z cukrem: <b>4 min na 6</b>, na puszystą masę.",/ubij/],["Jogurt i olej: <b>20 s na 2</b>.",/jogurt/],[`Mąki: <b>15 s na 1</b>, resztę dokończ szpatułką.${T}`,/mąki/i]]);
+  return P("whisk",[6,6],6,[[`Jajka z cukrem: <b>${id==="brownie"?"3–4":"2–3"} min na 6</b>, aż masa zjaśnieje.${T}`,/ubij/],["Czekoladę i mąki wmieszaj ręcznie szpatułką – na końcówce do ubijania ciężka masa opadnie.",/czekolad|mąki/i]])}
+ case "FW":{
+  if(id==="pavlova")return P("whisk",[4,7],7,[["Misę i końcówkę przetrzyj octem – nawet ślad tłuszczu niszczy pianę.",/octem/],["Białka: <b>1–2 min na 4</b>, aż powstanie miękka piana.",/Ubijaj białka/],[`Przełącz na <b>7</b> i dosypuj cukier po łyżce przez otwór w pokrywie. Potem jeszcze <b>5–8 min na 7</b>, aż nie czuć kryształków.${T}`,/cały cukier/],["Pastę ze skrobi i octu wmieszaj ręcznie szpatułką.",/pastę/i]]);
+  if(id==="sernik")return P("flexi",[1,2],2,[["Ser z cukrem i masłem: <b>1 min na 2</b>.",/Twaróg \(/],["Jajka po jednym, każde ok. 20 s na 2 – tylko do połączenia.",/po jednym jajku/],[`Skrobia: <b>15 s na 1</b> – nie napowietrzaj, bo sernik popęka.${T}`,/skrobię/]]);
+  if(id==="biszkopty_tiramisu")return P("whisk",[6,7],7,[["Białka: <b>3 min na 7</b>, cukier dosypuj stopniowo przez otwór. Przełóż pianę do drugiej miski.",/Białka/],["Żółtka z resztą cukru: <b>2–3 min na 6</b> (misy nie trzeba myć po białkach).",/Żółtka/],[`Pianę i mąki łącz ręcznie szpatułką.${T}`,/mąki/i]]);
+  if(id==="torta_caprese")return P("whisk",[1,7],7,[["Żółtka z połową cukru: <b>2 min na 6</b>, potem czekolada <b>15 s na 1</b>. Przełóż do drugiej miski, misę i końcówkę umyj i osusz.",/Żółtka/],["Mąki wmieszaj ręcznie szpatułką.",/mąki/i],[`Białka: <b>3 min na 7</b>, resztę cukru dosypuj stopniowo. Wmieszaj ręcznie w 3 porcjach.${T}`,/Białka/]]);
+  return P("whisk",[4,7],7,[[`Białka ze szczyptą soli: <b>3 min na 7</b>, potem cukier po łyżce przez otwór, aż piana będzie sztywna i lśniąca.${T}`,/Białka|białka/],["Żółtka dodawaj po jednym na 4.",/żółtk/i],["Mąki wmieszaj ręcznie szpatułką – końcówka do ubijania zbiłaby pianę.",/mąki|Mąki/]])}
+ case "BS":{const L=[["Najpierw płyny i jajka, potem mąki.",/jajka|Jajka|Twaróg/],[`<b>30 s na 1</b>, potem <b>1 min na 3</b>, aż bez grudek.${T}`,/mąki|Mąki|na gładk/]];
+  if(id==="nalesniki")L.push(["Przed smażeniem zmiksuj jeszcze 10 s na 2.",0]);return P("flexi",[1,3],3,L)}
+ case "BT":{if(id==="gofry")return P("whisk",[1,7],7,[["Najpierw białka: załóż końcówkę do ubijania, <b>3 min na 7</b>, przełóż pianę do drugiej miski.",/Wymieszaj mąki/],[`Potem Profi Flexi: suche, żółtka z mlekiem i olejem – <b>30 s na 1</b>, potem <b>30 s na 3</b>.${T}`,/Żółtka/],["Pianę wmieszaj ręcznie szpatułką.",/Białka/]]);
+  const add=has(/Wmieszaj starty ser|starty ser/)?" Ser i dodatki: 10 s na 1.":"";
+  return P("flexi",[1,2],2,[[(id==="placuszki_bananowe"?"Banany z jajkami i mlekiem: <b>30 s na 2</b> (zamiast widelca). ":"")+`Płyny i mąki: <b>30 s na 1</b>, potem <b>30–60 s na 2</b>, aż ciasto będzie gęste i gładkie.${add}${T}`,/(Wsyp|Dodaj) (mąki|mleko)|wlej lodowatą|Dosypuj mąki/i]])}
+ case "BL":return P("flexi",[1,1],1,[[`Mieszaj tylko <b>10–15 s na 1</b> – grudki mają zostać, wtedy ${id==="pancakes"?"placki będą puszyste":"panierka będzie chrupiąca"}.${T}`,/Połącz|Wlej do|lodowatą/],...(id==="pancakes"?[]:[["Misę MUM5 schłódź wcześniej w lodówce – ciasto ma zostać lodowate.",0]])]);
+ case "CU":{if(id==="gofry_ziemniaczane")return P("flexi",[1,1],1,[["Ziemniaki przeciśnij przez praskę ręcznie – w MUM5 zrobiłby się z nich klej.",/praskę/],[`Jajka, masło, mąki i przyprawy: <b>30 s na 1</b>, tylko do połączenia.${T}`,/Dodaj jajka/]]);
+  return P("flexi",[1,2],1,[["Twaróg zmiel lub rozgnieć wcześniej – MUM5 nie zrobi go gładkim. Twaróg z jajkiem i cukrem: <b>30 s na 2</b>.",/Twaróg/],[`Mąki: <b>30–60 s na 1</b>, do połączenia – dłużej i ciasto zrobi się rzadkie.${T}`,/mąki|Mąki/]])}}
  return null}
 const MUM_ICO={hak:'<path d="M30 6v26c0 14-15 16-16 6-1-7 8-9 10-3"/><path d="M24 6h12"/>',flexi:'<path d="M22 6h16M30 6v8"/><path d="M18 14h24l-4 30H22z"/><path d="M30 14v30" opacity=".6"/><path d="M18 14c-3 10-2 22 4 30" stroke-dasharray="2 3"/>',whisk:'<path d="M30 4v12"/><path d="M30 16c-12 6-10 30 0 34 10-4 12-28 0-34z"/><path d="M30 16c-5 8-4 26 0 34M30 16c5 8 4 26 0 34"/>',hand:'<path d="M20 30V14a3 3 0 0 1 6 0v12M26 26V10a3 3 0 0 1 6 0v16M32 26V12a3 3 0 0 1 6 0v16M38 28v-8a3 3 0 0 1 6 0v12c0 10-7 18-15 18s-12-6-14-12l-4-8a3 3 0 0 1 5-3l4 5"/>'};
 function mumDial(sp,main){const a=i=>(-135+i*270/7)*Math.PI/180;let t="";for(let i=0;i<=7;i++){const on=i>=sp[0]&&i<=sp[1],x=50+Math.sin(a(i))*36,y=50-Math.cos(a(i))*36,x2=50+Math.sin(a(i))*28,y2=50-Math.cos(a(i))*28;
