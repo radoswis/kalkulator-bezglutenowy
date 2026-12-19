@@ -266,15 +266,17 @@
       ] },
     // Biscoff (speculoos) – proporcje wg typowych receptur domowych speculoos: masło ~50%, cukier brązowy ~65%, cynamon ~2,5% od mąki, soda.
     { id: "biscoff", masked: true, name: "Ciastka karmelowe w stylu Biscoff (speculoos)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
-      basis: "flour", components: [["softButter", 50], ["brownSugar", 65], ["milk", 12], ["cinnamon", 2.5], ["bakingSoda", 1.0], ["salt", 0.6]],
-      unitWeight: 8, defaultCount: 70, unit: "ciastko", bakeNote: "175°C, 12–14 min", sweet: true,
+      basis: "flour", components: [["softButter", 40], ["brownSugar", 45], ["milk", 10], ["psy", 1.0], ["cinnamon", 2.5], ["bakingSoda", 0.4], ["salt", 0.6]],
+      // 19.12.2026: po rozlaniu na blasze – mniej cukru, masła i sody, dodane psyllium; NIESPRAWDZONE, czeka na ocenę
+      unitWeight: 8, defaultCount: 70, unit: "ciastko", bakeNote: "170°C, 13–15 min", sweet: true,
       steps: c => [
-        `Miękkie masło (${c.g("softButter")}) utrzyj z cukrem (${c.g("brownSugar")}) przez 2–3 minuty. Im ciemniejszy cukier (np. muscovado), tym bardziej karmelowy smak jak w oryginale. Możesz też zamienić 1 łyżkę cukru na ciemny syrop lub melasę.`,
+        `Miękkie masło (${c.g("softButter")}) utrzyj z cukrem (${c.g("brownSugar")}) przez 2–3 minuty. Im ciemniejszy cukier (np. muscovado), tym bardziej karmelowy smak jak w oryginale. Nie dodawaj syropu ani melasy – ciastka się od nich rozlewają.`,
         `Dodaj mleko (${c.g("milk")}) i wymieszaj.`,
-        `Mąki (${c.flour}) wymieszaj z cynamonem (${c.g("cinnamon")}), sodą i solą. Wsyp do masy i zagnieć gładkie ciasto.`,
+        `Mąki (${c.flour}) wymieszaj z psyllium (${c.g("psy")}), cynamonem (${c.g("cinnamon")}), sodą i solą. Wsyp do masy i zagnieć gładkie ciasto. Psyllium trzyma kształt ciastek – bez glutenu bez niego ciasto się rozlewa.`,
         "Owiń folią i schłódź w lodówce co najmniej 1 godzinę. Po nocy w lodówce smak jest pełniejszy.",
-        `Rozwałkuj między dwoma arkuszami papieru na grubość ok. 3 mm. Wykrawaj prostokąty ok. 4 × 6 cm (wyjdzie ok. ${c.pcs} sztuk) i ułóż na blasze z papierem. Nakłuj kilka razy widelcem albo odciśnij wzór.`,
-        "Piecz w 175°C 12–14 minut, aż brzegi będą ciemnozłote. Studź na kratce. Chrupiące stają się dopiero po ostygnięciu. Przechowuj w szczelnej puszce.",
+        `Rozwałkuj między dwoma arkuszami papieru na grubość ok. 3 mm. Wykrawaj prostokąty ok. 4 × 6 cm (wyjdzie ok. ${c.pcs} sztuk) i ułóż na blasze z papierem. Nakłuj kilka razy widelcem albo odciśnij wzór. Ciasto ma być cały czas zimne – gdy mięknie przy wykrawaniu, schłódź je ponownie.`,
+        "Blachę z wykrojonymi ciastkami włóż na 15 minut do zamrażarki. Zimne ciastka wchodzą do piekarnika i nie zdążą się rozlać.",
+        "Piecz w 170°C 13–15 minut, aż brzegi będą ciemnozłote. Studź na kratce. Chrupiące stają się dopiero po ostygnięciu. Przechowuj w szczelnej puszce.",
         "Krem jak Biscoff Creamy (słoik ok. 400 g, skład jak w oryginale: ok. 58% ciastek, olej, cukier): 230 g ostudzonych ciastek zmiel w blenderze na pył. Dodaj 120 g oleju rzepakowego, 50 g cukru pudru i szczyptę soli. Miksuj blenderem 5–8 minut z przerwami, aż masa będzie gładka i błyszcząca. Przełóż do wyparzonego słoika. Bez nabiału, więc postoi w szafce 2–3 tygodnie. Gęstnieje po schłodzeniu, a gdy jest za gęsty, dodaj łyżkę oleju."
       ] },
     { id: "faworki", name: "Chruściki (faworki)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",

@@ -1,6 +1,7 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.41.1", d: "19.12.2026", t: ["Ciastka Biscoff: rozlewały się na blasze. Teraz mają mniej cukru, masła i sody, dochodzi psyllium, a wykrojone ciastka idą na 15 minut do zamrażarki. Pieczenie w 170°C. Przepis jeszcze niesprawdzony – oceń go w „Jak wyszło?”."] },
   { v: "2.41.0", d: "19.12.2026", t: ["Bosch MUM5: każdy przepis ma teraz własną kartę, zgodną z jego krokami. Wcześniej np. ciastka Biscoff dostawały kartę z „zimnym masłem w kostce”, choć masło się w nich uciera.",
     "Nowe karty dla: ucierania masła, mas z garnka (murzynek, piernik), ciast jajecznych (makaron, ravioli), ciast na jogurcie i oleju, faworków, ciasta francuskiego, ubijanych jajek (brownie), biszkoptów i gofrów z pianą.",
     "W „Gotuj krok po kroku” każda wskazówka MUM5 jest dopisana do kroku, którego dotyczy – bez sprzecznych czasów i narzędzi."] },
