@@ -74,7 +74,7 @@
     bakingPowder:  { label: "Proszek do pieczenia (bezglutenowy)", micro: true },
     bakingSoda:    { label: "Soda oczyszczona", micro: true },
     vinegarOrSpirit: { label: "Spirytus lub ocet jabłkowy", micro: true },
-    spice:         { label: "Przyprawa korzenna", micro: true },
+    spice:         { label: "Przyprawa korzenna (bez glutenu – sprawdź etykietę)", micro: true },
     cinnamon:      { label: "Cynamon", micro: true },
     cocoa:         { label: "Kakao ciemne", micro: true },
     quark:         { label: "Twaróg (zmielony)" },
@@ -83,8 +83,8 @@
     rawPotatoes:   { label: "Surowe ziemniaki (starte i mocno odciśnięte)" },
     onion:         { label: "Cebula (obrana, starta)" },
     pepper:        { label: "Pieprz mielony", micro: true },
-    darkChocolate: { label: "Czekolada gorzka 64–70%" },
-    chocolateChips:{ label: "Czekolada posiekana lub kropelki" },
+    darkChocolate: { label: "Czekolada gorzka 64–70% (bez glutenu – sprawdź etykietę)" },
+    chocolateChips:{ label: "Czekolada posiekana lub kropelki (bez glutenu – sprawdź etykietę)" },
     banana:        { label: "Dojrzałe banany (rozgniecione)" },
     carrot:        { label: "Marchewka (drobno starta)" },
     cheese:        { label: "Ser żółty lub parmezan (starty)" },
@@ -180,12 +180,12 @@
 
     // ===== KLASA 8: twarogowe i ziemniaczane =====
     { id: "leniwe", name: "Pierogi leniwe (twarogowe)", category: "Pierogi, kluski i makarony (bez drożdży)", rheologyClass: "RHEO_CURD_POTATO_DUMPLINGS",
-      basis: "total", flourPct: 20, components: [["quark", 67], ["eggs", 9], ["meltedButter", 3], ["salt", 0.5], ["sugar", 0.5]],
+      basis: "total", flourPct: 20, components: [["quark", 67], ["eggs", 9], ["meltedButter", 3], ["psy", 0.4], ["salt", 0.5], ["sugar", 0.5]],
       unitWeight: 175, defaultCount: 4, unit: "porcja", bakeNote: "gotowanie 2 min od wypłynięcia", sweet: true,
       steps: c => [
         `Twaróg (${c.g("quark")}) zmiel lub dokładnie rozgnieć widelcem na gładko.`,
         `Dodaj jajka (${c.g("eggs")}), roztopione masło, sól i cukier. Wymieszaj.`,
-        `Wsyp mąki (${c.flour}) i szybko zagnieć, tylko do połączenia. Od długiego wyrabiania ciasto robi się klejące. Ma być miękkie – jeśli twaróg był mokry i nie da się go formować, dosyp 1–2 łyżki mąki.`,
+        `Wsyp mąki (${c.flour}) z psyllium (${c.g("psy")}) i szybko zagnieć, tylko do połączenia. Psyllium trzyma kluski w całości we wrzątku. Od długiego wyrabiania ciasto robi się klejące. Ma być miękkie – jeśli twaróg był mokry i nie da się go formować, dosyp 1–2 łyżki mąki.`,
         "Podziel na 4 części. Na podsypanej skrobią stolnicy uformuj wałki grubości ok. 2,5 cm i pokrój ukośnie na kawałki.",
         "Gotuj partiami w osolonym wrzątku, 2 minuty od wypłynięcia. Podawaj z masłem i cukrem lub bezglutenową bułką tartą."
       ] },
@@ -232,14 +232,14 @@
 
     // ===== KLASA 9: kruche =====
     { id: "pierniczki", masked: true, name: "Pierniczki świąteczne", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
-      basis: "flour", components: [["butter", 25], ["honey", 30], ["powderedSugar", 22], ["eggs", 15], ["milk", 5], ["bakingSoda", 1.5], ["spice", 4], ["cocoa", 3]],
+      basis: "flour", components: [["butter", 25], ["honey", 30], ["powderedSugar", 22], ["eggs", 15], ["milk", 5], ["psy", 1.0], ["bakingSoda", 1.0], ["spice", 4], ["cocoa", 3]],
       unitWeight: 18, defaultCount: 40, unit: "pierniczek", bakeNote: "180°C, 8–10 min", sweet: true,
       steps: c => [
         `W garnku podgrzej miód (${c.g("honey")}), masło i cukier puder, aż się rozpuszczą. Nie gotuj. Przestudź do letniego.`,
-        `Mąki (${c.flour}) wymieszaj z sodą, przyprawą korzenną i kakao.`,
+        `Mąki (${c.flour}) wymieszaj z psyllium (${c.g("psy")}), sodą, przyprawą korzenną (sprawdź na etykiecie, czy jest bez glutenu – gotowe mieszanki bywają z mąką pszenną) i kakao.`,
         `Wlej miodową masę, dodaj jajka (${c.g("eggs")}) i mleko. Zagnieć gładkie ciasto.`,
         "Owiń folią i schłódź w lodówce co najmniej 1 godzinę, najlepiej przez noc.",
-        `Rozwałkuj między papierem na 3–4 mm i wykrawaj foremkami (ok. ${c.pcs} sztuk). Piecz w 180°C 8–10 minut.`,
+        `Rozwałkuj między papierem na 3–4 mm i wykrawaj foremkami (ok. ${c.pcs} sztuk). Blachę z pierniczkami włóż na 15 minut do zamrażarki – zimne nie rozpłyną się. Piecz w 180°C 8–10 minut.`,
         "Po upieczeniu są twarde. Zmiękną po kilku dniach w puszce, z kawałkiem jabłka."
       ] },
     { id: "kruche_ciastka", name: "Ciasteczka kruche maślane (wykrawane)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
@@ -250,17 +250,17 @@
         `Dodaj zimne masło (${c.g("coldButter")}) pokrojone w kostkę i posiekaj nożem z mąką na drobną kruszonkę.`,
         `Dodaj żółtka (${c.g("yolks")}) i śmietanę. Szybko zagnieć, bo ciepło rąk topi masło.`,
         "Owiń folią i schłódź 30 minut.",
-        `Rozwałkuj na 4 mm i wykrawaj foremkami (ok. ${c.pcs} sztuk). Piecz w 180°C 10–12 minut, aż brzegi lekko się zarumienią.`,
+        `Rozwałkuj na 4 mm i wykrawaj foremkami (ok. ${c.pcs} sztuk). Wykrojone ciastka schłódź 10 minut w zamrażarce, wtedy zachowają kształt. Piecz w 180°C 10–12 minut, aż brzegi lekko się zarumienią.`,
         "Studź na blasze ok. 10 minut – ciepłe łatwo się łamią. Potem przełóż na kratkę."
       ] },
     { id: "cookies", masked: true, name: "Ciastka American Cookies (z czekoladą)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
-      basis: "flour", components: [["softButter", 45], ["brownSugar", 55], ["eggs", 20], ["chocolateChips", 55], ["bakingSoda", 1.0], ["salt", 1.0]],
+      basis: "flour", components: [["softButter", 45], ["brownSugar", 55], ["eggs", 20], ["chocolateChips", 55], ["psy", 0.8], ["bakingSoda", 0.5], ["salt", 1.0]],
       unitWeight: 60, defaultCount: 12, unit: "ciastko", bakeNote: "180°C, 10–12 min", sweet: true,
       steps: c => [
         `Miękkie masło (${c.g("softButter")}) utrzyj z cukrem przez 2 minuty.`,
         `Dodaj jajka (${c.g("eggs")}) i wymieszaj.`,
-        `Wsyp mąki (${c.flour}) z sodą i solą. Wymieszaj krótko, tylko do połączenia. Wmieszaj czekoladę.`,
-        "Schłódź ciasto 30 minut, wtedy ciastka mniej się rozpłyną.",
+        `Wsyp mąki (${c.flour}) z psyllium (${c.g("psy")}), sodą i solą. Wymieszaj krótko, tylko do połączenia. Wmieszaj czekoladę (bez glutenu – sprawdź etykietę).`,
+        "Uformuj kulki, ułóż na blasze i schłódź je 30 minut w lodówce. Zimne kulki rozpłyną się tylko trochę.",
         `Formuj ${c.pcs} kul po ok. ${c.pw} g i układaj co 6 cm na blasze z papierem.`,
         "Piecz w 180°C 10–12 minut. Środek ma zostać miękki, stężeje podczas studzenia."
       ] },
@@ -280,10 +280,10 @@
         "Krem jak Biscoff Creamy (słoik ok. 400 g, skład jak w oryginale: ok. 58% ciastek, olej, cukier): 230 g ostudzonych ciastek zmiel w blenderze na pył. Dodaj 120 g oleju rzepakowego, 50 g cukru pudru i szczyptę soli. Miksuj blenderem 5–8 minut z przerwami, aż masa będzie gładka i błyszcząca. Przełóż do wyparzonego słoika. Bez nabiału, więc postoi w szafce 2–3 tygodnie. Gęstnieje po schłodzeniu, a gdy jest za gęsty, dodaj łyżkę oleju."
       ] },
     { id: "faworki", name: "Chruściki (faworki)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
-      basis: "flour", components: [["yolks", 28], ["sourCream", 38], ["meltedButter", 8], ["powderedSugar", 5], ["vinegarOrSpirit", 4], ["bakingPowder", 0.5], ["salt", 0.5]],
+      basis: "flour", components: [["yolks", 28], ["sourCream", 38], ["meltedButter", 8], ["powderedSugar", 5], ["vinegarOrSpirit", 4], ["psy", 1.0], ["bakingPowder", 0.5], ["salt", 0.5]],
       unitWeight: 15, defaultCount: 40, unit: "faworek", bakeNote: "smażenie w 175°C, kilka sekund z każdej strony", sweet: true,
       steps: c => [
-        `Wymieszaj mąki (${c.flour}), cukier puder, proszek i sól.`,
+        `Wymieszaj mąki (${c.flour}), psyllium (${c.g("psy")}), cukier puder, proszek i sól. Psyllium sprawia, że cienkie ciasto się nie rwie.`,
         `Dodaj żółtka (${c.g("yolks")}), śmietanę, roztopione masło i spirytus. Zagnieć gładkie ciasto.`,
         "Wybijaj ciasto wałkiem przez ok. 10 minut, co chwilę składając je na pół, aż na przekroju pojawią się pęcherzyki powietrza. To one robią bąble przy smażeniu.",
         `Rozwałkuj bardzo cienko (ok. 1 mm). Tnij paski 3 × 10 cm, w środku każdego zrób nacięcie i przewlecz przez nie koniec paska. Wyjdzie ok. ${c.pcs} sztuk.`,
@@ -291,14 +291,14 @@
         "Odsącz na ręczniku papierowym i obficie oprósz cukrem pudrem."
       ] },
     { id: "tarta", name: "Spód do tarty (kruchy)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
-      basis: "flour", components: [["coldButter", 52], ["powderedSugar", 20], ["eggs", 16], ["coldWater", 6], ["salt", 0.8]],
+      basis: "flour", components: [["coldButter", 52], ["powderedSugar", 20], ["eggs", 16], ["coldWater", 6], ["psy", 0.8], ["salt", 0.8]],
       unitWeight: 550, defaultCount: 1, unit: "forma 26 cm", bakeNote: "190°C, 15 min z obciążeniem + 5–8 min bez", sweet: true,
       steps: c => [
-        `Wymieszaj mąki (${c.flour}), cukier puder i sól. Do tarty wytrawnej daj tylko szczyptę cukru.`,
+        `Wymieszaj mąki (${c.flour}), psyllium (${c.g("psy")}), cukier puder i sól. Do tarty wytrawnej daj tylko szczyptę cukru.`,
         `Dodaj zimne masło (${c.g("coldButter")}) w kostce i posiekaj nożem na kruszonkę.`,
         `Dodaj jajko (${c.g("eggs")}) i zimną wodę. Szybko zagnieć, owiń folią i schłódź 30 minut.`,
         "Rozwałkuj na 3–4 mm i wyłóż formę 26 cm. Nakłuj spód widelcem i schłódź jeszcze 15 minut.",
-        "Wyłóż spód papierem, obciąż suchą fasolą lub ryżem i piecz w 190°C 15 minut. Zdejmij obciążenie i piecz jeszcze 5–8 minut, do lekkiego zarumienienia.",
+        "Wyłóż spód papierem, obciąż suchą fasolą lub ryżem i piecz w 190°C 15 minut. Zdejmij obciążenie i piecz jeszcze 5–8 minut, do lekkiego zarumienienia. Jeśli spód pękł, zalep szparę kawałkiem surowego ciasta.",
         "Na upieczony spód nakładaj nadzienie."
       ] },
     { id: "szarlotka", name: "Szarlotka (ciasto kruche pod jabłka)", category: "Ciasta, biszkopty i desery", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
@@ -497,13 +497,13 @@
       ] },
     // Tarta wytrawna (quiche). Spód kruchy bez cukru + masa jajeczno-śmietankowa. Źródło: klasyczna quiche lorraine (pâte brisée, 3 jajka : 250 ml śmietanki).
     { id: "quiche", name: "Tarta wytrawna (quiche)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
-      basis: "flour", components: [["coldButter", 52], ["eggs", 16], ["coldWater", 12], ["salt", 1.5]],
+      basis: "flour", components: [["coldButter", 52], ["eggs", 16], ["coldWater", 12], ["psy", 0.8], ["salt", 1.5]],
       unitWeight: 520, defaultCount: 1, unit: "forma 26 cm", bakeNote: "190°C 15 min z obciążeniem + 5 min, potem z nadzieniem 175°C 30–35 min",
       steps: c => [
-        `Wymieszaj mąki (${c.flour}) i sól. Dodaj zimne masło (${c.g("coldButter")}) w kostce i posiekaj nożem na kruszonkę.`,
+        `Wymieszaj mąki (${c.flour}), psyllium (${c.g("psy")}) i sól. Dodaj zimne masło (${c.g("coldButter")}) w kostce i posiekaj nożem na kruszonkę.`,
         `Dodaj jajko (${c.g("eggs")}) i zimną wodę. Szybko zagnieć, owiń folią i schłódź 30 minut.`,
         "Rozwałkuj na 3–4 mm między dwoma arkuszami papieru i wyłóż formę 26 cm. Nakłuj spód widelcem i schłódź 15 minut.",
-        "Wyłóż spód papierem, obciąż suchą fasolą lub ryżem i piecz w 190°C 15 minut. Zdejmij obciążenie i piecz jeszcze 5 minut.",
+        "Wyłóż spód papierem, obciąż suchą fasolą lub ryżem i piecz w 190°C 15 minut. Zdejmij obciążenie i piecz jeszcze 5 minut. Jeśli spód pękł, zalep szparę kawałkiem surowego ciasta – inaczej nadzienie przecieknie pod spód.",
         "Nadzienie: 3 jajka roztrzep z 250 ml śmietanki 30%, solą, pieprzem i gałką. Na spód połóż 150 g podsmażonego boczku lub szpinaku i 100 g startego sera, zalej masą jajeczną.",
         "Piecz w 175°C 30–35 minut, aż masa w środku przestanie się trząść. Odczekaj 10 minut przed krojeniem."
       ] },
@@ -664,10 +664,10 @@
       ] },
     // Rogaliki serowe – klasyczna proporcja 1 : 1 : 1 (mąka, twaróg, masło).
     { id: "rogaliki_serowe", name: "Rogaliki twarogowe (kruche)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
-      basis: "flour", components: [["quark", 100], ["coldButter", 100], ["bakingPowder", 2.0], ["salt", 0.5]],
+      basis: "flour", components: [["quark", 100], ["coldButter", 100], ["psy", 1.0], ["bakingPowder", 2.0], ["salt", 0.5]],
       unitWeight: 30, defaultCount: 20, unit: "rogalik", bakeNote: "190°C, 15–18 min", sweet: true,
       steps: c => [
-        `Mąki (${c.flour}) wymieszaj z proszkiem i solą. Dodaj zimne masło (${c.g("coldButter")}) i twaróg (${c.g("quark")}) i szybko zagnieć ciasto.`,
+        `Mąki (${c.flour}) wymieszaj z psyllium (${c.g("psy")}), proszkiem i solą. Dodaj zimne masło (${c.g("coldButter")}) i twaróg (${c.g("quark")}) i szybko zagnieć ciasto.`,
         "Owiń folią i schłódź co najmniej 1 godzinę (może być na noc).",
         `Rozwałkuj porcjami na papierze oprószonym mąką ryżową na grubość 3 mm, wykrawaj trójkąty. Na szerszy koniec połóż odrobinę dżemu i zwiń rogalik. Wyjdzie ok. ${c.pcs} sztuk.`,
         "Piecz w 190°C 15–18 minut, aż lekko się zarumienią. Ciepłe posyp cukrem pudrem."
@@ -682,7 +682,7 @@
         "Posyp gruboziarnistą solą i piecz w 180°C 15–18 minut, aż brzegi się zarumienią. Studź na kratce – chrupią po wystygnięciu."
       ] },
     { id: "murzynek", masked: true, name: "Murzynek (ciasto kakaowe)", category: "Ciasta, biszkopty i desery", rheologyClass: "RHEO_CHEM_LEAVENED_MUFFIN_CHOUX",
-      basis: "flour", components: [["meltedButter", 70], ["sugar", 85], ["milk", 60], ["eggs", 70], ["cocoa", 18], ["bakingPowder", 3.0], ["bakingSoda", 0.5]],
+      basis: "flour", components: [["meltedButter", 70], ["sugar", 75], ["milk", 60], ["eggs", 70], ["cocoa", 18], ["bakingPowder", 2.2], ["bakingSoda", 0.5]],
       unitWeight: 750, defaultCount: 1, unit: "keksówka 30 cm", bakeNote: "175°C, 40–45 min", sweet: true,
       steps: c => [
         `W garnku podgrzej masło (${c.g("meltedButter")}), cukier, mleko (${c.g("milk")}) i kakao, aż cukier się rozpuści. Odlej 4 łyżki na polewę. Resztę wystudź.`,
@@ -692,12 +692,12 @@
         "Wystudź i polej odłożoną masą."
       ] },
     { id: "piernik", masked: true, name: "Piernik na miodzie (szybki)", category: "Ciasta, biszkopty i desery", rheologyClass: "RHEO_CHEM_LEAVENED_MUFFIN_CHOUX",
-      basis: "flour", components: [["honey", 60], ["softButter", 35], ["brownSugar", 30], ["eggs", 50], ["milk", 50], ["spice", 4], ["cocoa", 6], ["bakingSoda", 2.0]],
+      basis: "flour", components: [["honey", 60], ["softButter", 35], ["brownSugar", 30], ["eggs", 50], ["milk", 50], ["spice", 4], ["cocoa", 6], ["bakingSoda", 1.2]],
       unitWeight: 750, defaultCount: 1, unit: "keksówka 30 cm", bakeNote: "165°C, 50–60 min", sweet: true,
       steps: c => [
         `Miód (${c.g("honey")}), masło (${c.g("softButter")}) i cukier podgrzej w garnku, aż się połączą. Wystudź.`,
         `Dodaj jajka (${c.g("eggs")}) i mleko (${c.g("milk")}), wymieszaj.`,
-        `Wsyp mąki (${c.flour}) z przyprawą do piernika, kakao i sodą. Wymieszaj na gładko. Możesz dodać garść bakalii.`,
+        `Wsyp mąki (${c.flour}) z przyprawą do piernika (sprawdź na etykiecie, czy jest bez glutenu – gotowe mieszanki bywają z mąką pszenną), kakao i sodą. Wymieszaj na gładko. Możesz dodać garść bakalii.`,
         "Przelej do keksówki wyłożonej papierem. Piecz w 165°C 50–60 minut, aż patyczek będzie suchy.",
         "Najlepszy po 1–2 dniach, owinięty w folię. Możesz przekroić i przełożyć powidłami."
       ] },
@@ -718,7 +718,7 @@
         `Jajka (${c.g("eggs")}) ubij z cukrem na puszystą masę, ok. 4 minuty.`,
         `Dodaj jogurt (${c.g("milkOrYogurt")}) i olej, krótko wymieszaj.`,
         `Wsyp mąki (${c.flour}) z proszkiem i solą. Wymieszaj tylko do połączenia.`,
-        "Przelej do formy wyłożonej papierem. Ułóż owoce (śliwki, jabłka, rabarbar, jagody), lekko wciskając.",
+        "Przelej do formy wyłożonej papierem. Ułóż owoce (śliwki, jabłka, rabarbar, jagody) na wierzchu, bez wciskania – w bezglutenowym cieście opadłyby na dno. Mokre owoce najpierw osusz i obtocz w łyżce mąki.",
         "Piecz w 175°C 40–45 minut, aż patyczek będzie suchy. Posyp cukrem pudrem."
       ] },
     { id: "biszkopty_tiramisu", name: "Biszkopty podłużne (do tiramisu, kocie języczki)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_FOAM_EMULSION_CAKE",
@@ -752,7 +752,7 @@
         "Podawaj lekko ciepłe, posypane cukrem pudrem."
       ] },
     { id: "crumble", name: "Crumble owocowe (kruszonka na owocach)", category: "Ciasta, biszkopty i desery", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
-      basis: "flour", components: [["coldButter", 65], ["brownSugar", 65], ["cinnamon", 1.0], ["salt", 0.4]],
+      basis: "flour", components: [["coldButter", 50], ["brownSugar", 50], ["cinnamon", 1.0], ["salt", 0.4]],
       unitWeight: 500, defaultCount: 1, unit: "naczynie 20 × 25 cm", bakeNote: "180°C, 35–40 min", sweet: true,
       steps: c => [
         "Pokrój ok. 1 kg owoców (jabłka, śliwki, rabarbar, jagody), wymieszaj z 2 łyżkami cukru i 1 łyżką skrobi ziemniaczanej i przełóż do naczynia żaroodpornego.",
@@ -773,21 +773,21 @@
         "Na ciepło nałóż szynkę parmeńską, rukolę i miękki ser (np. stracchino), złóż na pół."
       ] },
     { id: "taralli", name: "Taralli (chrupiące obwarzanki z oliwą)", category: "Przekąski i wytrawne", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
-      basis: "flour", components: [["water", 30], ["oil", 28], ["salt", 1.8], ["bakingPowder", 0.6]],
+      basis: "flour", components: [["water", 30], ["oil", 28], ["psy", 1.2], ["salt", 1.8], ["bakingPowder", 0.6]],
       unitWeight: 12, defaultCount: 45, unit: "tarallo", bakeNote: "obgotowanie 1 min, potem 190°C 25–30 min",
       steps: c => [
-        `Wymieszaj mąki (${c.flour}), sól, proszek i 1 łyżeczkę kopru włoskiego lub czarnego pieprzu.`,
+        `Wymieszaj mąki (${c.flour}), psyllium (${c.g("psy")}), sól, proszek i 1 łyżeczkę kopru włoskiego lub czarnego pieprzu.`,
         `Dodaj wodę (${c.g("water")}) – tradycyjnie pół na pół z białym winem – i oliwę. Zagnieć gładkie ciasto.`,
         `Podziel na ${c.pcs} kawałków po ok. ${c.pw} g, rozwałkuj wałeczki długości 10 cm i zlep w kółka.`,
         "Wrzucaj partiami do wrzątku na 1 minutę, aż wypłyną. Odsącz na ściereczce.",
         "Piecz w 190°C 25–30 minut, aż będą złote i suche. Chrupią po wystygnięciu."
       ] },
     { id: "cantucci", name: "Cantucci (włoskie biscotti z migdałami)", category: "Ciastka i kruche", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
-      basis: "flour", components: [["sugar", 70], ["eggs", 55], ["softButter", 10], ["bakingPowder", 1.5], ["salt", 0.4]], prefer: { mig: 0.25 },
+      basis: "flour", components: [["sugar", 70], ["eggs", 55], ["softButter", 10], ["psy", 1.0], ["bakingPowder", 1.5], ["salt", 0.4]], prefer: { mig: 0.25 },
       unitWeight: 15, defaultCount: 40, unit: "ciastko", bakeNote: "180°C 25 min, potem 160°C 10–15 min", sweet: true,
       steps: c => [
         `Jajka (${c.g("eggs")}) wymieszaj z cukrem, miękkim masłem i skórką z cytryny lub pomarańczy.`,
-        `Wsyp mąki (${c.flour}) z proszkiem i solą, dodaj 150 g całych migdałów. Zagnieć klejące ciasto.`,
+        `Wsyp mąki (${c.flour}) z psyllium (${c.g("psy")}), proszkiem i solą, dodaj 150 g całych migdałów. Zagnieć klejące ciasto.`,
         "Mokrymi dłońmi uformuj 2 wałki szerokości 5 cm na blasze z papierem.",
         "Piecz w 180°C 25 minut. Wyjmij, odczekaj 10 minut i pokrój ukośnie na kromki 1,5 cm.",
         `Ułóż kromki płasko i susz w 160°C 10–15 minut, aż będą chrupiące. Wyjdzie ok. ${c.pcs} sztuk.`
@@ -933,10 +933,10 @@
         "Wystudź 15 minut w formie, potem ostrożnie wyjmij. Posyp cukrem pudrem, zawiąż wstążkę."
       ] },
     { id: "roze_karnawalowe", name: "Róże karnawałowe (z konfiturą)", category: "Pączki i słodkie smażone", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
-      basis: "flour", components: [["yolks", 28], ["sourCream", 38], ["meltedButter", 8], ["powderedSugar", 5], ["vinegarOrSpirit", 4], ["bakingPowder", 0.5], ["salt", 0.5]],
+      basis: "flour", components: [["yolks", 28], ["sourCream", 38], ["meltedButter", 8], ["powderedSugar", 5], ["vinegarOrSpirit", 4], ["psy", 1.0], ["bakingPowder", 0.5], ["salt", 0.5]],
       unitWeight: 30, defaultCount: 18, unit: "róża", bakeNote: "smażenie w 175°C, 1–2 min", sweet: true,
       steps: c => [
-        `Mąki (${c.flour}) wymieszaj z cukrem pudrem, proszkiem i solą. Dodaj żółtka (${c.g("yolks")}), śmietanę, roztopione masło i spirytus lub ocet. Zagnieć gładkie ciasto i odstaw pod folią na 20 minut.`,
+        `Mąki (${c.flour}) wymieszaj z psyllium (${c.g("psy")}), cukrem pudrem, proszkiem i solą. Dodaj żółtka (${c.g("yolks")}), śmietanę, roztopione masło i spirytus lub ocet. Zagnieć gładkie ciasto i odstaw pod folią na 20 minut.`,
         "Rozwałkuj między papierem bardzo cienko (1–2 mm). Wykrawaj krążki w 3 rozmiarach (8, 6 i 4 cm), każdy krążek natnij 5 razy od brzegu w stronę środka.",
         `Złóż po jednym krążku z każdego rozmiaru (od największego), sklejając środek kroplą białka i mocno dociskając palcem. Wyjdzie ok. ${c.pcs} róż.`,
         "Smaż w oleju rozgrzanym do 175°C, najpierw stroną z płatkami w dół, 1–2 minuty, aż płatki się rozchylą i zarumienią. Obróć na chwilę.",
@@ -959,7 +959,7 @@
         `Mąki (${c.flour}), sól, proszek i szczyptę papryki rozetrzyj z zimnym masłem (${c.g("coldButter")}) na kruszonkę.`,
         `Dodaj starty ser (${c.g("cheese")}) i jajko, zagnieć ciasto. Schłódź 20 minut.`,
         `Rozwałkuj między papierem na 5 mm i pokrój na ${c.pcs} pasków 1 × 10 cm. Posmaruj jajkiem, posyp sezamem lub kminkiem.`,
-        "Piecz w 190°C ok. 15 minut, aż będą złote. Studź na blasze."
+        "Blachę z paluszkami schłódź 15 minut w lodówce, wtedy się nie rozpłyną. Piecz w 190°C ok. 15 minut, aż będą złote. Studź na blasze."
       ] },
     { id: "muffinki_wytrawne", name: "Muffinki wytrawne (ser, warzywa, szynka)", category: "Przekąski i wytrawne", rheologyClass: "RHEO_CHEM_LEAVENED_MUFFIN_CHOUX",
       basis: "flour", components: [["milkOrYogurt", 80], ["oil", 35], ["eggs", 45], ["cheese", 45], ["bakingPowder", 3.0], ["salt", 1.2]],

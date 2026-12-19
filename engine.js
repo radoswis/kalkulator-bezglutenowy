@@ -268,7 +268,7 @@
       preBake: "Posmaruj roztrzepanym jajkiem (ostrożnie, nie zalewaj warstw na bokach). Wstaw do piekarnika od razu, zanim masło zacznie się topić." },
     { id: "rogale_marcinskie", name: "Rogale świętomarcińskie (z białym makiem)", laminate: 0.3, rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.6, yeastDry: 1.5, fat: 8, sugar: 10, eggs: 12, unitWeight: 150, defaultCount: 4, unit: "rogal", bakeNote: "180°C, 25 min", sweet: true,
       shapeStep: c => [
-        "Masa (zrób ją teraz): 250 g gotowej masy z białym makiem wymieszaj z 2 łyżkami pokruszonych bezglutenowych biszkoptów i bakaliami. Ciasto owiń folią, rozpłaszcz i schłódź w lodówce 1 godzinę. W tym czasie zimne masło do przekładania rozbij wałkiem między papierem na prostokąt ok. 15 × 20 cm i też włóż do lodówki.",
+        "Masa (zrób ją teraz): 250 g gotowej masy z białym makiem (bez glutenu – sprawdź etykietę, bywa z herbatnikami lub kaszą) wymieszaj z 2 łyżkami pokruszonych bezglutenowych biszkoptów i bakaliami. Ciasto owiń folią, rozpłaszcz i schłódź w lodówce 1 godzinę. W tym czasie zimne masło do przekładania rozbij wałkiem między papierem na prostokąt ok. 15 × 20 cm i też włóż do lodówki.",
         "Zawiń masło w ciasto, rozwałkuj na długi pas, złóż na trzy jak list i schłódź 30 minut. Zrób tak jeszcze 2 razy – razem 3 złożenia, za każdym razem 30 minut w lodówce.",
         `Rozwałkuj ciasto na grubość 5 mm, pokrój na ${pl(c.pcs, "trójkąt", "trójkąty", "trójkątów")}, nałóż masę na szerszy brzeg i zwiń w rogale. Ułóż na blasze z papierem.`
       ],
