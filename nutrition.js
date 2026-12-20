@@ -49,7 +49,7 @@
     yeast: N(1.9, 10, 0, 8, 8.4, 0.1),                 // drożdże świeże
     bakingPowder: N(0, 28, 0, 0, 0, 25), bakingSoda: N(0, 0, 0, 0, 0, 68),
     vinegarOrSpirit: WATER,                            // alkohol odparowuje przy smażeniu; ocet ~0 kcal
-    spice: N(8, 50, 2, 20, 6), cinnamon: N(1.2, 27, 2, 53, 4), cocoa: N(11, 13, 1, 33, 20, 0.05),
+    spice: N(8, 50, 2, 20, 6), speculoos: N(8, 50, 2, 20, 6), cinnamon: N(1.2, 27, 2, 53, 4), cocoa: N(11, 13, 1, 33, 20, 0.05),
     quark: N(4.7, 3.7, 3.7, 0, 18.7, 0.1), cheesecakeQuark: N(10, 3, 3, 0, 13, 0.1), potatoes: N(0.1, 17, 0.8, 1.8, 1.9, 0.01),
     // surowe starte i odciśnięte (ok. 30% soku odlane, skrobia z dna oddana): mniej wody, więcej skrobi i błonnika na 100 g
     rawPotatoes: N(0.1, 22, 0.9, 2.6, 2, 0.01),

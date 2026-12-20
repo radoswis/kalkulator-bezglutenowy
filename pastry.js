@@ -76,6 +76,7 @@
     vinegarOrSpirit: { label: "Spirytus lub ocet jabłkowy", micro: true },
     spice:         { label: "Przyprawa korzenna (bez glutenu – sprawdź etykietę)", micro: true },
     cinnamon:      { label: "Cynamon", micro: true },
+    speculoos:     { label: "Przyprawy speculoos: imbir, kardamon, gałka, ziele angielskie, goździki (bez glutenu – sprawdź etykiety)", micro: true },
     cocoa:         { label: "Kakao ciemne", micro: true },
     quark:         { label: "Twaróg (zmielony)" },
     cheesecakeQuark: { label: "Twaróg sernikowy (zmielony)" },
@@ -220,7 +221,7 @@
         "Możesz od razu podsmażyć je na maśle z szałwią."
       ] },
     { id: "oponki", name: "Oponki serowe (smażone)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_CURD_POTATO_DUMPLINGS",
-      basis: "total", flourPct: 40, components: [["quark", 42], ["eggs", 8], ["sourCream", 5], ["sugar", 4], ["bakingSoda", 0.8], ["vinegarOrSpirit", 1.5]],
+      basis: "total", flourPct: 40, components: [["quark", 42], ["eggs", 8], ["sourCream", 5], ["sugar", 4], ["bakingSoda", 0.52], ["vinegarOrSpirit", 1.5]],
       target: { starch: [35, 45] }, unitWeight: 45, defaultCount: 16, unit: "oponka", bakeNote: "smażenie w 170–175°C, 2–3 min z każdej strony", sweet: true,
       steps: c => [
         `Twaróg (${c.g("quark")}) zmiel na gładko. Wymieszaj z jajkami (${c.g("eggs")}), śmietaną, cukrem i spirytusem lub octem.`,
@@ -254,29 +255,37 @@
         "Studź na blasze ok. 10 minut – ciepłe łatwo się łamią. Potem przełóż na kratkę."
       ] },
     { id: "cookies", masked: true, name: "Ciastka American Cookies (z czekoladą)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
-      basis: "flour", components: [["softButter", 45], ["brownSugar", 55], ["eggs", 20], ["chocolateChips", 55], ["psy", 0.8], ["bakingSoda", 0.5], ["salt", 1.0]],
+      basis: "flour", components: [["softButter", 50], ["brownSugar", 65], ["sugar", 30], ["eggs", 22], ["chocolateChips", 55], ["psy", 0.8], ["bakingSoda", 0.8], ["salt", 1.0]],
+      // 20.12.2026: bliżej sprawdzonych bezglutenowych cookies (America's Test Kitchen: 227 g mąki, 113 g masła, 215 g cukrów, 1 jajko, soda, guma ksantanowa) – więcej cukru, mniej ciastowate
       unitWeight: 60, defaultCount: 12, unit: "ciastko", bakeNote: "180°C, 10–12 min", sweet: true,
       steps: c => [
-        `Miękkie masło (${c.g("softButter")}) utrzyj z cukrem przez 2 minuty.`,
+        `Miękkie masło (${c.g("softButter")}) utrzyj z cukrem brązowym (${c.g("brownSugar")}) i białym (${c.g("sugar")}) przez 2 minuty.`,
         `Dodaj jajka (${c.g("eggs")}) i wymieszaj.`,
         `Wsyp mąki (${c.flour}) z psyllium (${c.g("psy")}), sodą i solą. Wymieszaj krótko, tylko do połączenia. Wmieszaj czekoladę (bez glutenu – sprawdź etykietę).`,
-        "Uformuj kulki, ułóż na blasze i schłódź je 30 minut w lodówce. Zimne kulki rozpłyną się tylko trochę.",
-        `Formuj ${c.pcs} kul po ok. ${c.pw} g i układaj co 6 cm na blasze z papierem.`,
+        `Formuj ${c.pcs} kul po ok. ${c.pw} g, układaj co 6 cm na blasze z papierem i schłódź je 30 minut w lodówce. Zimne kulki rozpłyną się tylko trochę.`,
         "Piecz w 180°C 10–12 minut. Środek ma zostać miękki, stężeje podczas studzenia."
       ] },
     // Biscoff (speculoos) – proporcje wg typowych receptur domowych speculoos: masło ~50%, cukier brązowy ~65%, cynamon ~2,5% od mąki, soda.
     { id: "biscoff", masked: true, name: "Ciastka karmelowe w stylu Biscoff (speculoos)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
-      basis: "flour", components: [["softButter", 40], ["brownSugar", 45], ["milk", 10], ["psy", 1.0], ["cinnamon", 2.5], ["bakingSoda", 0.4], ["salt", 0.6]],
-      // 19.12.2026: po rozlaniu na blasze – mniej cukru, masła i sody, dodane psyllium; NIESPRAWDZONE, czeka na ocenę
-      unitWeight: 8, defaultCount: 70, unit: "ciastko", bakeNote: "170°C, 13–15 min", sweet: true,
+      // 20.12.2026: wersja 3 po rozlaniu wersji 1 (19.12). Analiza Claude + Muse + badania: cukier rozpuszczony w syrop i miód
+      // poszerzają ciastka (Figoni; Pareyt 2009), skrobia kukurydziana zwiększa, białko zmniejsza rozlewanie (Mancebo 2016),
+      // dłuższe chłodzenie zmniejsza rozlewanie. Spoiwo daje Schär Mix B (psyllium + HPMC) – bez dodatkowego psyllium.
+      // Zimne masło wcierane (bez napowietrzania), jajko jako białko, soda 0,6%. NIESPRAWDZONE – czeka na próbę 3 sztuk.
+      basis: "flour", components: [["coldButter", 40], ["brownSugar", 52], ["sugar", 8], ["eggs", 20], ["cinnamon", 2.4], ["speculoos", 1.3], ["bakingSoda", 0.6], ["salt", 1.0]],
+      unitWeight: 14, defaultCount: 40, unit: "ciastko", bakeNote: "170°C, 13 min (najpierw próba 3 sztuk)", sweet: true, prefer: { mixc: 0.5, mixb: 0.5 },
       steps: c => [
-        `Miękkie masło (${c.g("softButter")}) utrzyj z cukrem (${c.g("brownSugar")}) przez 2–3 minuty. Im ciemniejszy cukier (np. muscovado), tym bardziej karmelowy smak jak w oryginale. Nie dodawaj syropu ani melasy – ciastka się od nich rozlewają.`,
-        `Dodaj mleko (${c.g("milk")}) i wymieszaj.`,
-        `Mąki (${c.flour}) wymieszaj z psyllium (${c.g("psy")}), cynamonem (${c.g("cinnamon")}), sodą i solą. Wsyp do masy i zagnieć gładkie ciasto. Psyllium trzyma kształt ciastek – bez glutenu bez niego ciasto się rozlewa.`,
-        "Owiń folią i schłódź w lodówce co najmniej 1 godzinę. Po nocy w lodówce smak jest pełniejszy.",
-        `Rozwałkuj między dwoma arkuszami papieru na grubość ok. 3 mm. Wykrawaj prostokąty ok. 4 × 6 cm (wyjdzie ok. ${c.pcs} sztuk) i ułóż na blasze z papierem. Nakłuj kilka razy widelcem albo odciśnij wzór. Ciasto ma być cały czas zimne – gdy mięknie przy wykrawaniu, schłódź je ponownie.`,
-        "Blachę z wykrojonymi ciastkami włóż na 15 minut do zamrażarki. Zimne ciastka wchodzą do piekarnika i nie zdążą się rozlać.",
-        "Piecz w 170°C 13–15 minut, aż brzegi będą ciemnozłote. Studź na kratce. Chrupiące stają się dopiero po ostygnięciu. Przechowuj w szczelnej puszce.",
+        `Masło (${c.g("coldButter")}) pokrój w kostkę ok. 1 cm i włóż na 10–15 minut do zamrażarki.`,
+        `Mąki (${c.flour}) wymieszaj bardzo dokładnie z cukrem muscovado (${c.g("brownSugar")}), białym cukrem (${c.g("sugar")}), sodą (${c.g("bakingSoda")}), solą, cynamonem (${c.g("cinnamon")}) i przyprawami speculoos (${c.g("speculoos")}). Przyprawy speculoos to imbir i kardamon po 4 części, gałka i ziele angielskie po 2, goździki 1 część i szczypta białego pieprzu. Rozetrzyj palcami grudki muscovado, żeby soda i goździki nie zostały w gniazdach – byłyby gorzkie. Bez miodu i syropu: od nich ciastka się rozlewają.`,
+        "Dodaj zimne masło i rozetrzyj z suchymi składnikami na grubą kruszonkę, jak mokry piasek. Nie ucieraj na puszystą masę – napowietrzone ciasto bardziej się rozlewa.",
+        `Dodaj roztrzepane jajko (${c.g("eggs")}) i wymieszaj tylko do połączenia, resztę dociśnij ręką. Odstaw na 10 minut, żeby mąka wchłonęła wilgoć. Ściśnij garść ciasta: ma się trzymać. Jeśli nadal się rozpada, dodaj łyżeczkę zimnej wody (ok. 5 g) i wymieszaj – powtarzaj tylko w razie potrzeby.`,
+        "Rozwałkuj ciasto między dwoma arkuszami papieru na równą grubość 4 mm (najlepiej z listewkami). Pęknięcia na brzegach dociśnij przez papier.",
+        "Płat ciasta razem z papierem przykryj i schłódź w lodówce co najmniej 2 godziny, najlepiej przez noc – przyprawy lepiej się przegryzą, a ciasto mniej się rozleje.",
+        `Wytnij prostokąty 8 × 4 cm (wyjdzie ok. ${c.pcs} sztuk). Resztki rozwałkuj jeszcze raz, ale nie po raz trzeci. Ułóż na blasze z papierem co 1,5 cm i nakłuj każde wykałaczką w 5–6 miejscach.`,
+        "Blachę z ciastkami włóż na 15–20 minut do zamrażarki.",
+        "Za pierwszym razem zmierz linijką jedno surowe ciastko. Upiecz najpierw tylko 3 sztuki: 13 minut w 170°C. Brzegi mają być wyraźnie ciemniejsze, środek matowy.",
+        "Gdy próbne ostygną, zmierz to samo ciastko. Do ok. 84 × 42 mm jest dobrze – piecz resztę tak samo. Urosło bardziej albo zniknęły brzegi – nie piecz reszty, tylko zgłoś to w „Jak wyszło?”.",
+        "Piecz resztę po jednej blasze, na środkowej półce, 12–15 minut. Po 8 minutach obróć blachę. Nie czekaj, aż środek ściemnieje – muscovado szybko robi się gorzkie.",
+        "Zostaw ciastka 5 minut na blasze, potem przełóż na kratkę. Chrupiące stają się dopiero po 45–60 minutach: mają łamać się z trzaskiem, nie zginać. Przechowuj w szczelnym szklanym słoju do 2–3 tygodni.",
         "Krem jak Biscoff Creamy (słoik ok. 400 g, skład jak w oryginale: ok. 58% ciastek, olej, cukier): 230 g ostudzonych ciastek zmiel w blenderze na pył. Dodaj 120 g oleju rzepakowego, 50 g cukru pudru i szczyptę soli. Miksuj blenderem 5–8 minut z przerwami, aż masa będzie gładka i błyszcząca. Przełóż do wyparzonego słoika. Bez nabiału, więc postoi w szafce 2–3 tygodnie. Gęstnieje po schłodzeniu, a gdy jest za gęsty, dodaj łyżkę oleju."
       ] },
     { id: "faworki", name: "Chruściki (faworki)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
@@ -325,8 +334,9 @@
         "Przelej do tortownicy 24 cm wyłożonej papierem tylko na dnie. Piecz w 170°C 30–35 minut. Przez pierwsze 20 minut nie otwieraj piekarnika.",
         "Po wyjęciu upuść formę z wysokości ok. 30 cm na blat, wtedy biszkopt mniej opadnie. Studź w formie ok. 1 godziny, dopiero potem wyjmij."
       ] },
+    // Lava cake: mało mąki na czekoladę (ok. 30%), jak w źródłach: GF lava (cassava) ~70 g mąki na 227 g czekolady, Sally's Baking 31 g na 113 g. Poprawione 20.12.2026.
     { id: "lava_cake", masked: true, name: "Lava cake (fondant czekoladowy)", category: "Ciasta, biszkopty i desery", rheologyClass: "RHEO_FOAM_EMULSION_CAKE",
-      basis: "flour", components: [["darkChocolate", 240], ["butter", 210], ["eggs", 240], ["sugar", 110], ["salt", 0.8]], target: { starch: [0, 40] },
+      basis: "flour", components: [["darkChocolate", 320], ["butter", 240], ["eggs", 320], ["sugar", 140], ["salt", 0.8]], target: { starch: [0, 40] },
       unitWeight: 150, defaultCount: 4, unit: "kokilka", bakeNote: "220°C, 8–10 min", sweet: true,
       steps: c => [
         "Kokilki wysmaruj masłem i oprósz kakao. Nagrzej piekarnik do 220°C.",
@@ -399,7 +409,8 @@
         "Odsączaj na kratce, nie na papierze, wtedy spód zostanie chrupiący."
       ] },
     { id: "nalesniki", name: "Naleśniki cienkie", category: "Naleśniki, gofry i panierki", rheologyClass: "RHEO_BATTER_COATING_SUSPENSION",
-      basis: "flour", components: [["milkWater", 190], ["eggs", 40], ["meltedButter", 10], ["salt", 1.0]], prefer: { tap: 0.15 },
+      basis: "flour", components: [["milkWater", 220], ["eggs", 60], ["meltedButter", 12], ["salt", 1.0]], prefer: { tap: 0.15 },
+      // 20.12.2026: jak sprawdzone bezglutenowe naleśniki (America's Test Kitchen: 156 g mąki, 360 ml mleka, 2 jajka; Gluten Free on a Shoestring: 245 g mąki, 3 jajka) – więcej jajek, ciasto się nie rwie
       unitWeight: 75, defaultCount: 10, unit: "naleśnik", bakeNote: "patelnia, 1–1,5 min + 30 s",
       steps: c => [
         `Roztrzep jajka (${c.g("eggs")}) z mlekiem i wodą (${c.g("milkWater")}).`,
@@ -462,8 +473,9 @@
         `Mąki (${c.flour}) przesiej z proszkiem. Dodawaj na zmianę z mlekiem lub sokiem z cytryny. Możesz dodać startą skórkę z cytryny.`,
         "Piecz 45–55 minut, aż patyczek będzie suchy. Gdy wierzch za mocno się rumieni, przykryj folią."
       ] },
+    // Banana bread: proporcje bliżej ATK GF (269 g mąki, ~190% banana, 42% masła, 55% cukru) i Tesco GF (160/56/53). Poprawione 20.12.2026.
     { id: "banana_bread", masked: true, name: "Chlebek bananowy (banana bread)", category: "Ciasta, biszkopty i desery", rheologyClass: "RHEO_CHEM_LEAVENED_MUFFIN_CHOUX",
-      basis: "flour", components: [["banana", 115], ["meltedButter", 32], ["eggs", 35], ["sugar", 35], ["bakingSoda", 1.2], ["bakingPowder", 1.5], ["cinnamon", 1.5]],
+      basis: "flour", components: [["banana", 150], ["meltedButter", 42], ["eggs", 40], ["sugar", 45], ["bakingSoda", 1.2], ["bakingPowder", 1.5], ["cinnamon", 1.5]],
       unitWeight: 850, defaultCount: 1, unit: "keksówka", bakeNote: "175°C, 55–65 min", sweet: true,
       steps: c => [
         "Nagrzej piekarnik do 175°C. Keksówkę wyłóż papierem.",
@@ -742,7 +754,8 @@
         "Odsącz na ręczniku papierowym i obtocz w cukrze pudrze."
       ] },
     { id: "clafoutis", name: "Clafoutis (zapiekany placek z wiśniami)", category: "Ciasta, biszkopty i desery", rheologyClass: "RHEO_BATTER_COATING_SUSPENSION",
-      basis: "flour", components: [["milk", 200], ["eggs", 120], ["sugar", 45], ["meltedButter", 12], ["salt", 0.4]],
+      basis: "flour", components: [["milk", 300], ["eggs", 170], ["sugar", 80], ["meltedButter", 12], ["salt", 0.4]],
+      // 20.12.2026: proporcje jak w sprawdzonych przepisach (Gluten Free on a Shoestring: 88 g mąki, 150 g jajek, 100 g cukru; Cookie and Kate: 62 g mąki, 3 jajka, ok. 300 ml mleka) – mniej mąki, więcej jajek i mleka, konsystencja budyniu
       unitWeight: 600, defaultCount: 1, unit: "forma 24 cm", bakeNote: "180°C, 35–40 min", sweet: true,
       steps: c => [
         "Formę wysmaruj masłem i posyp cukrem. Ułóż 400–500 g wiśni lub czereśni (mogą być z pestkami – tak jest tradycyjnie, ale uważaj przy jedzeniu).",

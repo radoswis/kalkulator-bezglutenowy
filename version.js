@@ -1,6 +1,10 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.44.0", d: "20.12.2026", t: ["Przegląd wszystkich przepisów z badaniami i sprawdzonymi blogami bezglutenowymi. Poprawione: clafoutis (mniej mąki, więcej jajek i mleka – konsystencja budyniu), naleśniki (więcej jajek, mniej się rwą), cookies (więcej cukru, bliżej oryginału) i kolejność kroków w cookies.",
+    "Lava cake: mniej mąki na czekoladę (jak w sprawdzonych przepisach), żeby środek był płynny. Chlebek bananowy: więcej bananów, masła i cukru – był chudszy niż wszystkie wzorce i mógł wyjść suchy. Oponki serowe: mniej sody (było jej więcej niż w sprawdzonych przepisach – groził posmak mydła). Wszystkie trzy niesprawdzone – oceń je w „Jak wyszło?”."] },
+  { v: "2.43.0", d: "20.12.2026", t: ["Nowy przepis na ciastka Biscoff po analizie badań i drugiej opinii: zimne masło wcierane zamiast ucierania, więcej muscovado, jajko, pełne przyprawy speculoos, mieszanka pół na pół Schär Mix C i Mix B (spoiwo jest już w Mix B), ciasto 4 mm chłodzone przez noc.",
+    "Najpierw próba 3 sztuk z pomiarem ciastka przed i po pieczeniu. Karta MUM5 dopasowana do wcierania masła. Przepis niesprawdzony – oceń go w „Jak wyszło?”."] },
   { v: "2.42.0", d: "19.12.2026", t: ["Przegląd przepisów po wpadce z Biscoff. Mniej sody w piernikach i cookies, psyllium tam, gdzie ciasto się rwie, rozpada we wrzątku albo rozlewa (cookies, pierniczki, cantucci, taralli, leniwe, faworki, róże, rogaliki serowe, tarta, quiche).",
     "Chłodzenie lub mrożenie przed pieczeniem: cookies, pierniczki, kruche ciastka, paluszki serowe. Crumble i murzynek z mniejszą ilością cukru; w cieście jogurtowym owoce kładziemy na wierzch.",
     "Ostrzeżenia o etykietach: przyprawa korzenna, czekolada i gotowa masa makowa bywają z glutenem.",
