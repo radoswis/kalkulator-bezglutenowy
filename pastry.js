@@ -74,6 +74,7 @@
     bakingPowder:  { label: "Proszek do pieczenia (bezglutenowy)", micro: true },
     bakingSoda:    { label: "Soda oczyszczona", micro: true },
     vinegarOrSpirit: { label: "Spirytus lub ocet jabłkowy", micro: true },
+    vinegar:       { label: "Ocet (jabłkowy lub spirytusowy 10%)", micro: true },
     spice:         { label: "Przyprawa korzenna (bez glutenu – sprawdź etykietę)", micro: true },
     cinnamon:      { label: "Cynamon", micro: true },
     speculoos:     { label: "Przyprawy speculoos: imbir, kardamon, gałka, ziele angielskie, goździki (bez glutenu – sprawdź etykiety)", micro: true },
@@ -150,12 +151,12 @@
     // ===== KLASA 7: zaparzane, gotowane =====
     { id: "pierogi", name: "Pierogi klasyczne (do gotowania)", category: "Pierogi, kluski i makarony (bez drożdży)", rheologyClass: "RHEO_SCALDED_BOILED_DOUGH",
       basis: "flour", components: [["hotWater", 78], ["butterOrOil", 5], ["eggs", 5], ["psy", 1.0], ["salt", 1.8]],
-      unitWeight: 20, defaultCount: 30, unit: "pieróg", bakeNote: "gotowanie 2–3 min od wypłynięcia", prefer: { tap: 0.12 },
+      unitWeight: 13, defaultCount: 40, unit: "pieróg", bakeNote: "gotowanie 2–3 min od wypłynięcia", prefer: { tap: 0.12 },
       steps: c => [
         `W misce wymieszaj mąki (${c.flour}), sól i psyllium.`,
         `Zagotuj wodę i odmierz ${c.g("hotWater")}. Dodaj do niej masło lub olej i od razu wlej do mąki, mieszając łyżką. Gorąca woda parzy skrobię, dzięki temu ciasto jest elastyczne i nie pęka przy lepieniu.`,
         `Gdy ciasto przestygnie tak, że można je dotknąć, dodaj jajko (${c.g("eggs")}) i wyrabiaj ręką 3–4 minuty na gładką kulę. Przykryj miską i zostaw na 10 minut.`,
-        `Wałkuj partiami na grubość 1,5–2 mm, podsypując skrobią lub mąką ryżową. Wykrawaj krążki szklanką, nakładaj farsz i mocno sklejaj brzegi. Wyjdzie ok. ${c.pcs} pierogów.`,
+        `Wałkuj partiami na grubość 1,5–2 mm, podsypując skrobią lub mąką ryżową. Wykrawaj krążki szklanką (ok. 8 cm), nakładaj farsz i mocno sklejaj brzegi. Wyjdzie ok. ${c.pcs} pierogów.`,
         "Gotuj partiami w dużym garnku osolonej wody na małym wrzeniu. Od wypłynięcia gotuj 2–3 minuty i wyjmuj łyżką cedzakową."
       ] },
     { id: "tortilla", name: "Tortilla / wrapy z patelni", category: "Pierogi, kluski i makarony (bez drożdży)", rheologyClass: "RHEO_SCALDED_BOILED_DOUGH",
@@ -191,7 +192,7 @@
         "Gotuj partiami w osolonym wrzątku, 2 minuty od wypłynięcia. Podawaj z masłem i cukrem lub bezglutenową bułką tartą."
       ] },
     { id: "kopytka", name: "Kopytka", category: "Pierogi, kluski i makarony (bez drożdży)", rheologyClass: "RHEO_CURD_POTATO_DUMPLINGS",
-      basis: "total", flourPct: 22, components: [["potatoes", 68], ["eggs", 8], ["salt", 1.5]],
+      basis: "total", flourPct: 22, components: [["potatoes", 68], ["eggs", 8], ["salt", 1.0]],
       unitWeight: 200, defaultCount: 4, unit: "porcja", bakeNote: "gotowanie 2–3 min od wypłynięcia",
       steps: c => [
         `Ugotuj ziemniaki w osolonej wodzie, przeciśnij przez praskę jeszcze gorące i całkowicie wystudź. Potrzebujesz ${c.g("potatoes")}.`,
@@ -221,10 +222,10 @@
         "Możesz od razu podsmażyć je na maśle z szałwią."
       ] },
     { id: "oponki", name: "Oponki serowe (smażone)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_CURD_POTATO_DUMPLINGS",
-      basis: "total", flourPct: 40, components: [["quark", 42], ["eggs", 8], ["sourCream", 5], ["sugar", 4], ["bakingSoda", 0.52], ["vinegarOrSpirit", 1.5]],
+      basis: "total", flourPct: 40, components: [["quark", 42], ["eggs", 8], ["sourCream", 5], ["sugar", 4], ["bakingSoda", 0.52], ["vinegar", 1.5]],
       target: { starch: [35, 45] }, unitWeight: 45, defaultCount: 16, unit: "oponka", bakeNote: "smażenie w 170–175°C, 2–3 min z każdej strony", sweet: true,
       steps: c => [
-        `Twaróg (${c.g("quark")}) zmiel na gładko. Wymieszaj z jajkami (${c.g("eggs")}), śmietaną, cukrem i spirytusem lub octem.`,
+        `Twaróg (${c.g("quark")}) zmiel na gładko. Wymieszaj z jajkami (${c.g("eggs")}), śmietaną, cukrem i octem. Ocet zobojętnia sodę – spirytus tego nie zrobi i zostałby posmak mydła.`,
         `Mąki (${c.flour}) wymieszaj z sodą, wsyp do masy i zagnieć miękkie, gładkie ciasto. Wystarczy 1–2 minuty.`,
         `Rozwałkuj na grubość 1 cm, podsypując skrobią. Wykrawaj szklanką krążki, a w środku kieliszkiem dziurkę. Wyjdzie ok. ${c.pcs} sztuk.`,
         "Rozgrzej olej do 170–175°C. Wrzucony kawałek ciasta powinien od razu wypłynąć i skwierczeć. Smaż po 2–3 minuty z każdej strony na złoto.",
@@ -289,7 +290,7 @@
       ] },
     { id: "faworki", name: "Chruściki (faworki)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
       basis: "flour", components: [["yolks", 28], ["sourCream", 38], ["meltedButter", 8], ["powderedSugar", 5], ["vinegarOrSpirit", 4], ["psy", 1.0], ["bakingPowder", 0.5], ["salt", 0.5]],
-      unitWeight: 15, defaultCount: 40, unit: "faworek", bakeNote: "smażenie w 175°C, kilka sekund z każdej strony", sweet: true,
+      unitWeight: 4, defaultCount: 100, unit: "faworek", bakeNote: "smażenie w 175°C, kilka sekund z każdej strony", sweet: true,
       steps: c => [
         `Wymieszaj mąki (${c.flour}), psyllium (${c.g("psy")}), cukier puder, proszek i sól. Psyllium sprawia, że cienkie ciasto się nie rwie.`,
         `Dodaj żółtka (${c.g("yolks")}), śmietanę, roztopione masło i spirytus. Zagnieć gładkie ciasto.`,
@@ -316,7 +317,7 @@
         `Wymieszaj mąki (${c.flour}), cukier i proszek. Dodaj zimne masło (${c.g("coldButter")}) i posiekaj na kruszonkę.`,
         `Dodaj jajka (${c.g("eggs")}) i śmietanę, szybko zagnieć. Odłóż 1/3 ciasta do zamrażarki na 30 minut.`,
         "Większą część rozłóż na blasze 24 × 30 cm wyłożonej papierem i podpiecz w 180°C 15 minut.",
-        "Wyłóż odsączone prażone jabłka z cynamonem (ok. 1,5–2 kg jabłek).",
+        "Wyłóż odsączone prażone jabłka z cynamonem (ok. ⟦1,5–2,0⟧ kg jabłek).",
         "Zamrożone ciasto zetrzyj na tarce na wierzch.",
         "Piecz w 180°C 45–50 minut. Krój dopiero po ostudzeniu."
       ] },
@@ -400,7 +401,7 @@
       basis: "flour", components: [["iceWater", 120], ["eggs", 18], ["oil", 8], ["bakingPowder", 2.5], ["salt", 2.2]], prefer: { kuk: 0.15 },
       unitWeight: 550, defaultCount: 1, unit: "porcja na ok. 800 g kurczaka", bakeNote: "smażenie w 175–180°C, 4–5 min",
       steps: c => [
-        "Kurczaka (ok. 800 g) pokrój w kawałki, osusz ręcznikiem, posól i obtocz cienko w samej skrobi.",
+        "Kurczaka (ok. ⟦800⟧ g) pokrój w kawałki, osusz ręcznikiem, posól i obtocz cienko w samej skrobi.",
         `Wymieszaj mąki (${c.flour}), proszek i sól.`,
         `Jajko (${c.g("eggs")}) roztrzep z lodowatą wodą gazowaną (${c.g("iceWater")}) i olejem. Wlej do suchych składników i wymieszaj pałeczkami bardzo krótko. Grudki mają zostać, dzięki temu panierka będzie lekka.`,
         "Miskę z ciastem postaw w większej misce z lodem. Zimne ciasto w gorącym oleju daje najbardziej chrupiącą skórkę.",
@@ -446,7 +447,7 @@
       steps: c => [
         `Wymieszaj kefir (${c.g("kefir")}), jajka (${c.g("eggs")}) i cukier.`,
         `Wsyp mąki (${c.flour}) z sodą i proszkiem i wymieszaj na gęste ciasto.`,
-        "Dodaj 2–3 jabłka obrane i pokrojone w plasterki lub kostkę. Odstaw na 10 minut.",
+        "Dodaj ⟦2–3|jabłko|jabłka|jabłek⟧, obrane i pokrojone w plasterki lub kostkę. Odstaw na 10 minut.",
         `Smaż na rozgrzanym oleju, na średnim ogniu, nakładając po ok. ${c.pw} g ciasta. Smaż po 2–3 minuty z każdej strony.`,
         "Odsącz na ręczniku papierowym i posyp cukrem pudrem."
       ] },
@@ -515,7 +516,7 @@
         `Dodaj jajko (${c.g("eggs")}) i zimną wodę. Szybko zagnieć, owiń folią i schłódź 30 minut.`,
         "Rozwałkuj na 3–4 mm między dwoma arkuszami papieru i wyłóż formę 26 cm. Nakłuj spód widelcem i schłódź 15 minut.",
         "Wyłóż spód papierem, obciąż suchą fasolą lub ryżem i piecz w 190°C 15 minut. Zdejmij obciążenie i piecz jeszcze 5 minut. Jeśli spód pękł, zalep szparę kawałkiem surowego ciasta – inaczej nadzienie przecieknie pod spód.",
-        "Nadzienie: 3 jajka roztrzep z 250 ml śmietanki 30%, solą, pieprzem i gałką. Na spód połóż 150 g podsmażonego boczku lub szpinaku i 100 g startego sera, zalej masą jajeczną.",
+        "Nadzienie: ⟦3|jajko|jajka|jajek⟧ roztrzep z ⟦250⟧ ml śmietanki 30%, solą, pieprzem i gałką. Na spód połóż ⟦150⟧ g podsmażonego boczku lub szpinaku i ⟦100⟧ g startego sera, zalej masą jajeczną.",
         "Piecz w 175°C 30–35 minut, aż masa w środku przestanie się trząść. Odczekaj 10 minut przed krojeniem."
       ] },
     { id: "marchewkowe", masked: true, name: "Ciasto marchewkowe (carrot cake)", category: "Ciasta, biszkopty i desery", rheologyClass: "RHEO_CHEM_LEAVENED_MUFFIN_CHOUX",
@@ -545,12 +546,12 @@
     // ===== Nowe przepisy bez drożdży (v2.15, 19.11.2026). Proporcje wg typowych receptur polskich i klasycznych, w % od mąk lub od masy ciasta. =====
     { id: "uszka", name: "Uszka do barszczu", category: "Pierogi, kluski i makarony (bez drożdży)", rheologyClass: "RHEO_SCALDED_BOILED_DOUGH",
       basis: "flour", components: [["hotWater", 78], ["butterOrOil", 5], ["eggs", 5], ["psy", 1.0], ["salt", 1.8]],
-      unitWeight: 8, defaultCount: 70, unit: "uszko", bakeNote: "gotowanie 2 min od wypłynięcia", prefer: { tap: 0.12 },
+      unitWeight: 3, defaultCount: 120, unit: "uszko", bakeNote: "gotowanie 2 min od wypłynięcia", prefer: { tap: 0.12 },
       steps: c => [
-        "Najpierw farsz (grzyby muszą się namoczyć): 30 g suszonych grzybów zalej szklanką wrzątku i odstaw na 1 godzinę.",
-        "Ugotuj grzyby w tej samej wodzie przez 20 minut. Odcedź i posiekaj drobno. Wymieszaj z 1 cebulą zeszkloną na łyżce oleju, dopraw solą i pieprzem. Możesz dodać 100 g kapusty kiszonej. Wystudź.",
+        "Najpierw farsz (grzyby muszą się namoczyć): ⟦30⟧ g suszonych grzybów zalej ⟦1|szklanką|szklankami|szklankami⟧ wrzątku i odstaw na 1 godzinę.",
+        "Ugotuj grzyby w tej samej wodzie przez 20 minut. Odcedź i posiekaj drobno. Wymieszaj z ⟦1|cebulą zeszkloną|cebulami zeszklonymi|cebulami zeszklonymi⟧ na łyżce oleju, dopraw solą i pieprzem. Możesz dodać ⟦100⟧ g kapusty kiszonej. Wystudź.",
         `W misce wymieszaj mąki (${c.flour}), sól i psyllium.`,
-        `Wlej gorącą wodę (${c.g("hotWater")}) z tłuszczem, wymieszaj łyżką, a gdy przestygnie, dodaj jajko i zagnieć gładkie ciasto. Przykryj i odstaw na 15 minut.`,
+        `Wlej gorącą wodę (${c.g("hotWater")}) z tłuszczem, wymieszaj łyżką, a gdy przestygnie, dodaj jajko (${c.g("eggs")}) i zagnieć gładkie ciasto. Przykryj i odstaw na 15 minut.`,
         "Rozwałkuj cienko (ok. 1,5 mm) porcjami, resztę trzymaj pod miską. Wykrawaj kwadraty 4 × 4 cm.",
         `Na każdy kwadrat nałóż odrobinę farszu, złóż w trójkąt, zlep i połącz rogi. Wyjdzie ok. ${c.pcs} uszek.`,
         "Gotuj partiami we wrzątku z solą, 2 minuty od wypłynięcia. Wyjmuj łyżką cedzakową."
@@ -743,10 +744,10 @@
         "Piecz w 180°C 10–12 minut, aż będą lekko złote. Studź na papierze."
       ] },
     { id: "paczki_serowe", name: "Pączki serowe (kuleczki z twarogu)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_CURD_POTATO_DUMPLINGS",
-      basis: "total", flourPct: 38, components: [["quark", 42], ["eggs", 11], ["sugar", 7], ["bakingSoda", 0.8], ["vinegarOrSpirit", 1.2]],
+      basis: "total", flourPct: 38, components: [["quark", 42], ["eggs", 11], ["sugar", 7], ["bakingSoda", 0.47], ["vinegar", 1.2]],
       target: { starch: [35, 45] }, unitWeight: 30, defaultCount: 20, unit: "pączek", bakeNote: "smażenie w 170°C, 4–5 min", sweet: true,
       steps: c => [
-        `Twaróg (${c.g("quark")}) zmiel na gładko. Wymieszaj z jajkami (${c.g("eggs")}), cukrem i octem lub spirytusem.`,
+        `Twaróg (${c.g("quark")}) zmiel na gładko. Wymieszaj z jajkami (${c.g("eggs")}), cukrem i octem. Ocet zobojętnia sodę – spirytus tego nie zrobi i zostałby posmak mydła.`,
         `Wsyp mąki (${c.flour}) z sodą i zagnieć miękkie ciasto. Odstaw na 10 minut.`,
         `Mokrymi dłońmi formuj ${c.pcs} kulek po ok. ${c.pw} g.`,
         "Smaż partiami w oleju rozgrzanym do 170°C, 4–5 minut, obracając, aż będą złote. Nie za gorący olej – środek musi się dosmażyć.",
@@ -757,7 +758,7 @@
       // 20.12.2026: proporcje jak w sprawdzonych przepisach (Gluten Free on a Shoestring: 88 g mąki, 150 g jajek, 100 g cukru; Cookie and Kate: 62 g mąki, 3 jajka, ok. 300 ml mleka) – mniej mąki, więcej jajek i mleka, konsystencja budyniu
       unitWeight: 600, defaultCount: 1, unit: "forma 24 cm", bakeNote: "180°C, 35–40 min", sweet: true,
       steps: c => [
-        "Formę wysmaruj masłem i posyp cukrem. Ułóż 400–500 g wiśni lub czereśni (mogą być z pestkami – tak jest tradycyjnie, ale uważaj przy jedzeniu).",
+        "Formę wysmaruj masłem i posyp cukrem. Ułóż ⟦400–500⟧ g wiśni lub czereśni (mogą być z pestkami – tak jest tradycyjnie, ale uważaj przy jedzeniu).",
         `Jajka (${c.g("eggs")}) roztrzep z cukrem i solą. Dodaj mąki (${c.flour}), wymieszaj na gładko.`,
         `Wlej mleko (${c.g("milk")}) i roztopione masło, wymieszaj. Ciasto będzie rzadkie jak na naleśniki.`,
         "Zalej owoce i piecz w 180°C 35–40 minut, aż wierzch się zarumieni, a środek przestanie się trząść.",
@@ -767,7 +768,7 @@
       basis: "flour", components: [["coldButter", 50], ["brownSugar", 50], ["cinnamon", 1.0], ["salt", 0.4]],
       unitWeight: 500, defaultCount: 1, unit: "naczynie 20 × 25 cm", bakeNote: "180°C, 35–40 min", sweet: true,
       steps: c => [
-        "Pokrój ok. 1 kg owoców (jabłka, śliwki, rabarbar, jagody), wymieszaj z 2 łyżkami cukru i 1 łyżką skrobi ziemniaczanej i przełóż do naczynia żaroodpornego.",
+        "Pokrój ok. ⟦1000⟧ g owoców (jabłka, śliwki, rabarbar, jagody), wymieszaj z ⟦2|łyżką|łyżkami|łyżkami⟧ cukru i ⟦1|łyżką|łyżkami|łyżkami⟧ skrobi ziemniaczanej i przełóż do naczynia żaroodpornego.",
         `Mąki (${c.flour}), cukier, cynamon i sól rozetrzyj palcami z zimnym masłem (${c.g("coldButter")}) na grube grudki. Możesz dodać garść płatków owsianych bezglutenowych lub posiekanych orzechów.`,
         "Posyp kruszonką owoce.",
         "Piecz w 180°C 35–40 minut, aż owoce zaczną bulgotać, a kruszonka się zarumieni. Podawaj na ciepło, z lodami lub jogurtem."
@@ -799,7 +800,7 @@
       unitWeight: 15, defaultCount: 40, unit: "ciastko", bakeNote: "180°C 25 min, potem 160°C 10–15 min", sweet: true,
       steps: c => [
         `Jajka (${c.g("eggs")}) wymieszaj z cukrem, miękkim masłem i skórką z cytryny lub pomarańczy.`,
-        `Wsyp mąki (${c.flour}) z psyllium (${c.g("psy")}), proszkiem i solą, dodaj 150 g całych migdałów. Zagnieć klejące ciasto.`,
+        `Wsyp mąki (${c.flour}) z psyllium (${c.g("psy")}), proszkiem i solą, dodaj ⟦150⟧ g całych migdałów. Zagnieć klejące ciasto.`,
         "Mokrymi dłońmi uformuj 2 wałki szerokości 5 cm na blasze z papierem.",
         "Piecz w 180°C 25 minut. Wyjmij, odczekaj 10 minut i pokrój ukośnie na kromki 1,5 cm.",
         `Ułóż kromki płasko i susz w 160°C 10–15 minut, aż będą chrupiące. Wyjdzie ok. ${c.pcs} sztuk.`
@@ -810,12 +811,12 @@
       steps: c => [
         `Mąki (${c.flour}), cukier, proszek, sól i skórkę z cytryny rozetrzyj z zimnym masłem (${c.g("coldButter")}) na kruszonkę.`,
         `Dodaj jajka (${c.g("eggs")}) i szybko zagnieć. Owiń folią i schłódź 30 minut.`,
-        "2/3 ciasta rozwałkuj między papierem i wyłóż formę z brzegiem 2 cm. Nałóż 350 g gęstego dżemu (morelowy, wiśniowy).",
+        "2/3 ciasta rozwałkuj między papierem i wyłóż formę z brzegiem 2 cm. Nałóż ⟦350⟧ g gęstego dżemu (morelowy, wiśniowy).",
         "Z reszty ciasta wytnij paski i ułóż z nich kratkę na dżemie.",
         "Piecz w 180°C 30–35 minut, aż kratka się zarumieni. Wystudź w formie – na ciepło łatwo pęka."
       ] },
     { id: "torta_caprese", masked: true, name: "Torta caprese (czekoladowe z migdałami)", category: "Ciasta, torty i desery", rheologyClass: "RHEO_FOAM_EMULSION_CAKE",
-      basis: "flour", components: [["darkChocolate", 100], ["softButter", 90], ["sugar", 75], ["eggs", 125], ["cocoa", 5]], prefer: { mig: 0.6 },
+      basis: "flour", components: [["darkChocolate", 100], ["softButter", 90], ["sugar", 75], ["eggs", 125], ["cocoa", 5]], prefer: { mig: 0.6 }, maxShare: { mig: 0.6 }, target: { starch: [20, 45], protein: [8, 16], fiber: [4, 9] },
       unitWeight: 700, defaultCount: 1, unit: "tortownica 22 cm", bakeNote: "170°C, 35–40 min", sweet: true,
       steps: c => [
         `Czekoladę (${c.g("darkChocolate")}) roztop z masłem (${c.g("softButter")}). Wystudź.`,
@@ -826,11 +827,11 @@
       ] },
     { id: "ravioli", name: "Ravioli z ricottą i szpinakiem", category: "Pierogi, kluski i makarony", rheologyClass: "RHEO_SCALDED_BOILED_DOUGH",
       basis: "flour", components: [["eggs", 55], ["yolks", 15], ["oil", 5], ["psy", 1.2], ["salt", 1.5]], prefer: { tap: 0.15 },
-      unitWeight: 15, defaultCount: 40, unit: "raviolo", bakeNote: "gotowanie 3–4 min",
+      unitWeight: 10, defaultCount: 40, unit: "raviolo", bakeNote: "gotowanie 3–4 min",
       steps: c => [
         `Mąki (${c.flour}), psyllium i sól wymieszaj z jajkami (${c.g("eggs")}), żółtkami i oliwą. Zagnieć gładkie ciasto, owiń folią i odstaw na 20 minut.`,
-        "Farsz: 250 g ricotty, 150 g sparzonego i mocno odciśniętego szpinaku, 40 g startego parmezanu, sól, pieprz, gałka muszkatołowa.",
-        "Rozwałkuj cienko (1,5 mm) porcjami między papierem. Na pas ciasta nakładaj łyżeczki farszu co 4 cm, przykryj drugim pasem, dociśnij wokół farszu i wykrój kwadraty.",
+        "Farsz: ⟦250⟧ g ricotty, ⟦150⟧ g sparzonego i mocno odciśniętego szpinaku, ⟦40⟧ g startego parmezanu, sól, pieprz, gałka muszkatołowa.",
+        "Rozwałkuj cienko (1,5 mm) porcjami między papierem. Na pas ciasta nakładaj łyżeczki farszu co 5 cm, przykryj drugim pasem, dociśnij wokół farszu i wykrój kwadraty 5 × 5 cm.",
         `Gotuj partiami w osolonym wrzątku 3–4 minuty. Wyjdzie ok. ${c.pcs} sztuk.`,
         "Podawaj z masłem szałwiowym albo sosem pomidorowym."
       ] },
@@ -846,10 +847,10 @@
       ] },
     { id: "gyoza", name: "Gyoza (japońskie pierożki smażone)", category: "Pierogi, kluski i makarony", rheologyClass: "RHEO_SCALDED_BOILED_DOUGH",
       basis: "flour", components: [["hotWater", 80], ["oil", 3], ["psy", 1.2], ["salt", 1.0]], prefer: { tap: 0.2 },
-      unitWeight: 12, defaultCount: 45, unit: "pierożek", bakeNote: "patelnia: smażenie 2 min, potem para 5 min",
+      unitWeight: 10, defaultCount: 45, unit: "pierożek", bakeNote: "patelnia: smażenie 2 min, potem para 5 min",
       steps: c => [
         `Mąki (${c.flour}), psyllium i sól zalej gorącą wodą (${c.g("hotWater")}), dodaj olej. Wymieszaj łyżką, a gdy przestygnie, zagnieć gładkie ciasto. Odstaw pod folią na 15 minut.`,
-        "Farsz: 300 g mielonej wieprzowiny, 150 g drobno posiekanej kapusty pekińskiej (posolonej i odciśniętej), 2 dymki, ząbek czosnku, łyżeczka startego imbiru, 2 łyżki sosu sojowego bezglutenowego (tamari).",
+        "Farsz: ⟦300⟧ g mielonej wieprzowiny, ⟦150⟧ g drobno posiekanej kapusty pekińskiej (posolonej i odciśniętej), ⟦2|dymka|dymki|dymek⟧, ząbek czosnku, łyżeczka startego imbiru, ⟦2|łyżka|łyżki|łyżek⟧ sosu sojowego bezglutenowego (tamari).",
         `Rozwałkuj cienko porcjami i wykrawaj krążki 8 cm. Nałóż łyżeczkę farszu i zlep, robiąc z jednej strony zakładki. Wyjdzie ok. ${c.pcs} sztuk.`,
         "Smaż na patelni z olejem płaską stroną w dół 2 minuty, aż spód się zrumieni. Wlej 1/3 szklanki wody, przykryj i gotuj na parze 5 minut, aż woda odparuje.",
         "Podawaj z sosem: tamari, ocet ryżowy i odrobina oleju chili."
@@ -869,7 +870,7 @@
       unitWeight: 125, defaultCount: 4, unit: "placek", bakeNote: "patelnia z olejem, 3 min z każdej strony",
       steps: c => [
         `Mąki (${c.flour}), psyllium i sól zalej gorącą wodą (${c.g("hotWater")}), wymieszaj, potem zagnieć z połową oleju gładkie ciasto. Odstaw na 15 minut.`,
-        `Podziel na ${c.pcs} części. Każdą rozwałkuj cienko między papierem, posmaruj olejem, posyp solą i posiekaną dymką (razem ok. 4 dymki).`,
+        `Podziel na ${c.pcs} części. Każdą rozwałkuj cienko między papierem, posmaruj olejem, posyp solą i posiekaną dymką (razem ok. ⟦4|dymka|dymki|dymek⟧).`,
         "Zwiń ciasno w rulon, potem rulon zwiń w ślimaka. Spłaszcz dłonią i rozwałkuj delikatnie na placek grubości 5 mm.",
         "Smaż na patelni z olejem na średnim ogniu, ok. 3 minuty z każdej strony, aż będzie złoty i chrupiący.",
         "Pokrój na trójkąty. Podawaj z sosem sojowym bezglutenowym."
@@ -879,7 +880,7 @@
       unitWeight: 150, defaultCount: 4, unit: "placek", bakeNote: "patelnia, 3 min z każdej strony",
       steps: c => [
         `Wymieszaj mąki (${c.flour}), psyllium, proszek i sól. Dodaj jogurt (${c.g("milkOrYogurt")}) i olej, zagnieć gładkie ciasto. Odstaw na 15 minut.`,
-        "Farsz: 200 g sparzonego, odciśniętego szpinaku, 200 g pokruszonej fety, 1 posiekana cebulka, pieprz.",
+        "Farsz: ⟦200⟧ g sparzonego, odciśniętego szpinaku, ⟦200⟧ g pokruszonej fety, 1 posiekana cebulka, pieprz.",
         `Podziel na ${c.pcs} części. Każdą rozwałkuj między papierem na prostokąt grubości 2 mm, na połowie rozłóż farsz, przykryj drugą połową i dociśnij brzegi.`,
         "Smaż na patelni z odrobiną masła ok. 3 minuty z każdej strony, aż będzie złoty.",
         "Pokrój w kwadraty, podawaj z jogurtem czosnkowym."
@@ -896,19 +897,19 @@
       ] },
     { id: "paluchy_francuskie", name: "Paluchy francuskie z serem", category: "Ciasto francuskie i rogale", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
       basis: "flour", components: [["coldButter", 90], ["iceWater", 45], ["cheese", 40], ["psy", 1.5], ["salt", 1.2]],
-      unitWeight: 25, defaultCount: 24, unit: "paluch", bakeNote: "200°C, 15–18 min",
+      unitWeight: 15, defaultCount: 36, unit: "paluch", bakeNote: "200°C, 15–18 min",
       steps: c => [
         `Zrób szybkie ciasto francuskie: mąki (${c.flour}) z psyllium i solą wymieszaj z zimnym masłem (${c.g("coldButter")}) w kostce, wlej lodowatą wodę (${c.g("iceWater")}) i zbierz bez wyrabiania. Schłódź 30 minut.`,
         "Rozwałkuj i złóż na trzy, schłódź 30 minut. Powtórz 3 razy.",
         `Rozwałkuj na prostokąt grubości 4 mm, posmaruj jajkiem i posyp tartym serem (${c.g("cheese")}), papryką i kminkiem. Lekko wciśnij wałkiem.`,
-        `Pokrój na ${c.pcs} ${c.pcs % 10 >= 2 && c.pcs % 10 <= 4 && (c.pcs % 100 < 12 || c.pcs % 100 > 14) ? "paski" : c.pcs === 1 ? "pasek" : "pasków"} szerokości 1,5 cm i skręć każdy w spiralę. Ułóż na blasze z papierem i schłódź 15 minut.`,
+        `Pokrój na ${c.pcs} ${c.pcs % 10 >= 2 && c.pcs % 10 <= 4 && (c.pcs % 100 < 12 || c.pcs % 100 > 14) ? "paski" : c.pcs === 1 ? "pasek" : "pasków"} ok. 1,5 × 20 cm i skręć każdy w spiralę. Ułóż na blasze z papierem i schłódź 15 minut.`,
         "Piecz w 200°C 15–18 minut, aż będą złote."
       ] },
     { id: "panierka", name: "Panierka do schabowego i kotletów", category: "W kuchni: panierki, sosy, dodatki", rheologyClass: "RHEO_BATTER_COATING_SUSPENSION",
       basis: "flour", components: [["eggs", 120], ["milkOrWater", 15], ["salt", 1.0]],
       unitWeight: 600, defaultCount: 1, unit: "porcja na 6–8 kotletów (bez bułki tartej)", bakeNote: "smażenie na oleju, 3–4 min z każdej strony",
       steps: c => [
-        `Przygotuj trzy talerze: na pierwszym mąki (${c.flour}) z solą i pieprzem, na drugim jajka (${c.g("eggs")}) roztrzepane z mlekiem lub wodą, na trzecim ok. 200 g bezglutenowej bułki tartej (przepis „Chleb na bułkę tartą”) albo pokruszonych płatków kukurydzianych.`,
+        `Przygotuj trzy talerze: na pierwszym mąki (${c.flour}) z solą i pieprzem, na drugim jajka (${c.g("eggs")}) roztrzepane z mlekiem lub wodą, na trzecim ok. ⟦200⟧ g bezglutenowej bułki tartej (przepis „Chleb na bułkę tartą”) albo pokruszonych płatków kukurydzianych.`,
         "Rozbite i doprawione kotlety obtocz kolejno w mące (strzepnij nadmiar), w jajku i w bułce tartej. Dociśnij dłonią.",
         "Odłóż na 5 minut – panierka lepiej się trzyma.",
         "Smaż na rozgrzanym oleju (warstwa ok. 1 cm) na średnim ogniu, 3–4 minuty z każdej strony, aż będą złote.",
@@ -926,12 +927,12 @@
       ] },
     { id: "lamance", name: "Łamańce z makiem (wigilijne)", category: "Ciastka i kruche", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
       basis: "flour", components: [["water", 40], ["oil", 15], ["sugar", 8], ["bakingPowder", 1.0], ["salt", 0.5]],
-      unitWeight: 8, defaultCount: 65, unit: "łamaniec", bakeNote: "190°C, 12–15 min", sweet: true,
+      unitWeight: 4, defaultCount: 100, unit: "łamaniec", bakeNote: "190°C, 12–15 min", sweet: true,
       steps: c => [
         `Wymieszaj mąki (${c.flour}), cukier, proszek i sól. Dodaj wodę (${c.g("water")}) i olej, zagnieć gładkie ciasto.`,
-        "Rozwałkuj między papierem bardzo cienko (2 mm), pokrój na kwadraty lub romby 3 cm i nakłuj widelcem.",
+        "Rozwałkuj między papierem bardzo cienko (2 mm), pokrój na kwadraty lub romby 4 cm i nakłuj widelcem.",
         "Piecz w 190°C 12–15 minut, aż będą twarde i lekko złote.",
-        "Do podania: 200 g maku sparz, zmiel, wymieszaj z 3 łyżkami miodu, bakaliami i ciepłym mlekiem (ok. 150 ml).",
+        "Do podania: ⟦200⟧ g maku sparz, zmiel, wymieszaj z ⟦3|łyżką|łyżkami|łyżkami⟧ miodu, bakaliami i ciepłym mlekiem (ok. ⟦150⟧ ml).",
         "Łamańce zalej makiem tuż przed podaniem albo podawaj osobno do maczania."
       ] },
     { id: "baranek", name: "Baranek wielkanocny (z formy, ucierany)", category: "Ciasta, torty i desery", rheologyClass: "RHEO_CHEM_LEAVENED_MUFFIN_CHOUX",
@@ -946,7 +947,7 @@
       ] },
     { id: "roze_karnawalowe", name: "Róże karnawałowe (z konfiturą)", category: "Pączki i słodkie smażone", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
       basis: "flour", components: [["yolks", 28], ["sourCream", 38], ["meltedButter", 8], ["powderedSugar", 5], ["vinegarOrSpirit", 4], ["psy", 1.0], ["bakingPowder", 0.5], ["salt", 0.5]],
-      unitWeight: 30, defaultCount: 18, unit: "róża", bakeNote: "smażenie w 175°C, 1–2 min", sweet: true,
+      unitWeight: 17, defaultCount: 24, unit: "róża", bakeNote: "smażenie w 175°C, 1–2 min", sweet: true,
       steps: c => [
         `Mąki (${c.flour}) wymieszaj z psyllium (${c.g("psy")}), cukrem pudrem, proszkiem i solą. Dodaj żółtka (${c.g("yolks")}), śmietanę, roztopione masło i spirytus lub ocet. Zagnieć gładkie ciasto i odstaw pod folią na 20 minut.`,
         "Rozwałkuj między papierem bardzo cienko (1–2 mm). Wykrawaj krążki w 3 rozmiarach (8, 6 i 4 cm), każdy krążek natnij 5 razy od brzegu w stronę środka.",
@@ -966,7 +967,7 @@
       ] },
     { id: "paluszki_serowe", name: "Paluszki serowe (kruche, do pudełka)", category: "Przekąski i wytrawne", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
       basis: "flour", components: [["coldButter", 60], ["cheese", 70], ["eggs", 20], ["salt", 1.0], ["bakingPowder", 0.8]],
-      unitWeight: 15, defaultCount: 40, unit: "paluszek", bakeNote: "190°C, 15 min",
+      unitWeight: 6, defaultCount: 80, unit: "paluszek", bakeNote: "190°C, 15 min",
       steps: c => [
         `Mąki (${c.flour}), sól, proszek i szczyptę papryki rozetrzyj z zimnym masłem (${c.g("coldButter")}) na kruszonkę.`,
         `Dodaj starty ser (${c.g("cheese")}) i jajko, zagnieć ciasto. Schłódź 20 minut.`,
@@ -979,7 +980,7 @@
       steps: c => [
         `Wymieszaj mąki (${c.flour}), proszek, sól, pieprz i zioła.`,
         `W drugiej misce roztrzep jajka (${c.g("eggs")}), mleko lub jogurt (${c.g("milkOrYogurt")}) i olej.`,
-        `Połącz krótko łyżką. Dodaj starty ser (${c.g("cheese")}) i ok. 200 g dodatków pokrojonych w kostkę: szynka, papryka, kukurydza, suszone pomidory, szpinak.`,
+        `Połącz krótko łyżką. Dodaj starty ser (${c.g("cheese")}) i ok. ⟦200⟧ g dodatków pokrojonych w kostkę: szynka, papryka, kukurydza, suszone pomidory, szpinak.`,
         `Nakładaj do papilotek po ok. ${c.pw} g. Piecz w 190°C 20–22 minuty, aż patyczek będzie suchy.`,
         "Dobre na zimno do pracy i szkoły; można mrozić."
       ] },
@@ -1047,7 +1048,7 @@
       unitWeight: 500, defaultCount: 1, unit: "porcja na 4 jabłka", bakeNote: "frytkownica olejowa, 170°C, 7–8 min, po 4 plastry", sweet: true,
       steps: c => [
         `Wymieszaj mąki (${c.flour}) z proszkiem, cukrem i solą. Dodaj mleko (${c.g("milk")}) i jajka (${c.g("eggs")}), wymieszaj na gęste, gładkie ciasto. Odstaw na 10 minut.`,
-        "Rozgrzej olej we frytkownicy do 170°C (poczekaj, aż zgaśnie kontrolka grzania). 4 jabłka obierz, wydrąż gniazda nasienne i pokrój w plastry grubości 1 cm.",
+        "Rozgrzej olej we frytkownicy do 170°C (poczekaj, aż zgaśnie kontrolka grzania). ⟦4|jabłko|jabłka|jabłek⟧ obierz, wydrąż gniazda nasienne i pokrój w plastry grubości 1 cm.",
         "Plastry osusz, obtocz w odrobinie mąki, zanurz w cieście i strzep nadmiar.",
         "Smaż po 4 plastry, 7–8 minut, w połowie obróć szczypcami, aż będą złote.",
         "Odsącz na podniesionym koszu i na ręczniku papierowym. Posyp cukrem pudrem z cynamonem."
@@ -1089,7 +1090,7 @@
       unitWeight: 450, defaultCount: 1, unit: "porcja na ok. 500 g cebuli", bakeNote: "frytkownica olejowa, 180°C, 4–5 min",
       steps: c => [
         `Wymieszaj mąki (${c.flour}) z proszkiem i solą. Dodaj lodowatą wodę (${c.g("iceWater")}; może być piwo bezglutenowe), jajko i olej. Wymieszaj krótko, grudki mogą zostać.`,
-        "Rozgrzej olej we frytkownicy do 180°C. 2–3 duże cebule pokrój w plastry 1 cm i rozdziel na krążki (albo 500 g kalmarów w krążki, osuszonych).",
+        "Rozgrzej olej we frytkownicy do 180°C. ⟦2–3|dużą cebulę|duże cebule|dużych cebul⟧ pokrój w plastry 1 cm i rozdziel na krążki (albo ⟦500⟧ g kalmarów w krążki, osuszonych).",
         "Krążki obtocz w odrobinie mąki, zanurz w cieście, strzep nadmiar.",
         "Smaż partiami 4–5 minut, aż będą złote i chrupiące. Nie przepełniaj kosza.",
         "Odsącz, posól od razu. Podawaj z sosem czosnkowym lub ketchupem."
@@ -1280,9 +1281,12 @@
 
   /** Receptura bezdrożdżowa. */
   const LIQUIDS = ["hotWater", "water", "coldWater", "iceWater", "milkWater", "milk", "milkOrWater", "milkOrYogurt", "buttermilk", "kefir", "lemonMilk", "sourCream"];
+  /** Udział wody w składnikach, które nie są płynem, ale ją wnoszą (tabele składu żywności, w przybliżeniu). */
+  const WATER_IN = { eggs: 0.75, yolks: 0.5, whites: 0.88, quark: 0.72, cheesecakeQuark: 0.7, potatoes: 0.78, rawPotatoes: 0.75, banana: 0.75, carrot: 0.88, onion: 0.89, honey: 0.17, cheese: 0.4,
+    butter: 0.16, softButter: 0.16, coldButter: 0.16, meltedButter: 0.16, butterOrCream: 0.3, butterOrOil: 0.08 };
   /** Udział składnika-kotwicy (np. białek w bezie) w masie całości, %. */
   const anchorPct = b => (b.anchor ? (b.components.find(([k]) => k === b.anchor.key) || [0, 0])[1] : 0);
-  function calculatePastryFormulation({ bake, pantryIds, doughWeight, anchorGrams = 0, extraIngredients = [], calib = {}, taste = "wheat", psyForm = "husk" }) {
+  function calculatePastryFormulation({ bake, pantryIds, doughWeight, pieces = 0, anchorGrams = 0, extraIngredients = [], calib = {}, taste = "wheat", psyForm = "husk" }) {
     // Przepis liczony od składnika, który masz (beza: białka) – masa całości wynika z masy białek
     if (bake.anchor && anchorGrams > 0) doughWeight = (anchorGrams * 100) / anchorPct(bake);
     if (bake.anchor && !(anchorGrams > 0)) anchorGrams = Math.round((doughWeight * anchorPct(bake)) / 100);
@@ -1311,10 +1315,11 @@
     // Guma ksantanowa w ciastach z mąk bez spoiwa: ok. ¼ łyżeczki na 120 g mieszanki ≈ 0,4–0,5% (The Loopy Whisk);
     // kruche mniej, muffinki/ptysie więcej. Tylko gdy masz ksantan, a mieszanka nie ma własnego spoiwa.
     const XAN_CLASS = { RHEO_SHORTCRUST_COOKIE_CRISP: 0.3, RHEO_FOAM_EMULSION_CAKE: 0.4, RHEO_CHEM_LEAVENED_MUFFIN_CHOUX: 0.5 };
+    let xanAdded = false;
     const xanPct = (XAN_CLASS[bake.rheologyClass] || 0) * (1 - G.binderShareOf(blend));
     if (xanPct >= 0.1 && pantryIds.includes("xan") && !comps.some(([k]) => k === "psy" || k === "xan")) {
       comps.push(["xan", xanPct]);
-      warnings.push("Dodaję trochę gumy ksantanowej, bo mąki nie mają spoiwa: wymieszaj ją dokładnie z mąkami, wtedy ciasto mniej się kruszy.");
+      xanAdded = true;
     }
     // Psyllium i sól z ocen „Jak wyszło?” (procent zmiany)
     if (calib.psy) comps = comps.map(([k, p]) => (k === "psy" ? [k, p * (1 + calib.psy / 100)] : [k, p]));
@@ -1338,7 +1343,7 @@
       const liq = comps.filter(([k]) => LIQUIDS.includes(k)).sort((a, z) => z[1] - a[1])[0];
       if (liq) comps = comps.map(([k, p]) => (k === liq[0] ? [k, p + milkP] : [k, p]));
     }
-    const psyC = comps.find(([k]) => k === "psy"), liqSum = comps.filter(([k]) => LIQUIDS.includes(k)).reduce((a, [, p]) => a + p, 0);
+    const psyC = comps.find(([k]) => k === "psy"), liqSum = comps.reduce((a, [k, p]) => a + p * (LIQUIDS.includes(k) ? 1 : WATER_IN[k] || 0), 0);
     if (psyC && liqSum < psyC[1] * 10) warnings.push("Mało płynu na psyllium (potrzeba ok. 10 g płynu na 1 g łuski): ciasto może pękać.");
     const mixSalt = blend.reduce((s, [i, x]) => s + (i.saltPct || 0) * x, 0);
     if (mixSalt > 0 && comps.some(([k, p]) => k === "salt" && p > 0 && p - mixSalt < 0.1)) warnings.push("Soli nie dodawaj: wystarczy ta, która jest już w gotowej mieszance.");
@@ -1355,6 +1360,7 @@
     const flourTotal = flourLines.reduce((s, l) => s + l.grams, 0);
     const compLines = comps.map(([k, p]) => ({ key: k, label: label(k), grams: rg(k, (flour * p) / 100), pct: p })).filter(l => l.grams > 0);
 
+    if (xanAdded && compLines.some(l => l.key === "xan")) warnings.push("Dodaję trochę gumy ksantanowej, bo mąki nie mają spoiwa: wymieszaj ją dokładnie z mąkami, wtedy ciasto mniej się kruszy.");
     // Domknięcie bilansu masy na największym składniku (nie-mikro)
     const anc = bake.anchor && compLines.find(l => l.key === bake.anchor.key);
     if (anc) anc.grams = Math.round(anchorGrams); // kotwica = dokładnie to, co masz
@@ -1377,13 +1383,25 @@
     const g = k => {
       const l = byKey[k]; if (!l || l.grams < 0.5) return "szczypta";
       const e = COMPONENTS[k] && COMPONENTS[k].egg;
+      if (e && !COMPONENTS[k].white) { // mała porcja: całe jajko to za dużo (lub za mało) – każ odważyć
+        const m = Math.max(1, Math.round(l.grams / e)), x = l.grams / (m * e);
+        if (m <= 2 && (x < 0.84 || x > 1.2)) { const c = Math.max(1, Math.ceil(l.grams / e)); return `${fmt(l.grams)} g – roztrzep ${c} ${eggWord(c, e < 30)} i odważ`; }
+      }
       if (e) { const n = Math.max(1, Math.round(l.grams / e)), w = COMPONENTS[k].white ? (n === 1 ? "białko" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "białka" : "białek") : eggWord(n, e < 30);
         return `${fmt(l.grams)} g, ok. ${n} ${w}`; }
       return `${fmt(l.grams)} g`;
     };
-    const pcs = Math.max(1, Math.round(doughWeight / bake.unitWeight));
+    const pcs = pieces > 0 && !bake.anchor ? pieces : Math.max(1, Math.round(doughWeight / bake.unitWeight));
     const n = k => (byKey[k] ? byKey[k].grams : 0);
-    const steps = bake.steps({ g, n, cal: calib, pcs, pw: Math.round(doughWeight / pcs), flour: `${flourTotal} g` });
+    const pw = Math.round(doughWeight / pcs), scale = doughWeight / (bake.unitWeight * bake.defaultCount);
+    const steps = bake.steps({ g, n, cal: calib, pcs, pw, flour: `${flourTotal} g` }).map(x => G.scaleMarks(x, scale));
+    // Inna wielkość sztuki lub formy niż w przepisie: podaj właściwą formę albo zmianę czasu
+    const rel = pw / bake.unitWeight, tin = !bake.anchor && /^(tortownica|forma|blacha|naczynie|keksówka)/.test(bake.unit) && bake.unit.match(/^([^\d]+?) (\d+)(?: × (\d+))? cm/);
+    if (Math.abs(rel - 1) > 0.15 && !bake.anchor) {
+      const q = v => Math.round(v * Math.sqrt(rel));
+      if (/^(tortownica|forma|blacha|naczynie|keksówka)/.test(bake.unit)) warnings.push(`Kroki są na formę z przepisu (${bake.unit}, ${bake.unitWeight} g ciasta), a na jedną formę masz ${pw} g. ${tin && !/keks/.test(tin[1]) ? `Weź formę ok. ${tin[3] ? `${q(+tin[2])} × ${q(+tin[3])}` : q(+tin[2])} cm, wtedy czas pieczenia zostaje ten sam.` : "Weź odpowiednio większą lub mniejszą formę."}${rel > 1.15 ? " Możesz też podzielić ciasto na kilka form." : ""}`);
+      else if (/\d ?°C|patelni|gofr/.test(bake.bakeNote) && steps.some(x => x.includes(`${pw} g`))) { const d = Math.round((Math.min(2, Math.max(0.5, rel ** 0.6)) - 1) * 20) * 5; if (d) warnings.push(`Sztuki mają ${pw} g zamiast ${bake.unitWeight} g: czas z kroków ${d > 0 ? "wydłuż" : "skróć"} o ok. ${Math.abs(d)}% i sprawdź jedną sztukę w środku.`); }
+    }
 
     // Ostrzeżenia technologiczne
     const st = blend.reduce((s, [i, x]) => s + x * starchFraction(i), 0) * 100;

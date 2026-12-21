@@ -1,6 +1,11 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.45.0", d: "21.12.2026", t: ["Bezpieczeństwo: wrzątek na parę wlewaj tylko do METALOWEJ blaszki. Rozgrzane szkło lub ceramika mogą pęknąć.",
+    "Uzupełnione kroki: kąpiel sodowa w preclach, nadzienie i zwijanie cynamonek, miód w chlebie owsianym, forma do babki. Suszenie bułki tartej i lukier są teraz po pieczeniu.",
+    "Czas pieczenia drożdżowych zależy od wagi sztuki, a w innych ciastach aplikacja podpowiada większą formę albo dłuższy czas. Korekta temperatury z ocen nie wydłuża już czasu podwójnie. Drożdżówki z budyniem pieką się dłużej.",
+    "Farsze, kruszonki i dodatki przeliczają się razem z ciastem. Liczba faworków, uszek, pierogów, ravioli, łamańców, róż i paluszków zgadza się z podanymi wymiarami.",
+    "Mniej sody w pączkach serowych i mniej soli w kopytkach. Torta caprese jest naprawdę migdałowa. Przy małych porcjach przepis każe odważyć jajko. Mniej fałszywych ostrzeżeń. Zmienione proporcje są niesprawdzone – oceń je w „Jak wyszło?”."] },
   { v: "2.44.1", d: "21.12.2026", t: ["Ciastka Biscoff: zwykły przepis, bez pieczenia 3 sztuk na próbę i mierzenia linijką. Całą blachę pieczesz od razu: 170°C, 12–15 minut. Proporcje bez zmian."] },
   { v: "2.44.0", d: "20.12.2026", t: ["Przegląd wszystkich przepisów z badaniami i sprawdzonymi blogami bezglutenowymi. Poprawione: clafoutis (mniej mąki, więcej jajek i mleka – konsystencja budyniu), naleśniki (więcej jajek, mniej się rwą), cookies (więcej cukru, bliżej oryginału) i kolejność kroków w cookies.",
     "Lava cake: mniej mąki na czekoladę (jak w sprawdzonych przepisach), żeby środek był płynny. Chlebek bananowy: więcej bananów, masła i cukru – był chudszy niż wszystkie wzorce i mógł wyjść suchy. Oponki serowe: mniej sody (było jej więcej niż w sprawdzonych przepisach – groził posmak mydła). Wszystkie trzy niesprawdzone – oceń je w „Jak wyszło?”."] },

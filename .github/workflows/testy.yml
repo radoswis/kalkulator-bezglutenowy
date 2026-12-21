@@ -20,6 +20,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Proporcje
         run: node tests/proporcje.js
+      - name: Logika przepisów
+        run: node tests/logika.js
       - name: Wzorcowe przepisy
         run: node tests/wzorce.js
       - name: Obciążenie (losowe kombinacje)

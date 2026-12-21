@@ -13,6 +13,18 @@
   // Liczebnik + rzeczownik po polsku: pl(3, "kawałek", "kawałki", "kawałków") → "3 kawałki"
   const pl = (n, a, b, c) => `${n} ${n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? b : c}`;
 
+  /** Ilości dodatków w tekstach kroków: ⟦250⟧, ⟦2–3⟧, ⟦2|łyżka|łyżki|łyżek⟧ – przeliczane przez k = masa ciasta / masa domyślna. */
+  function scaleMarks(text, k) {
+    const num = s => +s.replace(",", "."), whole = s => /^\d+$/.test(s);
+    const rnd = (x, piece, dec) => dec ? Math.max(0.1, Math.round(x * 10) / 10) : piece || x < 10 ? Math.max(1, Math.round(x)) : x < 100 ? Math.round(x / 5) * 5 : Math.round(x / 10) * 10;
+    const f = (s, piece, dec) => Math.abs(k - 1) < 0.01 ? num(s) : rnd(num(s) * k, piece, dec);
+    return String(text).replace(/⟦([\d,]+)(?:–([\d,]+))?(?:\|([^|⟧]+)\|([^|⟧]+)\|([^⟧]+))?⟧/g, (_, a, z, n1, n2, n5) => {
+      const dec = !whole(a) || (z && !whole(z)), x = f(a, !!n1, dec), y = z ? f(z, !!n1, dec) : null;
+      const t = v => String(v).replace(".", ","), out = y && y !== x ? `${t(x)}–${t(y)}` : t(x), n = y || x;
+      return n1 ? `${out} ${n === 1 ? n1 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? n2 : n5}` : out;
+    });
+  }
+
   /** @typedef {'neutral'|'mild_sweet'|'earthy'|'savory'} FlavorProfile */
   /** @typedef {'commercial_base'|'wholegrain_structure'|'pure_starch'|'high_protein'|'hydrocolloid'} Role */
   /** @typedef {{protein:number, fiber:number, starch:number, fat:number, ash:number}} Macros  g/100 g */
@@ -198,13 +210,17 @@
     { id: "pierogi_drozdzowe", name: "Pierogi drożdżowe", rheologyClass: "RHEO_LAMINATED_ROLLED_STUFFED", salt: 1.6, yeastDry: 1.45, fat: 11, sugar: 4, eggs: 10, unitWeight: 50, defaultCount: 12, unit: "pieróg", bakeNote: "190°C, 20 min" },
     // RHEO_STIFF_EXTRUDED_BOILED
     { id: "bajgle",      name: "Bajgle",                rheologyClass: "RHEO_STIFF_EXTRUDED_BOILED", salt: 2.0, yeastDry: 1.45, fat: 4, sugar: 3, eggs: 0, unitWeight: 100, defaultCount: 6, unit: "bajgiel", bakeNote: "1 min gotowania, potem 210°C 20 min" },
-    { id: "precle",      name: "Precle",                rheologyClass: "RHEO_STIFF_EXTRUDED_BOILED", salt: 2.0, yeastDry: 1.45, fat: 5, sugar: 2, eggs: 0, unitWeight: 100, defaultCount: 6, unit: "precel", bakeNote: "kąpiel sodowa, potem 210°C 15 min" },
+    { id: "precle",      name: "Precle",                rheologyClass: "RHEO_STIFF_EXTRUDED_BOILED", salt: 2.0, yeastDry: 1.45, fat: 5, sugar: 2, eggs: 0, unitWeight: 100, defaultCount: 6, unit: "precel", bakeNote: "kąpiel sodowa, potem 210°C 15 min", boilNote: "kąpiel sodowa 30 sekund",
+      // Kąpiel z sody: ok. 40 g na 1 l wody, 20–30 s (typowe domowe receptury na precle)
+      preBake: "Kąpiel sodowa (to ona daje preclom brązową skórkę i smak): w szerokim garnku ze stali nierdzewnej lub emaliowanym, nie aluminiowym, zagotuj 1,5 l wody. Wsypuj po łyżce 60 g sody oczyszczonej – woda mocno się pieni. Do tego wrzątku wkładaj po 1–2 precle na łyżce cedzakowej na 30 sekund, odsącz i ułóż z powrotem na papierze. Posyp gruboziarnistą solą." },
     { id: "grissini",    name: "Grissini",              rheologyClass: "RHEO_STIFF_EXTRUDED_BOILED", salt: 2.0, yeastDry: 1.45, fat: 10, sugar: 0, eggs: 0, unitWeight: 30, defaultCount: 20, unit: "paluch", bakeNote: "200°C, 15 min" },
     // RHEO_ENRICHED_BRIOCHE_FRIED
     { id: "chalka",      name: "Chałka",                rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.6, yeastDry: 1.5, fat: 12, sugar: 12, eggs: 20, unitWeight: 600, defaultCount: 1, unit: "chałka", bakeNote: "180°C, 35 min", sweet: true },
-    { id: "babka",       name: "Babka drożdżowa",       rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.4, yeastDry: 1.5, fat: 18, sugar: 16, eggs: 25, unitWeight: 750, defaultCount: 1, unit: "babka", bakeNote: "175°C, 50 min", sweet: true },
+    { id: "babka",       name: "Babka drożdżowa",       rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.4, yeastDry: 1.5, fat: 18, sugar: 16, eggs: 25, unitWeight: 750, defaultCount: 1, unit: "babka", bakeNote: "175°C, 50 min", sweet: true,
+      shapeStep: c => `Bez wyrastania w misce przełóż ciasto do ${c.pcs > 1 ? `${c.pcs} form` : "formy"} na babkę (z kominem) albo do keksówki, wysmarowanej masłem i oprószonej mąką ryżową. Napełnij najwyżej do połowy, bo ciasto urośnie. Wierzch wyrównaj mokrą łyżką.` },
     { id: "drozdzowki",  name: "Drożdżówki",            rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.6, yeastDry: 1.5, fat: 15, sugar: 14, eggs: 20, unitWeight: 90, defaultCount: 7, unit: "drożdżówka", bakeNote: "180°C, 20 min", sweet: true },
-    { id: "cynamonki",   name: "Cynamonki",             rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.6, yeastDry: 1.5, fat: 15, sugar: 13, eggs: 20, unitWeight: 95, defaultCount: 7, unit: "cynamonka", bakeNote: "180°C, 22 min", sweet: true },
+    { id: "cynamonki",   name: "Cynamonki",             rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.6, yeastDry: 1.5, fat: 15, sugar: 13, eggs: 20, unitWeight: 95, defaultCount: 7, unit: "cynamonka", bakeNote: "180°C, 22 min", sweet: true,
+      shapeStep: c => `Bez wyrastania w misce rozwałkuj ciasto na papierze oprószonym mąką ryżową na prostokąt grubości ok. 1 cm. Posmaruj ⟦50⟧ g bardzo miękkiego masła i posyp ⟦80⟧ g brązowego cukru wymieszanego z ⟦4|łyżeczką|łyżeczkami|łyżeczkami⟧ cynamonu. Zwiń ciasno wzdłuż dłuższego boku (pomagaj sobie papierem) i pokrój nitką lub ostrym nożem na ${pl(c.pcs, "plaster", "plastry", "plastrów")}. Ułóż je na blasze z papierem, przekrojem do góry.` },
     { id: "buleczki_maslane", name: "Bułeczki maślane", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.5, yeastDry: 1.5, fat: 12, sugar: 10, eggs: 15, unitWeight: 70, defaultCount: 9, unit: "bułka", bakeNote: "190°C, 18 min", sweet: true },
     { id: "paczki",      name: "Pączki",                rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.8, yeastDry: 1.5, fat: 14, sugar: 14, eggs: 22, unitWeight: 70, defaultCount: 8, unit: "pączek", bakeNote: "smażenie w 170°C", sweet: true },
     { id: "langosz",     name: "Langosz",               rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 2.0, yeastDry: 1.45, fat: 6, sugar: 2, eggs: 3, unitWeight: 120, defaultCount: 5, unit: "placek", bakeNote: "smażenie w 175°C" },
@@ -214,43 +230,46 @@
     // Placek drożdżowy z kruszonką (blachowy). Źródło: tradycyjna receptura polska, proporcje jak drożdżówki, ciasto rozprowadzane w formie.
     { id: "placek_kruszonka", name: "Placek drożdżowy z kruszonką", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.5, yeastDry: 1.5, fat: 14, sugar: 13, eggs: 20, unitWeight: 700, defaultCount: 1, unit: "blacha 24 × 30 cm", bakeNote: "180°C, 35 min", sweet: true,
       shapeStep: () => "Od razu, bez wyrastania w misce, przełóż ciasto do formy 24 × 30 cm wyłożonej papierem i rozprowadź równo mokrymi dłońmi lub mokrą łyżką. Jeśli chcesz, ułóż na wierzchu owoce (śliwki, jabłka, jagody), lekko wciskając.",
-      preBake: "Kruszonka: 60 g zimnego masła, 60 g cukru i 90 g mąki (np. Mix C, ryżowej lub skrobi z mąką ryżową) rozetrzyj palcami na grudki. Posyp wyrośnięte ciasto tuż przed pieczeniem." },
+      preBake: "Kruszonka: ⟦60⟧ g zimnego masła, ⟦60⟧ g cukru i ⟦90⟧ g mąki (np. Mix C, ryżowej lub skrobi z mąką ryżową) rozetrzyj palcami na grudki. Posyp wyrośnięte ciasto tuż przed pieczeniem." },
     // ===== Nowe przepisy drożdżowe (v2.15, 19.11.2026). Proporcje piekarskie wg typowych receptur polskich i klasycznych (tłuszcz, cukier, jajka w % od mąki), dopasowane do klas reologicznych. =====
-    { id: "chleb_ziarnisty", prepStep: () => "Na początek, jeśli dodajesz siemię lniane: zalej je 50 g wody i odstaw – napęcznieje, zanim będzie potrzebne.", name: "Chleb z ziarnami (słonecznik, dynia, siemię)", rheologyClass: "RHEO_FREE_STANDING_LOAF", salt: 2.0, yeastDry: 1.45, fat: 3, sugar: 1, eggs: 0, unitWeight: 750, defaultCount: 1, unit: "bochenek", bakeNote: "220°C 15 min, potem 200°C 45 min",
-      shapeStep: () => "Wmieszaj w ciasto 100 g ziaren (słonecznik, pestki dyni, siemię lniane – siemię namoczone na początku). Bez wyrastania w misce uformuj mokrymi dłońmi bochenek albo przełóż ciasto do keksówki wyłożonej papierem. Wierzch zwilż wodą i posyp ziarnami." },
+    { id: "chleb_ziarnisty", prepStep: () => "Na początek, jeśli dodajesz siemię lniane: zalej je ⟦50⟧ g wody i odstaw – napęcznieje, zanim będzie potrzebne.", name: "Chleb z ziarnami (słonecznik, dynia, siemię)", rheologyClass: "RHEO_FREE_STANDING_LOAF", salt: 2.0, yeastDry: 1.45, fat: 3, sugar: 1, eggs: 0, unitWeight: 750, defaultCount: 1, unit: "bochenek", bakeNote: "220°C 15 min, potem 200°C 45 min",
+      shapeStep: () => "Wmieszaj w ciasto ⟦100⟧ g ziaren (słonecznik, pestki dyni, siemię lniane – siemię namoczone na początku). Bez wyrastania w misce uformuj mokrymi dłońmi bochenek albo przełóż ciasto do keksówki wyłożonej papierem. Wierzch zwilż wodą i posyp ziarnami." },
     { id: "chleb_owsiany", name: "Chleb owsiany na miodzie (z formy)", preferFlour: { ows: 0.3 }, rheologyClass: "RHEO_POURABLE_HIGH_HYDRATION", salt: 1.8, yeastDry: 1.45, fat: 3, sugar: 3, eggs: 0, unitWeight: 750, defaultCount: 1, unit: "forma", bakeNote: "200°C, 50 min",
-      preBake: "Cukier w tym chlebie zastąp miodem (taka sama waga). Wierzch posmaruj wodą i posyp płatkami owsianymi bezglutenowymi." },
+      sugarLabel: "Miód", sugarWord: "miód",
+      preBake: "Wierzch posmaruj wodą i posyp płatkami owsianymi bezglutenowymi." },
     { id: "bulki_ziarniste", name: "Bułki ziarniste", rheologyClass: "RHEO_TENSILE_SHAPED", salt: 2.0, yeastDry: 1.45, fat: 3, sugar: 1, eggs: 0, unitWeight: 90, defaultCount: 8, unit: "bułka", bakeNote: "220°C, 20 min z parą",
       preBake: "Przed pieczeniem zwilż bułki wodą i obtocz wierzch w ziarnach (słonecznik, sezam, siemię, pestki dyni)." },
     // Cebularz lubelski: płaski placek z cebulą i makiem. Źródło: receptura tradycyjna (Produkt Regionalny – cebularz lubelski).
     { id: "cebularze", name: "Cebularze lubelskie", rheologyClass: "RHEO_TENSILE_SHAPED", salt: 1.8, yeastDry: 1.45, fat: 5, sugar: 3, eggs: 5, unitWeight: 90, defaultCount: 8, unit: "cebularz", bakeNote: "230°C, 12–15 min",
       shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "kawałek", "kawałki", "kawałków")} po około ${c.pw} g. Mokrymi dłońmi zrób kulki i rozpłaszcz je na blasze z papierem na placki o średnicy ok. 12 cm, z grubszym brzegiem.`,
-      preBake: "Farsz: 2 duże cebule pokrój w drobną kostkę, wymieszaj z 1 łyżką oleju, 1 łyżeczką maku i szczyptą soli. Wyrośnięte placki posmaruj roztrzepanym jajkiem, wciśnij środek palcami i rozłóż cebulę, zostawiając brzeg." },
+      preBake: "Farsz: ⟦2|dużą cebulę|duże cebule|dużych cebul⟧ pokrój w drobną kostkę, wymieszaj z ⟦1|łyżką|łyżkami|łyżkami⟧ oleju, ⟦1|łyżeczką|łyżeczkami|łyżeczkami⟧ maku i szczyptą soli. Wyrośnięte placki posmaruj roztrzepanym jajkiem, wciśnij środek palcami i rozłóż cebulę, zostawiając brzeg." },
     { id: "pide", name: "Bułki do kebaba (pide)", rheologyClass: "RHEO_TENSILE_SHAPED", salt: 1.8, yeastDry: 1.45, fat: 5, sugar: 2, eggs: 0, unitWeight: 150, defaultCount: 4, unit: "bułka", bakeNote: "230°C, 12–14 min",
       shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "kawałek", "kawałki", "kawałków")} po około ${c.pw} g. Mokrymi dłońmi uformuj owalne placki grubości ok. 2 cm i ułóż na blasze z papierem.`,
       preBake: "Posmaruj placki mlekiem lub jajkiem, mocno dociśnij palcami wzór kratki i posyp sezamem lub czarnuszką." },
     { id: "bulki_czosnkowe", name: "Odrywane bułeczki czosnkowe (do grilla)", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.8, yeastDry: 1.45, fat: 10, sugar: 3, eggs: 10, unitWeight: 50, defaultCount: 12, unit: "kulka", bakeNote: "190°C, 25 min",
       shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "kulkę", "kulki", "kulek")} po około ${c.pw} g (mokre dłonie). Ułóż je ciasno, jedna przy drugiej, w okrągłej formie wyłożonej papierem.`,
-      preBake: "Masło czosnkowe: 50 g miękkiego masła, 3 przeciśnięte ząbki czosnku, natka pietruszki, szczypta soli. Połowę rozsmaruj na kulkach przed pieczeniem, resztę zaraz po wyjęciu z piekarnika." },
+      preBake: "Masło czosnkowe: ⟦50⟧ g miękkiego masła, ⟦3|przeciśnięty ząbek|przeciśnięte ząbki|przeciśniętych ząbków⟧ czosnku, natka pietruszki, szczypta soli. Połowę rozsmaruj na kulkach przed pieczeniem, resztę zaraz po wyjęciu z piekarnika." },
     // Szneki z glancem – ślimaki drożdżowe z lukrem (Pomorze, Kujawy). Proporcje jak drożdżówki.
     { id: "szneki", name: "Szneki z glancem", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.5, yeastDry: 1.5, fat: 14, sugar: 14, eggs: 18, unitWeight: 90, defaultCount: 8, unit: "szneka", bakeNote: "180°C, 20 min", sweet: true,
       shapeStep: c => `Bez wyrastania w misce rozwałkuj ciasto na papierze oprószonym mąką ryżową na prostokąt grubości ok. 1 cm. Posmaruj roztopionym masłem i posyp cukrem z cynamonem. Zwiń ciasno wzdłuż dłuższego boku (pomagaj sobie papierem) i pokrój na ${pl(c.pcs, "plaster", "plastry", "plastrów")}. Ułóż je na blasze z papierem.`,
-      preBake: "Glanc (lukier) zrób po upieczeniu: 150 g cukru pudru utrzyj z 2–3 łyżkami gorącej wody i polej jeszcze ciepłe szneki." },
+      afterBake: () => "Glanc, czyli lukier: ⟦150⟧ g cukru pudru utrzyj z ⟦2–3|łyżką|łyżkami|łyżkami⟧ gorącej wody i polej jeszcze ciepłe szneki." },
     // Drożdżówki z budyniem: ciasto jak drożdżówki, budyń domowy na skrobi ziemniaczanej (ok. 30 g na sztukę). Źródło: klasyczna receptura polska (budyń: 250 ml mleka : 1 żółtko : 20 g skrobi); pomysł z e-booka „Wypieki na zakwasie. Bez glutenu i nabiału” (K. Nicpoń) – tu bez rabarbaru, na drożdżach.
     { id: "drozdzowki_budyn", name: "Drożdżówki z budyniem", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.5, yeastDry: 1.5, fat: 15, sugar: 14, eggs: 20, unitWeight: 80, defaultCount: 8, unit: "drożdżówka", bakeNote: "180°C, 20 min", sweet: true,
       prepStep: c => { const milk = Math.max(150, Math.round(c.pcs * 30 / 10) * 10), yolk = Math.max(1, Math.round(milk / 250)), sug = Math.round(milk * 0.1), st = Math.round(milk * 0.08);
         return `Na początek budyń – musi zdążyć wystygnąć: ${milk} ml mleka zagotuj z ${sug} g cukru i odrobiną wanilii. W kubku rozmieszaj ${st} g skrobi ziemniaczanej, ${pl(yolk, "żółtko", "żółtka", "żółtek")} i 4 łyżki zimnego mleka, wlej do gotującego się mleka i mieszaj, aż zgęstnieje (ok. 1 minuty). Przełóż do miseczki, przykryj folią przyłożoną do powierzchni (nie zrobi się kożuch) i wystudź. Gotowy budyń z torebki też może być, jeśli na opakowaniu jest „bez glutenu” – ugotuj go wtedy na ${milk} ml mleka.`; },
       shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "kawałek", "kawałki", "kawałków")} po około ${c.pw} g. Mokrymi dłońmi zrób kulki, ułóż je na blasze z papierem (z odstępami) i spłaszcz na krążki ok. 9 cm. Dnem szklanki zwilżonym wodą wciśnij w środku każdego krążka dołek, zostawiając ok. 1,5 cm brzegu.`,
-      preBake: "Gdy drożdżówki wyrosną, ponownie lekko pogłęb dołki dnem szklanki i nałóż do każdego 1 czubatą łyżkę zimnego budyniu (ok. 30 g). Brzegi posmaruj roztrzepanym jajkiem. Jeśli lubisz, posyp brzegi kruszonką (30 g masła, 30 g cukru, 45 g mąki – rozetrzyj palcami)." },
+      preBake: "Gdy drożdżówki wyrosną, ponownie lekko pogłęb dołki dnem szklanki i nałóż do każdego 1 czubatą łyżkę zimnego budyniu (ok. 30 g). Brzegi posmaruj roztrzepanym jajkiem. Jeśli lubisz, posyp brzegi kruszonką (⟦30⟧ g masła, ⟦30⟧ g cukru, ⟦45⟧ g mąki – rozetrzyj palcami)." },
     { id: "jagodzianki", name: "Jagodzianki", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.5, yeastDry: 1.5, fat: 14, sugar: 14, eggs: 20, unitWeight: 90, defaultCount: 8, unit: "jagodzianka", bakeNote: "180°C, 20 min", sweet: true,
       shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "kawałek", "kawałki", "kawałków")} po około ${c.pw} g. Każdy rozpłaszcz na dłoni (mokrej lub oprószonej mąką ryżową), nałóż 1 łyżkę jagód wymieszanych z cukrem i łyżeczką skrobi ziemniaczanej, zlep brzegi i ułóż złączeniem w dół na blasze z papierem.`,
-      preBake: "Posmaruj roztrzepanym jajkiem i posyp kruszonką (30 g masła, 30 g cukru, 45 g mąki, rozetrzyj palcami)." },
+      preBake: "Posmaruj roztrzepanym jajkiem i posyp kruszonką (⟦30⟧ g masła, ⟦30⟧ g cukru, ⟦45⟧ g mąki, rozetrzyj palcami)." },
     { id: "strucla_makowa", name: "Strucla z makiem (makowiec drożdżowy)", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.6, yeastDry: 1.5, fat: 15, sugar: 14, eggs: 22, unitWeight: 750, defaultCount: 1, unit: "strucla", bakeNote: "175°C, 40 min", sweet: true,
-      shapeStep: () => "Bez wyrastania w misce rozwałkuj ciasto na papierze oprószonym mąką ryżową na prostokąt ok. 30 × 35 cm. Rozsmaruj gotową masę makową (ok. 500 g), zostawiając 2 cm brzegu. Zwiń ciasno, pomagając sobie papierem, i przełóż razem z papierem do keksówki albo na blachę, złączeniem w dół.",
+      shapeStep: c => `Bez wyrastania w misce ${c.pcs > 1 ? `podziel ciasto na ${pl(c.pcs, "część", "części", "części")} (po ok. ${c.pw} g) i każdą rozwałkuj` : "rozwałkuj ciasto"} na papierze oprószonym mąką ryżową na prostokąt ok. 30 × 35 cm. Rozsmaruj gotową masę makową (razem ok. ⟦500⟧ g; bez glutenu – sprawdź etykietę), zostawiając 2 cm brzegu. Zwiń ciasno, pomagając sobie papierem, i przełóż razem z papierem do keksówki albo na blachę, złączeniem w dół.`,
       preBake: "Posmaruj roztrzepanym jajkiem. Jeśli wierzch za szybko się rumieni, po 25 minutach przykryj go folią aluminiową." },
     { id: "rogaliki_drozdzowe", name: "Rogaliki drożdżowe z dżemem", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.5, yeastDry: 1.5, fat: 16, sugar: 10, eggs: 18, unitWeight: 40, defaultCount: 16, unit: "rogalik", bakeNote: "180°C, 15 min", sweet: true,
-      shapeStep: c => `Bez wyrastania w misce podziel ciasto na 2 części. Każdą rozwałkuj na papierze oprószonym mąką ryżową na koło o średnicy ok. 30 cm i pokrój jak tort na 8 trójkątów (razem ${c.pcs}). Na szerszym końcu połóż łyżeczkę gęstego dżemu lub powideł i zwiń w rogalik. Ułóż na blasze z papierem.`,
-      preBake: "Posmaruj roztrzepanym jajkiem. Po upieczeniu i wystudzeniu posyp cukrem pudrem." },
+      shapeStep: c => { const n = Math.max(1, Math.round(c.pcs / 8)), t = Math.ceil(c.pcs / n), d = Math.round(30 * Math.sqrt((t * c.pw) / 320));
+        return `Bez wyrastania w misce ${n > 1 ? `podziel ciasto na ${pl(n, "część", "części", "części")}. Każdą rozwałkuj` : "rozwałkuj ciasto"} na papierze oprószonym mąką ryżową na koło o średnicy ok. ${d} cm i pokrój jak tort na ${pl(t, "trójkąt", "trójkąty", "trójkątów")}${n > 1 ? ` (razem ok. ${c.pcs})` : ""}. Na szerszym końcu połóż łyżeczkę gęstego dżemu lub powideł i zwiń w rogalik. Ułóż na blasze z papierem.`; },
+      preBake: "Posmaruj roztrzepanym jajkiem.",
+      afterBake: () => "Wystudź na kratce i posyp cukrem pudrem." },
     // Pampuchy (kluski na parze / buchty): ciasto drożdżowe z mlekiem, gotowane na parze, bez piekarnika.
     { id: "pampuchy", name: "Pampuchy (kluski drożdżowe na parze)", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.5, yeastDry: 1.5, fat: 6, sugar: 5, eggs: 10, unitWeight: 70, defaultCount: 10, unit: "pampuch", bakeNote: "na parze, pod przykryciem, 15–18 min",
       shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "kulkę", "kulki", "kulek")} po około ${c.pw} g (mokre dłonie). Ułóż je na kwadratach papieru do pieczenia, z odstępami.`,
@@ -268,12 +287,13 @@
       preBake: "Posmaruj roztrzepanym jajkiem (ostrożnie, nie zalewaj warstw na bokach). Wstaw do piekarnika od razu, zanim masło zacznie się topić." },
     { id: "rogale_marcinskie", name: "Rogale świętomarcińskie (z białym makiem)", laminate: 0.3, rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.6, yeastDry: 1.5, fat: 8, sugar: 10, eggs: 12, unitWeight: 150, defaultCount: 4, unit: "rogal", bakeNote: "180°C, 25 min", sweet: true,
       shapeStep: c => [
-        "Masa (zrób ją teraz): 250 g gotowej masy z białym makiem (bez glutenu – sprawdź etykietę, bywa z herbatnikami lub kaszą) wymieszaj z 2 łyżkami pokruszonych bezglutenowych biszkoptów i bakaliami. Ciasto owiń folią, rozpłaszcz i schłódź w lodówce 1 godzinę. W tym czasie zimne masło do przekładania rozbij wałkiem między papierem na prostokąt ok. 15 × 20 cm i też włóż do lodówki.",
+        "Masa (zrób ją teraz): ⟦250⟧ g gotowej masy z białym makiem (bez glutenu – sprawdź etykietę, bywa z herbatnikami lub kaszą) wymieszaj z ⟦2|łyżką|łyżkami|łyżkami⟧ pokruszonych bezglutenowych biszkoptów i bakaliami. Ciasto owiń folią, rozpłaszcz i schłódź w lodówce 1 godzinę. W tym czasie zimne masło do przekładania rozbij wałkiem między papierem na prostokąt ok. 15 × 20 cm i też włóż do lodówki.",
         "Zawiń masło w ciasto, rozwałkuj na długi pas, złóż na trzy jak list i schłódź 30 minut. Zrób tak jeszcze 2 razy – razem 3 złożenia, za każdym razem 30 minut w lodówce.",
         `Rozwałkuj ciasto na grubość 5 mm, pokrój na ${pl(c.pcs, "trójkąt", "trójkąty", "trójkątów")}, nałóż masę na szerszy brzeg i zwiń w rogale. Ułóż na blasze z papierem.`
       ],
       riseRoom: true,
-      preBake: "Posmaruj jajkiem. Po upieczeniu polej lukrem (cukier puder z gorącą wodą) i posyp posiekanymi orzechami." },
+      preBake: "Posmaruj jajkiem.",
+      afterBake: () => "Wystudzone polej lukrem (cukier puder z gorącą wodą) i posyp posiekanymi orzechami." },
     { id: "bao", name: "Bułeczki bao (na parze, do nadziewania)", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.6, yeastDry: 1.5, fat: 6, sugar: 8, eggs: 0, unitWeight: 50, defaultCount: 12, unit: "bułeczka", bakeNote: "na parze, pod przykryciem, 12–14 min",
       shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "kulkę", "kulki", "kulek")} po około ${c.pw} g. Każdą rozwałkuj na owal grubości 5 mm, posmaruj odrobiną oleju i złóż na pół (zostanie kieszonka do nadziewania). Ułóż na kwadratach papieru do pieczenia.`,
       preBake: "Gotuj na parze (woda nie może dotykać bułeczek), pod przykryciem, 12–14 minut. Nie podnoś pokrywki przez pierwsze 10 minut. Nadziewaj pieczonym boczkiem, kurczakiem w sosie, ogórkiem i kolendrą." },
@@ -285,15 +305,16 @@
     { id: "bomboloni", name: "Bomboloni (włoskie pączki z kremem)", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.6, yeastDry: 1.5, fat: 12, sugar: 12, eggs: 22, unitWeight: 60, defaultCount: 10, unit: "bombolone", bakeNote: "smażenie w 170°C", sweet: true,
       preBake: "Smaż w oleju rozgrzanym do 170°C po 2–3 minuty z każdej strony. Obtocz w cukrze i jeszcze ciepłe nadziej rękawem kremem budyniowym, kremem czekoladowo-orzechowym lub dżemem." },
     { id: "paska", name: "Paska wielkanocna (słodki chleb z bakaliami)", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.4, yeastDry: 1.5, fat: 20, sugar: 18, eggs: 30, unitWeight: 750, defaultCount: 1, unit: "forma", bakeNote: "170°C, 45–50 min", sweet: true,
-      shapeStep: () => "Wmieszaj w ciasto 100 g rodzynek i kandyzowanej skórki pomarańczowej oraz skórkę z 1 cytryny. Bez wyrastania w misce przełóż do wysokiej formy (np. puszki po panettone lub tortownicy 18 cm) wyłożonej papierem, wypełniając do połowy.",
-      preBake: "Posmaruj jajkiem. Gdy wierzch się zrumieni (ok. 25 min), przykryj folią aluminiową. Po upieczeniu polej lukrem i posyp kolorową posypką." },
+      shapeStep: () => "Wmieszaj w ciasto ⟦100⟧ g rodzynek i kandyzowanej skórki pomarańczowej oraz skórkę z ⟦1|cytryny|cytryn|cytryn⟧. Bez wyrastania w misce przełóż do wysokiej formy (np. puszki po panettone lub tortownicy 18 cm) wyłożonej papierem, wypełniając do połowy.",
+      preBake: "Posmaruj jajkiem. Gdy wierzch się zrumieni (ok. 25 min), przykryj folią aluminiową.",
+      afterBake: () => "Wystudzoną polej lukrem i posyp kolorową posypką." },
     { id: "pizzerinki", name: "Pizzerinki (małe pizze do pudełka)", rheologyClass: "RHEO_TENSILE_SHAPED", salt: 2.0, yeastDry: 1.45, fat: 5, sugar: 1, eggs: 0, unitWeight: 40, defaultCount: 15, unit: "pizzerinka", bakeNote: "220°C, 12–14 min",
       shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "kulkę", "kulki", "kulek")} po około ${c.pw} g. Rozpłaszcz mokrymi dłońmi na krążki o średnicy 8 cm i ułóż na blasze z papierem.`,
       preBake: "Na wyrośnięte krążki nałóż łyżeczkę sosu pomidorowego, starty ser i dodatki (szynka, salami, oregano)." },
     { id: "chleb_proteinowy", name: "Chleb proteinowy (ciecierzyca, amarantus, ziarna)", boldByDesign: true, preferFlour: { cie: 0.25, ama: 0.1 }, rheologyClass: "RHEO_FREE_STANDING_LOAF", salt: 2.0, yeastDry: 1.45, fat: 3, sugar: 1, eggs: 0, unitWeight: 750, defaultCount: 1, unit: "bochenek", bakeNote: "220°C 15 min, potem 200°C 45 min",
-      shapeStep: () => "Wmieszaj w ciasto 80 g ziaren (słonecznik, pestki dyni, siemię). Bez wyrastania w misce przełóż do keksówki wyłożonej papierem i wyrównaj mokrą łyżką. Posyp ziarnami." },
+      shapeStep: () => "Wmieszaj w ciasto ⟦80⟧ g ziaren (słonecznik, pestki dyni, siemię). Bez wyrastania w misce przełóż do keksówki wyłożonej papierem i wyrównaj mokrą łyżką. Posyp ziarnami." },
     { id: "bulka_tarta", name: "Chleb na bułkę tartą (domowa bułka tarta)", rheologyClass: "RHEO_FREE_STANDING_LOAF", salt: 2.0, yeastDry: 1.45, fat: 2, sugar: 1, eggs: 0, unitWeight: 700, defaultCount: 1, unit: "bochenek", bakeNote: "220°C 15 min, potem 200°C 40 min",
-      preBake: "Po upieczeniu: wystudź (najlepiej zostaw do następnego dnia), pokrój w kostkę 1 cm i susz w piekarniku w 120°C przez 40–60 minut, mieszając co 15 minut, aż będzie zupełnie sucha. Wystudź i zmiel w blenderze. Z bochenka wychodzi ok. 400 g bułki tartej; przechowuj w słoiku do 2 miesięcy." },
+      afterBake: () => "Wystudzony chleb (najlepiej zostaw do następnego dnia) pokrój w kostkę 1 cm i susz w 120°C przez 40–60 minut, mieszając co 15 minut, aż będzie zupełnie sucha. Wystudź i zmiel w blenderze. Wyjdzie ok. ⟦400⟧ g bułki tartej; przechowuj w słoiku do 2 miesięcy." },
     // ===== v2.20: przepisy dedykowane urządzeniom (pole `device`) =====
     { id: "paczki_air", device: "air", name: "Pączki z air fryera (pieczone, z nadzieniem)", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.5, yeastDry: 1.5, fat: 12, sugar: 12, eggs: 20, unitWeight: 50, defaultCount: 12, unit: "pączek", sweet: true,
       bakeNote: "frytkownica beztłuszczowa, tryb ręczny 170°C, 9–11 min, partiami po 5–6 sztuk",
@@ -319,12 +340,13 @@
     paczki: [170, 0, 0, "fry"], langosz: [175, 0, 0, "fry"],
     english_muffin: [0, 7, 9, "griddle"], brioche: [190, 15, 18], placek_kruszonka: [180, 30, 35],
     chleb_ziarnisty: [220, 50, 55, "twoStage"], chleb_owsiany: [200, 45, 50], bulki_ziarniste: [220, 18, 20, "steam"], cebularze: [230, 12, 14], pide: [230, 12, 14],
-    bulki_czosnkowe: [190, 22, 25], szneki: [180, 18, 20], jagodzianki: [180, 18, 20], strucla_makowa: [175, 35, 40], rogaliki_drozdzowe: [180, 13, 15],
+    bulki_czosnkowe: [190, 22, 25], szneki: [180, 18, 20], drozdzowki_budyn: [180, 18, 20], jagodzianki: [180, 18, 20], strucla_makowa: [175, 35, 40], rogaliki_drozdzowe: [180, 13, 15],
     croissant: [200, 18, 20], rogale_marcinskie: [180, 22, 25], pinsa: [250, 10, 12], panzerotti: [175, 0, 0, "fry"], bomboloni: [170, 0, 0, "fry"], paska: [175, 45, 50],
     pizzerinki: [220, 12, 14], chleb_proteinowy: [220, 50, 55, "twoStage"], bulka_tarta: [220, 45, 55, "twoStage"]
     // bao: na parze – bez piekarnika
     // pampuchy: na parze – bez piekarnika (ovenPlan zwraca null, używany bakeNote)
   };
+  const FLAT_BAKES = new Set(["focaccia", "pizza_blacha", "pizza_patelnia", "pinsa", "pizzerinki"]); // większa porcja = większa blacha, nie grubsze ciasto
   const GF_TIME_FACTOR = 1.2;     // żel psyllium + skrobi potrzebuje dłużej, żeby się upiec w środku
   const MIN_OVEN_TEMP = 150; // najniższa temperatura pieczenia (także drugiego etapu)
   const round5 = x => Math.round(x / 5) * 5;
@@ -353,7 +375,10 @@
 
   /** Wylicza temperaturę, czas i sposób sprawdzenia dla wypieku bezglutenowego. @param {Bake} b */
   /** @param {Bake} b @param {{temp?:number, time?:number}} [calib] korekty użytkownika: °C i % czasu */
-  function ovenPlan(b, calib = {}) {
+  function ovenPlan(b, calib = {}, pw = 0) {
+    // pw = waga jednej sztuki (g). Czas ∝ masa^0,6 (dyfuzja ciepła: ok. 2/3 dla tego samego kształtu; szacunek). Płaskie placki: bez zmian.
+    const rel = pw > 0 ? pw / b.unitWeight : 1;
+    const wK = Math.abs(rel - 1) < 0.1 || FLAT_BAKES.has(b.id) ? 1 : Math.min(2, Math.max(0.5, rel ** 0.6));
     const base = OVEN_BASE[b.id];
     if (!base) return null;
     const [t0, m0, m1, mode] = base;
@@ -365,14 +390,14 @@
     // laktoza z mleka w proszku rumieni jak cukier: ok. 5°C mniej przy 4% (calib.milkSugar = ok. połowa dawki mleka)
     const drop = browningDrop(b) + (mode === "filled" ? 10 : 0) + Math.round(((calib.milkSugar || 0) * 2.5) / 5) * 5;
     const t = Math.max(MIN_OVEN_TEMP, round5(t0 - drop + cT));
-    const realDrop = Math.max(0, t0 - t - cT);
-    const k = GF_TIME_FACTOR * (1 + 0.05 * (realDrop / 5)) * cK; // dłużej o ok. 5% na każde 5°C mniej, plus korekta użytkownika
+    const realDrop = Math.max(0, t0 - t); // t zawiera już korektę użytkownika
+    const k = GF_TIME_FACTOR * (1 + 0.05 * (realDrop / 5)) * cK * wK; // dłużej o ok. 5% na każde 5°C mniej, plus korekta użytkownika
     const a = Math.round(m0 * k), z = Math.round(m1 * k);
     let note = `${t}°C, góra–dół bez termoobiegu, środkowa półka, ${a}–${z} min`;
     if (mode === "twoStage") note = `${t}°C przez 15 min, potem ${Math.max(MIN_OVEN_TEMP, t - 20)}°C, razem ${a}–${z} min, z parą na początku`;
-    if (mode === "steam") note += b.softSteam ? ", z parą przez cały czas pieczenia (naczynie z wrzątkiem na dnie piekarnika) – skórka zostaje cienka i miękka" : ", z parą przez pierwsze 10 min (naczynie z wrzątkiem na dnie piekarnika)";
-    if (mode === "boil") note = `obgotuj 1 min z każdej strony, potem ${t}°C, ${a}–${z} min`;
-    const big = b.unitWeight >= 300;
+    if (mode === "steam") note += b.softSteam ? ", z parą przez cały czas pieczenia (metalowa blaszka z wrzątkiem na dnie piekarnika) – skórka zostaje cienka i miękka" : ", z parą przez pierwsze 10 min (metalowa blaszka z wrzątkiem na dnie piekarnika)";
+    if (mode === "boil") note = `${b.boilNote || "obgotuj 1 min z każdej strony"}, potem ${t}°C, ${a}–${z} min`;
+    const big = (pw || b.unitWeight) >= 300;
     const doneness = [
       big ? "Gotowe, gdy w środku jest 96–98°C (termometr kuchenny) albo spód stukany palcem brzmi głucho."
           : mode === "filled" ? "Gotowe, gdy spód jest złoty, a nie blady. Przełam jedną sztukę: ciasto przy nadzieniu ma być suche, nie kleiste."
@@ -727,7 +752,7 @@
     add("salt", "Sól", frac.salt);
     add("yeast", "Drożdże świeże", frac.yeast);
     add("fat", bake.fatLabel || (bake.sweet ? "Masło" : "Oliwa / masło"), frac.fat);
-    add("sugar", "Cukier", frac.sugar);
+    add("sugar", bake.sugarLabel || "Cukier", frac.sugar);
     add("milkpow", "Mleko w proszku (odtłuszczone)", milk);
     const others = lines.filter(l => !l.sub && l.key !== "flour").reduce((s, l) => s + l.grams, 0) + flourTotal;
     const water = Math.max(0, round1(doughWeight - others));
@@ -772,7 +797,7 @@
     return out;
   }
 
-  const GFEngine = { hasBinder, binderShareOf, PSY_POWDER, setTexAdj, texAdjOf, textureOf, textureCost, textureMatch, flavorOf, tasteOf, tasteWeight, ovenPlan, milkDose, INGREDIENT_MATRIX, RHEOLOGY_CLASSES, BAKES, solveFlourBlend, calculateLaboratoryFormulation, validateDefaultBatches, defaultDough, profileOf };
+  const GFEngine = { scaleMarks, hasBinder, binderShareOf, PSY_POWDER, setTexAdj, texAdjOf, textureOf, textureCost, textureMatch, flavorOf, tasteOf, tasteWeight, ovenPlan, milkDose, INGREDIENT_MATRIX, RHEOLOGY_CLASSES, BAKES, solveFlourBlend, calculateLaboratoryFormulation, validateDefaultBatches, defaultDough, profileOf };
   if (typeof module !== "undefined" && module.exports) module.exports = GFEngine;
   global.GFEngine = GFEngine;
 })(typeof window !== "undefined" ? window : globalThis);

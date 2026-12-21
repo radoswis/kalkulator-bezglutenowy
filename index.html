@@ -653,7 +653,7 @@ function simHtml(id,fam){const v=SIMILAR[id];if(!v)return"";const [p,n]=v;
   (fam==="yeast"?`<div>Najlepsze w dniu pieczenia; następnego dnia odśwież w piekarniku (bezglutenowe szybciej czerstwieje).</div>`:"")}
 function calc(){syncTex();
  const bakeId=$("bake").value,b=BAKES.find(x=>x.id===bakeId);qtyLabels(b);
- const cb=calFor(b.id);const mk=sel.has("milkpow")&&GFEngine.milkDose?GFEngine.milkDose(b,cb):0;const op=GFEngine.ovenPlan&&b.family==="yeast"?GFEngine.ovenPlan(b,mk?Object.assign({},cb,{milkSugar:mk*0.5}):cb):null;if(op)b.bakeNote=gorNote(op.note,b);
+ const cb=calFor(b.id);const mk=sel.has("milkpow")&&GFEngine.milkDose?GFEngine.milkDose(b,cb):0;const op=GFEngine.ovenPlan&&b.family==="yeast"?GFEngine.ovenPlan(b,mk?Object.assign({},cb,{milkSugar:mk*0.5}):cb,mode==="pcs"?+$("portion").value||0:(g=>g/Math.max(1,Math.round(g/b.unitWeight)))(+$("grams").value||0)):null;if(op){b.bakeNote=gorNote(op.note,b);if(b.doneness)b.doneness=op.doneness}
  $("simInfo").innerHTML=simHtml(b.id,b.family);
  $("bakeInfo").textContent=`Rodzaj: ${CLS[b.rheologyClass].label} · Domyślnie ${b.defaultCount} × ${b.unitWeight} g (${b.unit}) · ${b.bakeNote}`;
  const AW=b.anchor?(mode==="pcs"?(+$("count").value||0)*b.anchor.per:(+$("grams").value||0)):0;
@@ -663,7 +663,7 @@ function calc(){syncTex();
  if(D<50){$("out").innerHTML=`<h3>${b.name}</h3><div class="warn">Podaj ilość ciasta (min. 50 g).</div>`;return}
  const best=suggestIdealBlend(bakeId,[...sel],prefs.taste);
  const ids=src==="ideal"&&best?best.ideal.map(x=>x.ingredient.id).concat(["psy"]):[...sel];
- const r=calculateRecipe({bakeId,pantryIds:ids,doughWeight:D,anchorGrams:AW,extraIngredients:custom,calib:cb,taste:prefs.taste,coldProof:b.family==="yeast"&&prefs.proof==="cold",psyForm:prefs.psyForm||"husk"});
+ const r=calculateRecipe({bakeId,pantryIds:ids,doughWeight:D,pieces:mode==="pcs"&&!b.anchor?+$("count").value||0:0,anchorGrams:AW,extraIngredients:custom,calib:cb,taste:prefs.taste,coldProof:b.family==="yeast"&&prefs.proof==="cold",psyForm:prefs.psyForm||"husk"});
  if(r.bakeNote)b.bakeNote=r.bakeNote;
  if(b.laminate&&!r.empty&&r.family!=="pastry"&&!r.lines.some(l=>l.key==="butter")){const fg=r.lines.find(l=>l.key==="flour").grams,g=Math.round(r.total*b.laminate);r.lines.push({key:"butter",label:"Masło do przekładania (zimne, osobno)",grams:g,pct:g/fg*100})}
  if(r.empty){$("out").innerHTML=`<h3>${b.name}</h3>${srcBar()}${r.warnings.map(w=>`<div class="warn">${w}</div>`).join("")}`;return}
@@ -692,7 +692,7 @@ function calc(){syncTex();
  // guma ksantanowa źle znosi odgazowanie i drugie formowanie (King Arthur Baking; Foods 2024, 13, 1691)
  const xan=two&&(r.blend||[]).some(x=>/ksantan/i.test(x.ingredient.composition||""));
  const s1=hasPsy?`Do dużej miski wlej ${wMain} g ${wTxt}. Rozkrusz w niej drożdże i wymieszaj, aż się rozpuszczą. Wsyp psyllium (najlepiej jasną łuskę – ciemna barwi ciasto) i wymieszaj. Odczekaj 5 minut, aż zrobi się gęsta galaretka.`:`Do dużej miski wlej ${wMain} g ${wTxt} i rozkrusz w niej drożdże${hasXan?", potem wmieszaj gumę ksantanową":""}.`;
- const add2=[...(tz?["zaparzkę"]:[]),"mąki"+(tz?" (bez odsypanej porcji)":""),"sól",...(b.sugar?["cukier"]:[]),...(r.lines.some(l=>l.key==="milkpow")?["mleko w proszku"]:[]),...(b.fat?[b.fatWord||(b.sweet?"roztopione masło":"oliwę")]:[]),...(hasEggs?["roztrzepane jajka"]:[])];
+ const add2=[...(tz?["zaparzkę"]:[]),"mąki"+(tz?" (bez odsypanej porcji)":""),"sól",...(b.sugar?[b.sugarWord||"cukier"]:[]),...(r.lines.some(l=>l.key==="milkpow")?["mleko w proszku"]:[]),...(b.fat?[b.fatWord||(b.sweet?"roztopione masło":"oliwę")]:[]),...(hasEggs?["roztrzepane jajka"]:[])];
  const s2=`Dodaj ${add2.slice(0,-1).join(", ")} i ${add2[add2.length-1]}. Wyrabiaj ręką lub mikserem 3–4 minuty, aż ciasto będzie gładkie. Będzie bardziej klejące niż pszenne – tak ma być.`
   +(pour?"":two?` Przykryj miskę i zostaw w ciepłym miejscu na ${rise}, aż ciasto wyraźnie urośnie (pierwsze wyrastanie). Potem wyłóż je na blat i krótko zagnieć, żeby wypuścić powietrze.`+(xan?" Ta mieszanka ma gumę ksantanową – po odgazowaniu rośnie słabiej, więc zagniataj bardzo krótko i delikatnie. Jeśli wyjdzie płaskie, wybierz jedno wyrastanie.":""):" Przykryj miskę i odstaw ciasto na 15–20 minut, żeby psyllium i mąki dobrze związały wodę (to nie jest wyrastanie). Potem ciasto mniej się klei, lepiej formuje i nie pęka.");
  // forma „kogo? co?” jednostki do zdania „uformuj …”
@@ -706,19 +706,21 @@ function calc(){syncTex();
  const steps=pour?[...(s0?[s0]:[]),s1,s2,
   "Od razu przełóż ciasto do naoliwionej formy lub na blachę i rozprowadź mokrymi dłońmi.",
   cold?"Przykryj formę szczelnie folią i wstaw do lodówki na 8–14 godzin (najlepiej na noc). Rano wyjmij i zostaw w ciepłym miejscu na 30–60 minut, aż wyraźnie urośnie. Po około 30 minutach włącz piekarnik (licząc od wyjęcia z lodówki), żeby zdążył się nagrzać.":`Przykryj ściereczką i zostaw w formie w ciepłym miejscu na ${rise}, aż wyraźnie urośnie. Po około 30 minutach włącz piekarnik, żeby zdążył się nagrzać.`,
-  `Na koniec: ${b.bakeNote}.`,
+  ...(b.preBake?[b.preBake]:[]),
+  `Na koniec: ${b.bakeNote.replace(/^kąpiel sodowa[^,]*, potem /,"")}.`,
   ...(b.doneness?[`Czy już upieczone? ${b.doneness}`]:[])]
  :[...(b.prepStep?[b.prepStep({pcs,pw})]:[]),...(s0?[s0]:[]),s1,s2,
   ...[].concat(b.shapeStep?b.shapeStep({pcs,pw,dev:(()=>{try{return curDev}catch(e){return "uni"}})()}):`${two?"Teraz":"Od razu, bez wyrastania w misce,"} ${shape}. Zwilż dłonie wodą – wtedy ciasto nie będzie się kleić do rąk. ${pcs>1?"Ułóż je":"Połóż"} na blasze wyłożonej papierem do pieczenia.`),
   cold?`Przykryj ${pcs>1?"je szczelnie folią, żeby nie obeschły":"ciasto szczelnie folią, żeby nie obeschło"}, i wstaw do lodówki na 8–14 godzin (najlepiej na noc). Rano wyjmij i zostaw w ciepłym miejscu na 30–60 minut, aż wyraźnie ${pcs>1?"urosną":"urośnie"}.`+(/smaż|patelni/i.test(b.bakeNote)?" W tym czasie przygotuj olej lub patelnię.":" Po około 30 minutach włącz piekarnik (licząc od wyjęcia z lodówki), żeby zdążył się nagrzać."):`Przykryj ${pcs>1?"je ściereczką lub folią, żeby nie obeschły":"ciasto ściereczką lub folią, żeby nie obeschło"}, i odstaw ${b.riseRoom?"w temperaturze pokojowej (nie w ciepłym miejscu – masło by się roztopiło)":"w ciepłe miejsce"} na ${two?rise2:rise}, aż wyraźnie ${pcs>1?"urosną":"urośnie"}${two?" (drugie wyrastanie)":""}.`+(/smaż|patelni/i.test(b.bakeNote)?" W tym czasie przygotuj olej lub patelnię.":" Po około 30 minutach włącz piekarnik, żeby zdążył się nagrzać."),
   ...(b.preBake?[b.preBake]:[]),
-  `Na koniec: ${b.bakeNote}.`,
+  `Na koniec: ${b.bakeNote.replace(/^kąpiel sodowa[^,]*, potem /,"")}.`,
   ...(b.doneness?[`Czy już upieczone? ${b.doneness}`+(steamGor?" Spód blady? Wyjmij blachę z wodą (uważaj na parę), przesuń bułki na 2. poziom i dopiecz 3–5 minut.":"")]:[])];
  {const uni=(()=>{try{return curDev==="uni"||curDev==="stove"}catch(e){return true}})();
-  if(uni&&/z parą/.test(b.bakeNote)){const j=steps.findIndex(x=>/włącz piekarnik/.test(x));if(j>=0)steps[j]+=" Na dno piekarnika od razu wstaw puste naczynie żaroodporne lub małą blaszkę – tuż przed włożeniem bułek wlejesz do niego szklankę wrzątku."}}
+  if(uni&&/z parą/.test(b.bakeNote)){const j=steps.findIndex(x=>/włącz piekarnik/.test(x));if(j>=0)steps[j]+=" Na dno piekarnika od razu wstaw pustą METALOWĄ blaszkę – tuż po włożeniu ciasta wlejesz do niej szklankę wrzątku (uważaj na parę). Nie używaj szkła ani ceramiki: rozgrzane mogą pęknąć od wody."}}
  const loaf=cl==="RHEO_FREE_STANDING_LOAF"||["chleb_tostowy","babka","chalka"].includes(b.id)||/chleb/.test(b.id);
+ if(loaf)steps.push((pour||b.id==="babka"?"Wyjmij z formy i studź na kratce ":"Przełóż na kratkę (z formy najpierw wyjmij) i studź ")+"co najmniej 2 godziny przed krojeniem. Miąższ bezglutenowy ścina się dopiero podczas studzenia; pokrojony na ciepło będzie kleisty.");
  if(b.afterBake)steps.push(...[].concat(b.afterBake({pcs,pw,dev:(()=>{try{return curDev}catch(e){return "uni"}})()})));
- if(loaf)steps.push("Wyjmij z formy i studź na kratce co najmniej 2 godziny przed krojeniem. Miąższ bezglutenowy ścina się dopiero podczas studzenia; pokrojony na ciepło będzie kleisty.");
+ {const k=D/defaultDough(b);steps.forEach((x,i)=>{steps[i]=GFEngine.scaleMarks(x,k)})}
  cur={id:b.id,title:b.name,steps,lines:r.lines,pcs};
  const tip=pour?"":two?`<div class="note">Wybrałeś dwa wyrastania: przy cieście z samych mąk i większej ilości psyllium ciasto zniesie odgazowanie. Jeśli po uformowaniu słabo rośnie, wróć do jednego wyrastania.</div>`:`<div class="note">Ciasto bezglutenowe rośnie tylko raz. Jeśli wyrośnie w misce, a potem je ugnieciesz, już się nie podniesie, dlatego formujemy od razu.</div>`;
  $("out").innerHTML=`<h3>${b.name}</h3>
@@ -866,7 +868,7 @@ function renderPastry(r,b,D){
  cur={id:b.id,title:b.name,steps:r.steps,lines:r.lines,pcs:pcsOf(b,D)};
  const p=r.profile,t=p.target;
  const rows=r.lines.map(l=>`<tr data-ing="${l.label}"${l.sub?' class="sub"':""}><td>${l.label}</td><td class="p">${l.pct.toFixed(1)}%</td><td class="g">${fmt(l.grams)} g</td></tr>`).join("");
- const flour=r.lines.find(l=>l.key==="flour").grams,pcs=Math.max(1,Math.round(D/b.unitWeight));
+ const flour=r.lines.find(l=>l.key==="flour").grams,pcs=pcsOf(b,D);
  const z=b.sizeOf?b.sizeOf(D/pcs,calFor(b.id)):null,an=b.anchor?r.lines.find(l=>l.key===b.anchor.key):null;
  $("out").innerHTML=`<h3>${b.name}</h3>
  <div class="hyd">${an?`<div><b>${fmt(an.grams)} g</b><span>białek</span></div><div><b>${fmt(r.total)} g</b><span>masy bezowej wyjdzie</span></div><div><b>${pcs>1?pcs+" × ":""}Ø ${z.d} cm</b><span>${pcs>1?"blaty":"blat"}, ok. ${String(z.h).replace(".",",")} cm wysokości</span></div>`
@@ -988,7 +990,7 @@ function startTimer(sec,what){try{audio=audio||new (window.AudioContext||window.
 // [strona 1 (s), strona 2 (s, 0 = bez odwracania), sztuk w partii, nazwa, od wypłynięcia]
 const FRY={tortilla:[50,50,1,"Placek"],nalesniki:[75,30,1,"Naleśnik"],pancakes:[120,60,3,"Partia"],racuchy:[150,150,4,"Partia"],
  oponki:[150,150,4,"Partia"],paczki:[150,150,3,"Partia"],langosz:[150,150,1,"Langosz"],faworki:[8,8,4,"Partia"],naan:[120,120,1,"Placek"],
- english_muffin:[480,480,4,"Partia"],tempura:[270,0,5,"Partia"],bajgle:[60,60,2,"Partia"],precle:[60,60,2,"Partia"],
+ english_muffin:[480,480,4,"Partia"],tempura:[270,0,5,"Partia"],bajgle:[60,60,2,"Partia"],precle:[30,0,2,"Partia"],
  pierogi:[150,0,12,"Partia",1],leniwe:[120,0,15,"Partia",1],kopytka:[150,0,20,"Partia",1],kluski_slaskie:[150,0,15,"Partia",1],gnocchi:[60,0,25,"Partia",1],pyzy:[1050,0,8,"Partia",1],
  uszka:[120,0,20,"Partia",1],knedle:[330,0,6,"Partia",1],kluski_kladzione:[210,0,15,"Partia",1],placki_ziemniaczane:[210,165,4,"Partia"],nuggetsy_ziemniaczane:[150,150,10,"Partia"],placki_twarogowe:[180,180,4,"Partia"],
  paczki_serowe:[270,0,6,"Partia"],bliny:[90,60,4,"Partia"],podplomyki:[90,90,1,"Placek"],
@@ -1330,7 +1332,7 @@ function gorModeV(b){const m=gorMode(b);if(!m||!m.steam)return m;return prefs.go
 function gorNote(note,b){if(curDev==="air"&&!b.device&&devFit(b,"air").ok!=="no"){const T=tOf(note),mm=minOf(note);return `frytkownica beztłuszczowa Xiaomi, tryb ręczny ${Math.min(200,T?T-20:180)}°C${mm?`, ok. ${Math.round(mm[0]*.7)}–${Math.round(mm[1]*.7)} min`:""} (sprawdzaj wcześniej)`}
  if(!isGor())return note;const m=gorModeV(b);if(!m)return note;
  const where=`blacha na ${m.lvl.replace(/poziom$/,"poziomie")}${m.steam?" (woda w głębokiej blasze pod spodem, na 2. poziomie)":""}`;
- let n=note.replace(/, góra–dół bez termoobiegu/,"").replace(/środkowa półka/,where).replace(/, z parą przez [^(]*\(naczynie z wrzątkiem na dnie piekarnika\)( – skórka zostaje cienka i miękka)?/,"").replace(/, z parą na początku/,"");
+ let n=note.replace(/, góra–dół bez termoobiegu/,"").replace(/środkowa półka/,where).replace(/, z parą przez [^(]*\(metalowa blaszka z wrzątkiem na dnie piekarnika\)( – skórka zostaje cienka i miękka)?/,"").replace(/, z parą na początku/,"");
  return `piecz w trybie „${m.name}”, ${n}`}
 function gorCard(b){if(!isGor())return "";let m=gorMode(b);
  // Pieczywo z parą: dwa warianty do wyboru (wspólne dla domu): „para” = głęboka blacha-szuflada z wodą na 2. poziomie, bułki na 3.; „bez” = bez pary, 2. poziom

@@ -22,6 +22,7 @@ Kalkulator ciast bezglutenowych (drożdżowe + bezdrożdżowe): z mąk w spiżar
 ## Nowy przepis — checklista
 - Dane: `BAKES` (drożdżowe, + `CAT_BY_ID`) lub `PASTRY_BAKES` (z `category`); źródło w komentarzu.
 - index.html: `SIMILAR`, pasujące `THEMES`; smażony/gotowany → `FRY`; pieczony → ewent. `GOR_ID`; MUM5 → ewent. `MUM_HAND`/`MUM_LAM`.
+- Ilości farszu, kruszonki i dodatków w krokach pisz jako `⟦250⟧` albo `⟦2|łyżka|łyżki|łyżek⟧` – przeliczą się z ilością ciasta (`scaleMarks`). `unitWeight` ma zgadzać się z wymiarami z kroku (pole × grubość × 1,2 g/cm³); dopisz do `DIM` w tests/logika.js.
 - Od składnika → `anchor` + `unitWeight`.
 - Kroki po pieczeniu (drożdżowe) → `afterBake(ctx)`, bez słów mieszania.
 
@@ -34,6 +35,6 @@ Kalkulator ciast bezglutenowych (drożdżowe + bezdrożdżowe): z mąk w spiżar
 - Po większych zmianach zaktualizuj `docs/SZCZEGOLY.md`.
 
 ## Testy (przed wdrożeniem zmian w przepisach/krokach/urządzeniach)
-`node tests/proporcje.js`, `node tests/wzorce.js`, `node tests/obciazenie.js`, `node tests/synchronizacja.js`, `node tests/minutniki.js`, `node tests/kroki.js` (Playwright), `node tests/pisownia.js` (nspell + dictionary-pl@2). Kod 1 = błąd. Uruchamiają się też same w GitHub Actions (`.github/workflows/testy.yml`).
+`node tests/proporcje.js`, `node tests/logika.js`, `node tests/wzorce.js`, `node tests/obciazenie.js`, `node tests/synchronizacja.js`, `node tests/minutniki.js`, `node tests/kroki.js` (Playwright), `node tests/pisownia.js` (nspell + dictionary-pl@2). Kod 1 = błąd. Uruchamiają się też same w GitHub Actions (`.github/workflows/testy.yml`).
 - `wzorce.js`: 21 przepisów × 3 spiżarnie zapisane w `tests/wzorce.json`. Zmiana zamierzona → `node tests/wzorce.js --update` i commit pliku. `pisownia.js`: słowo poprawne, a nieznane → `tests/slownik.txt`.
 - Zgłoszenia błędów od użytkownika: `GET /api/report` (lista), przycisk „Zgłoszone błędy” pod numerem wersji → „Kopiuj wszystkie”.

@@ -12,7 +12,7 @@
    "Olej rzepakowy: 12 g",
    "Cukier: 8.5 g"
   ],
-  "oven": "220°C, góra–dół bez termoobiegu, środkowa półka, 19–22 min, z parą przez cały czas pieczenia (naczynie z wrzątkiem na dnie piekarnika) – skórka zostaje cienka i miękka",
+  "oven": "220°C, góra–dół bez termoobiegu, środkowa półka, 19–22 min, z parą przez cały czas pieczenia (metalowa blaszka z wrzątkiem na dnie piekarnika) – skórka zostaje cienka i miękka",
   "steps": [],
   "warn": []
  },
@@ -30,7 +30,7 @@
    "Cukier: 8.5 g",
    "Mleko w proszku (odtłuszczone): 11 g"
   ],
-  "oven": "220°C, góra–dół bez termoobiegu, środkowa półka, 19–22 min, z parą przez cały czas pieczenia (naczynie z wrzątkiem na dnie piekarnika) – skórka zostaje cienka i miękka",
+  "oven": "220°C, góra–dół bez termoobiegu, środkowa półka, 19–22 min, z parą przez cały czas pieczenia (metalowa blaszka z wrzątkiem na dnie piekarnika) – skórka zostaje cienka i miękka",
   "steps": [],
   "warn": []
  },
@@ -47,7 +47,7 @@
    "Olej rzepakowy: 11 g",
    "Cukier: 8.5 g"
   ],
-  "oven": "220°C, góra–dół bez termoobiegu, środkowa półka, 19–22 min, z parą przez cały czas pieczenia (naczynie z wrzątkiem na dnie piekarnika) – skórka zostaje cienka i miękka",
+  "oven": "220°C, góra–dół bez termoobiegu, środkowa półka, 19–22 min, z parą przez cały czas pieczenia (metalowa blaszka z wrzątkiem na dnie piekarnika) – skórka zostaje cienka i miękka",
   "steps": [],
   "warn": []
  },
@@ -216,7 +216,7 @@
    "Oliwa / masło: 13 g",
    "Cukier: 6.5 g"
   ],
-  "oven": "220°C, góra–dół bez termoobiegu, środkowa półka, 22–24 min, z parą przez pierwsze 10 min (naczynie z wrzątkiem na dnie piekarnika)",
+  "oven": "220°C, góra–dół bez termoobiegu, środkowa półka, 22–24 min, z parą przez pierwsze 10 min (metalowa blaszka z wrzątkiem na dnie piekarnika)",
   "steps": [],
   "warn": []
  },
@@ -234,7 +234,7 @@
    "Cukier: 6 g",
    "Mleko w proszku (odtłuszczone): 12 g"
   ],
-  "oven": "220°C, góra–dół bez termoobiegu, środkowa półka, 22–24 min, z parą przez pierwsze 10 min (naczynie z wrzątkiem na dnie piekarnika)",
+  "oven": "220°C, góra–dół bez termoobiegu, środkowa półka, 22–24 min, z parą przez pierwsze 10 min (metalowa blaszka z wrzątkiem na dnie piekarnika)",
   "steps": [],
   "warn": []
  },
@@ -251,7 +251,7 @@
    "Oliwa / masło: 12 g",
    "Cukier: 6 g"
   ],
-  "oven": "220°C, góra–dół bez termoobiegu, środkowa półka, 22–24 min, z parą przez pierwsze 10 min (naczynie z wrzątkiem na dnie piekarnika)",
+  "oven": "220°C, góra–dół bez termoobiegu, środkowa półka, 22–24 min, z parą przez pierwsze 10 min (metalowa blaszka z wrzątkiem na dnie piekarnika)",
   "steps": [],
   "warn": []
  },
@@ -372,7 +372,7 @@
    "Masło: 45 g",
    "Cukier: 42 g"
   ],
-  "oven": "",
+  "oven": "175°C, góra–dół bez termoobiegu, środkowa półka, 23–25 min",
   "steps": [],
   "warn": []
  },
@@ -391,7 +391,7 @@
    "Cukier: 41 g",
    "Mleko w proszku (odtłuszczone): 8.5 g"
   ],
-  "oven": "",
+  "oven": "175°C, góra–dół bez termoobiegu, środkowa półka, 23–25 min",
   "steps": [],
   "warn": []
  },
@@ -408,7 +408,7 @@
    "Masło: 46 g",
    "Cukier: 43 g"
   ],
-  "oven": "",
+  "oven": "175°C, góra–dół bez termoobiegu, środkowa półka, 23–25 min",
   "steps": [],
   "warn": []
  },
@@ -530,7 +530,7 @@
    "Drożdże świeże: 13 g",
    "Oliwa / masło: 6 g"
   ],
-  "oven": "240°C, góra–dół bez termoobiegu, środkowa półka, 26–30 min, z parą przez pierwsze 10 min (naczynie z wrzątkiem na dnie piekarnika)",
+  "oven": "240°C, góra–dół bez termoobiegu, środkowa półka, 26–30 min, z parą przez pierwsze 10 min (metalowa blaszka z wrzątkiem na dnie piekarnika)",
   "steps": [],
   "warn": []
  },
@@ -546,7 +546,7 @@
    "Oliwa / masło: 5.5 g",
    "Mleko w proszku (odtłuszczone): 11 g"
   ],
-  "oven": "240°C, góra–dół bez termoobiegu, środkowa półka, 26–30 min, z parą przez pierwsze 10 min (naczynie z wrzątkiem na dnie piekarnika)",
+  "oven": "240°C, góra–dół bez termoobiegu, środkowa półka, 26–30 min, z parą przez pierwsze 10 min (metalowa blaszka z wrzątkiem na dnie piekarnika)",
   "steps": [],
   "warn": []
  },
@@ -562,90 +562,90 @@
    "Drożdże świeże: 12 g",
    "Oliwa / masło: 5.5 g"
   ],
-  "oven": "240°C, góra–dół bez termoobiegu, środkowa półka, 26–30 min, z parą przez pierwsze 10 min (naczynie z wrzątkiem na dnie piekarnika)",
+  "oven": "240°C, góra–dół bez termoobiegu, środkowa półka, 26–30 min, z parą przez pierwsze 10 min (metalowa blaszka z wrzątkiem na dnie piekarnika)",
   "steps": [],
   "warn": []
  },
  "pierogi/schar": {
   "lines": [
-   "Mąki razem: 316 g",
-   "Ryżowa biała: 47 g",
-   "Tapioka: 32 g",
-   "Schär Mix B: 237 g",
-   "Woda gorąca (ok. 90°C): 245 g",
-   "Masło lub olej: 16 g",
-   "Jajka (bez skorupek): 16 g",
-   "Psyllium: 3 g",
-   "Sól: 4 g"
+   "Mąki razem: 273 g",
+   "Ryżowa biała: 41 g",
+   "Tapioka: 27 g",
+   "Schär Mix B: 205 g",
+   "Woda gorąca (ok. 90°C): 213 g",
+   "Masło lub olej: 14 g",
+   "Jajka (bez skorupek): 14 g",
+   "Psyllium: 2.5 g",
+   "Sól: 3.5 g"
   ],
   "oven": "gotowanie 2–3 min od wypłynięcia",
   "steps": [
-   "W misce wymieszaj mąki (316 g), sól i psyllium.",
-   "Zagotuj wodę i odmierz 245 g. Dodaj do niej masło lub olej i od razu wlej do mąki, mieszając łyżką. Gorąca woda parzy skrobię, dzięki temu ciasto jest elastyczne i nie pęka przy lepieniu.",
-   "Gdy ciasto przestygnie tak, że można je dotknąć, dodaj jajko (16 g, ok. 1 jajko) i wyrabiaj ręką 3–4 minuty na gładką kulę. Przykryj miską i zostaw na 10 minut.",
-   "Wałkuj partiami na grubość 1,5–2 mm, podsypując skrobią lub mąką ryżową. Wykrawaj krążki szklanką, nakładaj farsz i mocno sklejaj brzegi. Wyjdzie ok. 30 pierogów.",
+   "W misce wymieszaj mąki (273 g), sól i psyllium.",
+   "Zagotuj wodę i odmierz 213 g. Dodaj do niej masło lub olej i od razu wlej do mąki, mieszając łyżką. Gorąca woda parzy skrobię, dzięki temu ciasto jest elastyczne i nie pęka przy lepieniu.",
+   "Gdy ciasto przestygnie tak, że można je dotknąć, dodaj jajko (14 g – roztrzep 1 jajko i odważ) i wyrabiaj ręką 3–4 minuty na gładką kulę. Przykryj miską i zostaw na 10 minut.",
+   "Wałkuj partiami na grubość 1,5–2 mm, podsypując skrobią lub mąką ryżową. Wykrawaj krążki szklanką (ok. 8 cm), nakładaj farsz i mocno sklejaj brzegi. Wyjdzie ok. 40 pierogów.",
    "Gotuj partiami w dużym garnku osolonej wody na małym wrzeniu. Od wypłynięcia gotuj 2–3 minuty i wyjmuj łyżką cedzakową."
   ],
   "warn": []
  },
  "pierogi/mleko": {
   "lines": [
-   "Mąki razem: 316 g",
-   "Ryżowa biała: 47 g",
-   "Tapioka: 32 g",
-   "Schär Mix B: 237 g",
-   "Woda gorąca (ok. 90°C): 245 g",
-   "Masło lub olej: 16 g",
-   "Jajka (bez skorupek): 16 g",
-   "Psyllium: 3 g",
-   "Sól: 4 g"
+   "Mąki razem: 273 g",
+   "Ryżowa biała: 41 g",
+   "Tapioka: 27 g",
+   "Schär Mix B: 205 g",
+   "Woda gorąca (ok. 90°C): 213 g",
+   "Masło lub olej: 14 g",
+   "Jajka (bez skorupek): 14 g",
+   "Psyllium: 2.5 g",
+   "Sól: 3.5 g"
   ],
   "oven": "gotowanie 2–3 min od wypłynięcia",
   "steps": [
-   "W misce wymieszaj mąki (316 g), sól i psyllium.",
-   "Zagotuj wodę i odmierz 245 g. Dodaj do niej masło lub olej i od razu wlej do mąki, mieszając łyżką. Gorąca woda parzy skrobię, dzięki temu ciasto jest elastyczne i nie pęka przy lepieniu.",
-   "Gdy ciasto przestygnie tak, że można je dotknąć, dodaj jajko (16 g, ok. 1 jajko) i wyrabiaj ręką 3–4 minuty na gładką kulę. Przykryj miską i zostaw na 10 minut.",
-   "Wałkuj partiami na grubość 1,5–2 mm, podsypując skrobią lub mąką ryżową. Wykrawaj krążki szklanką, nakładaj farsz i mocno sklejaj brzegi. Wyjdzie ok. 30 pierogów.",
+   "W misce wymieszaj mąki (273 g), sól i psyllium.",
+   "Zagotuj wodę i odmierz 213 g. Dodaj do niej masło lub olej i od razu wlej do mąki, mieszając łyżką. Gorąca woda parzy skrobię, dzięki temu ciasto jest elastyczne i nie pęka przy lepieniu.",
+   "Gdy ciasto przestygnie tak, że można je dotknąć, dodaj jajko (14 g – roztrzep 1 jajko i odważ) i wyrabiaj ręką 3–4 minuty na gładką kulę. Przykryj miską i zostaw na 10 minut.",
+   "Wałkuj partiami na grubość 1,5–2 mm, podsypując skrobią lub mąką ryżową. Wykrawaj krążki szklanką (ok. 8 cm), nakładaj farsz i mocno sklejaj brzegi. Wyjdzie ok. 40 pierogów.",
    "Gotuj partiami w dużym garnku osolonej wody na małym wrzeniu. Od wypłynięcia gotuj 2–3 minuty i wyjmuj łyżką cedzakową."
   ],
   "warn": []
  },
  "pierogi/naturalne": {
   "lines": [
-   "Mąki razem: 315 g",
-   "Ryżowa biała: 189 g",
-   "Skrobia ziemniaczana: 63 g",
-   "Tapioka: 63 g",
-   "Woda gorąca (ok. 90°C): 245 g",
-   "Masło lub olej: 16 g",
-   "Jajka (bez skorupek): 16 g",
-   "Psyllium: 3 g",
-   "Sól: 5.5 g"
+   "Mąki razem: 274 g",
+   "Ryżowa biała: 164 g",
+   "Skrobia ziemniaczana: 55 g",
+   "Tapioka: 55 g",
+   "Woda gorąca (ok. 90°C): 211 g",
+   "Masło lub olej: 14 g",
+   "Jajka (bez skorupek): 14 g",
+   "Psyllium: 2.5 g",
+   "Sól: 5 g"
   ],
   "oven": "gotowanie 2–3 min od wypłynięcia",
   "steps": [
-   "W misce wymieszaj mąki (315 g), sól i psyllium.",
-   "Zagotuj wodę i odmierz 245 g. Dodaj do niej masło lub olej i od razu wlej do mąki, mieszając łyżką. Gorąca woda parzy skrobię, dzięki temu ciasto jest elastyczne i nie pęka przy lepieniu.",
-   "Gdy ciasto przestygnie tak, że można je dotknąć, dodaj jajko (16 g, ok. 1 jajko) i wyrabiaj ręką 3–4 minuty na gładką kulę. Przykryj miską i zostaw na 10 minut.",
-   "Wałkuj partiami na grubość 1,5–2 mm, podsypując skrobią lub mąką ryżową. Wykrawaj krążki szklanką, nakładaj farsz i mocno sklejaj brzegi. Wyjdzie ok. 30 pierogów.",
+   "W misce wymieszaj mąki (274 g), sól i psyllium.",
+   "Zagotuj wodę i odmierz 211 g. Dodaj do niej masło lub olej i od razu wlej do mąki, mieszając łyżką. Gorąca woda parzy skrobię, dzięki temu ciasto jest elastyczne i nie pęka przy lepieniu.",
+   "Gdy ciasto przestygnie tak, że można je dotknąć, dodaj jajko (14 g – roztrzep 1 jajko i odważ) i wyrabiaj ręką 3–4 minuty na gładką kulę. Przykryj miską i zostaw na 10 minut.",
+   "Wałkuj partiami na grubość 1,5–2 mm, podsypując skrobią lub mąką ryżową. Wykrawaj krążki szklanką (ok. 8 cm), nakładaj farsz i mocno sklejaj brzegi. Wyjdzie ok. 40 pierogów.",
    "Gotuj partiami w dużym garnku osolonej wody na małym wrzeniu. Od wypłynięcia gotuj 2–3 minuty i wyjmuj łyżką cedzakową."
   ],
   "warn": []
  },
  "kopytka/schar": {
   "lines": [
-   "Mąki razem: 177 g",
-   "Ryżowa biała: 35 g",
+   "Mąki razem: 178 g",
+   "Ryżowa biała: 36 g",
    "Skrobia ziemniaczana: 53 g",
    "Schär Mix B: 89 g",
-   "Ugotowane ziemniaki (przeciśnięte, zimne): 548 g",
-   "Jajka (bez skorupek): 64 g",
-   "Sól: 11 g"
+   "Ugotowane ziemniaki (przeciśnięte, zimne): 550 g",
+   "Jajka (bez skorupek): 65 g",
+   "Sól: 7.5 g"
   ],
   "oven": "gotowanie 2–3 min od wypłynięcia",
   "steps": [
-   "Ugotuj ziemniaki w osolonej wodzie, przeciśnij przez praskę jeszcze gorące i całkowicie wystudź. Potrzebujesz 548 g.",
-   "Dodaj jajko (64 g, ok. 1 jajko), sól i mąki (177 g).",
+   "Ugotuj ziemniaki w osolonej wodzie, przeciśnij przez praskę jeszcze gorące i całkowicie wystudź. Potrzebujesz 550 g.",
+   "Dodaj jajko (65 g – roztrzep 2 jajka i odważ), sól i mąki (178 g).",
    "Szybko zagnieć gładkie ciasto. Nie wyrabiaj długo, bo zrobi się klejące.",
    "Formuj wałki grubości ok. 2 cm, lekko je spłaszcz i pokrój ukośnie w romby.",
    "Gotuj partiami w osolonym wrzątku, 2–3 minuty od wypłynięcia."
@@ -654,18 +654,18 @@
  },
  "kopytka/mleko": {
   "lines": [
-   "Mąki razem: 177 g",
-   "Ryżowa biała: 35 g",
+   "Mąki razem: 178 g",
+   "Ryżowa biała: 36 g",
    "Skrobia ziemniaczana: 53 g",
    "Schär Mix B: 89 g",
-   "Ugotowane ziemniaki (przeciśnięte, zimne): 548 g",
-   "Jajka (bez skorupek): 64 g",
-   "Sól: 11 g"
+   "Ugotowane ziemniaki (przeciśnięte, zimne): 550 g",
+   "Jajka (bez skorupek): 65 g",
+   "Sól: 7.5 g"
   ],
   "oven": "gotowanie 2–3 min od wypłynięcia",
   "steps": [
-   "Ugotuj ziemniaki w osolonej wodzie, przeciśnij przez praskę jeszcze gorące i całkowicie wystudź. Potrzebujesz 548 g.",
-   "Dodaj jajko (64 g, ok. 1 jajko), sól i mąki (177 g).",
+   "Ugotuj ziemniaki w osolonej wodzie, przeciśnij przez praskę jeszcze gorące i całkowicie wystudź. Potrzebujesz 550 g.",
+   "Dodaj jajko (65 g – roztrzep 2 jajka i odważ), sól i mąki (178 g).",
    "Szybko zagnieć gładkie ciasto. Nie wyrabiaj długo, bo zrobi się klejące.",
    "Formuj wałki grubości ok. 2 cm, lekko je spłaszcz i pokrój ukośnie w romby.",
    "Gotuj partiami w osolonym wrzątku, 2–3 minuty od wypłynięcia."
@@ -678,14 +678,14 @@
    "Ryżowa biała: 80 g",
    "Skrobia ziemniaczana: 80 g",
    "Tapioka: 18 g",
-   "Ugotowane ziemniaki (przeciśnięte, zimne): 546 g",
-   "Jajka (bez skorupek): 64 g",
-   "Sól: 12 g"
+   "Ugotowane ziemniaki (przeciśnięte, zimne): 549 g",
+   "Jajka (bez skorupek): 65 g",
+   "Sól: 8 g"
   ],
   "oven": "gotowanie 2–3 min od wypłynięcia",
   "steps": [
-   "Ugotuj ziemniaki w osolonej wodzie, przeciśnij przez praskę jeszcze gorące i całkowicie wystudź. Potrzebujesz 546 g.",
-   "Dodaj jajko (64 g, ok. 1 jajko), sól i mąki (178 g).",
+   "Ugotuj ziemniaki w osolonej wodzie, przeciśnij przez praskę jeszcze gorące i całkowicie wystudź. Potrzebujesz 549 g.",
+   "Dodaj jajko (65 g – roztrzep 2 jajka i odważ), sól i mąki (178 g).",
    "Szybko zagnieć gładkie ciasto. Nie wyrabiaj długo, bo zrobi się klejące.",
    "Formuj wałki grubości ok. 2 cm, lekko je spłaszcz i pokrój ukośnie w romby.",
    "Gotuj partiami w osolonym wrzątku, 2–3 minuty od wypłynięcia."
@@ -964,7 +964,7 @@
   "oven": "180°C, 15 min spód + 45–50 min z jabłkami",
   "steps": [
    "Wymieszaj mąki (441 g), cukier i proszek. Dodaj zimne masło (221 g) i posiekaj na kruszonkę.",
-   "Dodaj jajka (79 g, ok. 2 jajka) i śmietanę, szybko zagnieć. Odłóż 1/3 ciasta do zamrażarki na 30 minut.",
+   "Dodaj jajka (79 g – roztrzep 2 jajka i odważ) i śmietanę, szybko zagnieć. Odłóż 1/3 ciasta do zamrażarki na 30 minut.",
    "Większą część rozłóż na blasze 24 × 30 cm wyłożonej papierem i podpiecz w 180°C 15 minut.",
    "Wyłóż odsączone prażone jabłka z cynamonem (ok. 1,5–2 kg jabłek).",
    "Zamrożone ciasto zetrzyj na tarce na wierzch.",
@@ -987,7 +987,7 @@
   "oven": "180°C, 15 min spód + 45–50 min z jabłkami",
   "steps": [
    "Wymieszaj mąki (428 g), cukier i proszek. Dodaj zimne masło (215 g) i posiekaj na kruszonkę.",
-   "Dodaj jajka (77 g, ok. 2 jajka) i śmietanę, szybko zagnieć. Odłóż 1/3 ciasta do zamrażarki na 30 minut.",
+   "Dodaj jajka (77 g – roztrzep 2 jajka i odważ) i śmietanę, szybko zagnieć. Odłóż 1/3 ciasta do zamrażarki na 30 minut.",
    "Większą część rozłóż na blasze 24 × 30 cm wyłożonej papierem i podpiecz w 180°C 15 minut.",
    "Wyłóż odsączone prażone jabłka z cynamonem (ok. 1,5–2 kg jabłek).",
    "Zamrożone ciasto zetrzyj na tarce na wierzch.",
@@ -1009,7 +1009,7 @@
   "oven": "180°C, 15 min spód + 45–50 min z jabłkami",
   "steps": [
    "Wymieszaj mąki (441 g), cukier i proszek. Dodaj zimne masło (221 g) i posiekaj na kruszonkę.",
-   "Dodaj jajka (79 g, ok. 2 jajka) i śmietanę, szybko zagnieć. Odłóż 1/3 ciasta do zamrażarki na 30 minut.",
+   "Dodaj jajka (79 g – roztrzep 2 jajka i odważ) i śmietanę, szybko zagnieć. Odłóż 1/3 ciasta do zamrażarki na 30 minut.",
    "Większą część rozłóż na blasze 24 × 30 cm wyłożonej papierem i podpiecz w 180°C 15 minut.",
    "Wyłóż odsączone prażone jabłka z cynamonem (ok. 1,5–2 kg jabłek).",
    "Zamrożone ciasto zetrzyj na tarce na wierzch.",
@@ -1085,72 +1085,72 @@
  },
  "uszka/schar": {
   "lines": [
-   "Mąki razem: 294 g",
-   "Ryżowa biała: 44 g",
-   "Tapioka: 29 g",
-   "Schär Mix B: 221 g",
-   "Woda gorąca (ok. 90°C): 230 g",
-   "Masło lub olej: 15 g",
-   "Jajka (bez skorupek): 15 g",
-   "Psyllium: 3 g",
-   "Sól: 3.5 g"
+   "Mąki razem: 189 g",
+   "Ryżowa biała: 28 g",
+   "Tapioka: 19 g",
+   "Schär Mix B: 142 g",
+   "Woda gorąca (ok. 90°C): 148 g",
+   "Masło lub olej: 9.5 g",
+   "Jajka (bez skorupek): 9.5 g",
+   "Psyllium: 2 g",
+   "Sól: 2.5 g"
   ],
   "oven": "gotowanie 2 min od wypłynięcia",
   "steps": [
-   "Najpierw farsz (grzyby muszą się namoczyć): 30 g suszonych grzybów zalej szklanką wrzątku i odstaw na 1 godzinę.",
+   "Najpierw farsz (grzyby muszą się namoczyć): 30 g suszonych grzybów zalej 1 szklanką wrzątku i odstaw na 1 godzinę.",
    "Ugotuj grzyby w tej samej wodzie przez 20 minut. Odcedź i posiekaj drobno. Wymieszaj z 1 cebulą zeszkloną na łyżce oleju, dopraw solą i pieprzem. Możesz dodać 100 g kapusty kiszonej. Wystudź.",
-   "W misce wymieszaj mąki (294 g), sól i psyllium.",
-   "Wlej gorącą wodę (230 g) z tłuszczem, wymieszaj łyżką, a gdy przestygnie, dodaj jajko i zagnieć gładkie ciasto. Przykryj i odstaw na 15 minut.",
+   "W misce wymieszaj mąki (189 g), sól i psyllium.",
+   "Wlej gorącą wodę (148 g) z tłuszczem, wymieszaj łyżką, a gdy przestygnie, dodaj jajko (9,5 g – roztrzep 1 jajko i odważ) i zagnieć gładkie ciasto. Przykryj i odstaw na 15 minut.",
    "Rozwałkuj cienko (ok. 1,5 mm) porcjami, resztę trzymaj pod miską. Wykrawaj kwadraty 4 × 4 cm.",
-   "Na każdy kwadrat nałóż odrobinę farszu, złóż w trójkąt, zlep i połącz rogi. Wyjdzie ok. 70 uszek.",
+   "Na każdy kwadrat nałóż odrobinę farszu, złóż w trójkąt, zlep i połącz rogi. Wyjdzie ok. 120 uszek.",
    "Gotuj partiami we wrzątku z solą, 2 minuty od wypłynięcia. Wyjmuj łyżką cedzakową."
   ],
   "warn": []
  },
  "uszka/mleko": {
   "lines": [
-   "Mąki razem: 294 g",
-   "Ryżowa biała: 44 g",
-   "Tapioka: 29 g",
-   "Schär Mix B: 221 g",
-   "Woda gorąca (ok. 90°C): 230 g",
-   "Masło lub olej: 15 g",
-   "Jajka (bez skorupek): 15 g",
-   "Psyllium: 3 g",
-   "Sól: 3.5 g"
+   "Mąki razem: 189 g",
+   "Ryżowa biała: 28 g",
+   "Tapioka: 19 g",
+   "Schär Mix B: 142 g",
+   "Woda gorąca (ok. 90°C): 148 g",
+   "Masło lub olej: 9.5 g",
+   "Jajka (bez skorupek): 9.5 g",
+   "Psyllium: 2 g",
+   "Sól: 2.5 g"
   ],
   "oven": "gotowanie 2 min od wypłynięcia",
   "steps": [
-   "Najpierw farsz (grzyby muszą się namoczyć): 30 g suszonych grzybów zalej szklanką wrzątku i odstaw na 1 godzinę.",
+   "Najpierw farsz (grzyby muszą się namoczyć): 30 g suszonych grzybów zalej 1 szklanką wrzątku i odstaw na 1 godzinę.",
    "Ugotuj grzyby w tej samej wodzie przez 20 minut. Odcedź i posiekaj drobno. Wymieszaj z 1 cebulą zeszkloną na łyżce oleju, dopraw solą i pieprzem. Możesz dodać 100 g kapusty kiszonej. Wystudź.",
-   "W misce wymieszaj mąki (294 g), sól i psyllium.",
-   "Wlej gorącą wodę (230 g) z tłuszczem, wymieszaj łyżką, a gdy przestygnie, dodaj jajko i zagnieć gładkie ciasto. Przykryj i odstaw na 15 minut.",
+   "W misce wymieszaj mąki (189 g), sól i psyllium.",
+   "Wlej gorącą wodę (148 g) z tłuszczem, wymieszaj łyżką, a gdy przestygnie, dodaj jajko (9,5 g – roztrzep 1 jajko i odważ) i zagnieć gładkie ciasto. Przykryj i odstaw na 15 minut.",
    "Rozwałkuj cienko (ok. 1,5 mm) porcjami, resztę trzymaj pod miską. Wykrawaj kwadraty 4 × 4 cm.",
-   "Na każdy kwadrat nałóż odrobinę farszu, złóż w trójkąt, zlep i połącz rogi. Wyjdzie ok. 70 uszek.",
+   "Na każdy kwadrat nałóż odrobinę farszu, złóż w trójkąt, zlep i połącz rogi. Wyjdzie ok. 120 uszek.",
    "Gotuj partiami we wrzątku z solą, 2 minuty od wypłynięcia. Wyjmuj łyżką cedzakową."
   ],
   "warn": []
  },
  "uszka/naturalne": {
   "lines": [
-   "Mąki razem: 294 g",
-   "Ryżowa biała: 176 g",
-   "Skrobia ziemniaczana: 59 g",
-   "Tapioka: 59 g",
-   "Woda gorąca (ok. 90°C): 228 g",
-   "Masło lub olej: 15 g",
-   "Jajka (bez skorupek): 15 g",
-   "Psyllium: 3 g",
-   "Sól: 5.5 g"
+   "Mąki razem: 189 g",
+   "Ryżowa biała: 113 g",
+   "Skrobia ziemniaczana: 38 g",
+   "Tapioka: 38 g",
+   "Woda gorąca (ok. 90°C): 147 g",
+   "Masło lub olej: 9.5 g",
+   "Jajka (bez skorupek): 9.5 g",
+   "Psyllium: 2 g",
+   "Sól: 3.5 g"
   ],
   "oven": "gotowanie 2 min od wypłynięcia",
   "steps": [
-   "Najpierw farsz (grzyby muszą się namoczyć): 30 g suszonych grzybów zalej szklanką wrzątku i odstaw na 1 godzinę.",
+   "Najpierw farsz (grzyby muszą się namoczyć): 30 g suszonych grzybów zalej 1 szklanką wrzątku i odstaw na 1 godzinę.",
    "Ugotuj grzyby w tej samej wodzie przez 20 minut. Odcedź i posiekaj drobno. Wymieszaj z 1 cebulą zeszkloną na łyżce oleju, dopraw solą i pieprzem. Możesz dodać 100 g kapusty kiszonej. Wystudź.",
-   "W misce wymieszaj mąki (294 g), sól i psyllium.",
-   "Wlej gorącą wodę (228 g) z tłuszczem, wymieszaj łyżką, a gdy przestygnie, dodaj jajko i zagnieć gładkie ciasto. Przykryj i odstaw na 15 minut.",
+   "W misce wymieszaj mąki (189 g), sól i psyllium.",
+   "Wlej gorącą wodę (147 g) z tłuszczem, wymieszaj łyżką, a gdy przestygnie, dodaj jajko (9,5 g – roztrzep 1 jajko i odważ) i zagnieć gładkie ciasto. Przykryj i odstaw na 15 minut.",
    "Rozwałkuj cienko (ok. 1,5 mm) porcjami, resztę trzymaj pod miską. Wykrawaj kwadraty 4 × 4 cm.",
-   "Na każdy kwadrat nałóż odrobinę farszu, złóż w trójkąt, zlep i połącz rogi. Wyjdzie ok. 70 uszek.",
+   "Na każdy kwadrat nałóż odrobinę farszu, złóż w trójkąt, zlep i połącz rogi. Wyjdzie ok. 120 uszek.",
    "Gotuj partiami we wrzątku z solą, 2 minuty od wypłynięcia. Wyjmuj łyżką cedzakową."
   ],
   "warn": []
@@ -1168,7 +1168,7 @@
   "steps": [
    "Ugotuj część ziemniaków, przeciśnij przez praskę i wystudź. Potrzebujesz 240 g.",
    "Surowe ziemniaki zetrzyj na najdrobniejszych oczkach i mocno odciśnij w gazie lub ściereczce. Potrzebujesz 448 g. Odciśnięty sok zostaw na 5 minut, wylej wodę, a białą skrobię z dna dodaj do ciasta.",
-   "Połącz oba rodzaje ziemniaków, skrobię (80 g), jajko (24 g, ok. 1 jajko) i sól. Wyrób gładkie ciasto.",
+   "Połącz oba rodzaje ziemniaków, skrobię (80 g), jajko (24 g – roztrzep 1 jajko i odważ) i sól. Wyrób gładkie ciasto.",
    "Mokrymi dłońmi formuj kulki wielkości śliwki. W wersji z mięsem spłaszcz kulkę, nałóż łyżeczkę mięsnego farszu i zlep. Wyjdzie ok. 15 pyz.",
    "Wkładaj do osolonego wrzątku, delikatnie zamieszaj, żeby nie przywarły. Gotuj na małym ogniu 15–20 minut od wypłynięcia. Podawaj ze skwarkami lub sosem."
   ],
@@ -1187,7 +1187,7 @@
   "steps": [
    "Ugotuj część ziemniaków, przeciśnij przez praskę i wystudź. Potrzebujesz 240 g.",
    "Surowe ziemniaki zetrzyj na najdrobniejszych oczkach i mocno odciśnij w gazie lub ściereczce. Potrzebujesz 448 g. Odciśnięty sok zostaw na 5 minut, wylej wodę, a białą skrobię z dna dodaj do ciasta.",
-   "Połącz oba rodzaje ziemniaków, skrobię (80 g), jajko (24 g, ok. 1 jajko) i sól. Wyrób gładkie ciasto.",
+   "Połącz oba rodzaje ziemniaków, skrobię (80 g), jajko (24 g – roztrzep 1 jajko i odważ) i sól. Wyrób gładkie ciasto.",
    "Mokrymi dłońmi formuj kulki wielkości śliwki. W wersji z mięsem spłaszcz kulkę, nałóż łyżeczkę mięsnego farszu i zlep. Wyjdzie ok. 15 pyz.",
    "Wkładaj do osolonego wrzątku, delikatnie zamieszaj, żeby nie przywarły. Gotuj na małym ogniu 15–20 minut od wypłynięcia. Podawaj ze skwarkami lub sosem."
   ],
@@ -1206,7 +1206,7 @@
   "steps": [
    "Ugotuj część ziemniaków, przeciśnij przez praskę i wystudź. Potrzebujesz 240 g.",
    "Surowe ziemniaki zetrzyj na najdrobniejszych oczkach i mocno odciśnij w gazie lub ściereczce. Potrzebujesz 448 g. Odciśnięty sok zostaw na 5 minut, wylej wodę, a białą skrobię z dna dodaj do ciasta.",
-   "Połącz oba rodzaje ziemniaków, skrobię (80 g), jajko (24 g, ok. 1 jajko) i sól. Wyrób gładkie ciasto.",
+   "Połącz oba rodzaje ziemniaków, skrobię (80 g), jajko (24 g – roztrzep 1 jajko i odważ) i sól. Wyrób gładkie ciasto.",
    "Mokrymi dłońmi formuj kulki wielkości śliwki. W wersji z mięsem spłaszcz kulkę, nałóż łyżeczkę mięsnego farszu i zlep. Wyjdzie ok. 15 pyz.",
    "Wkładaj do osolonego wrzątku, delikatnie zamieszaj, żeby nie przywarły. Gotuj na małym ogniu 15–20 minut od wypłynięcia. Podawaj ze skwarkami lub sosem."
   ],
