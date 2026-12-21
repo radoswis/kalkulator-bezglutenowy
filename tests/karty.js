@@ -1,0 +1,34 @@
+// Karty z przepisami i „Przygotuj wcześniej” w przeglądarce: node tests/karty.js  (Playwright; kod 1 = błąd)
+const http=require("http"),fs=require("fs"),path=require("path"),assert=require("assert");const {chromium}=require("playwright");const ROOT=path.join(__dirname,"..");
+const T={".html":"text/html",".js":"text/javascript"};
+const srv=http.createServer((q,r)=>{let p=q.url.split("?")[0];if(p==="/")p="/index.html";const f=path.join(ROOT,path.normalize(p));if(p.startsWith("/api/")||!f.startsWith(ROOT)||!fs.existsSync(f)){r.writeHead(404);return r.end("{}")}r.writeHead(200,{"content-type":T[path.extname(f)]||"application/octet-stream"});fs.createReadStream(f).pipe(r)});
+(async()=>{let code=1,b;await new Promise(r=>srv.listen(0,r));
+ try{try{b=await chromium.launch()}catch(e){b=await chromium.launch({executablePath:["/opt/pw-browsers/chromium","/usr/bin/google-chrome","/usr/bin/chromium"].find(x=>fs.existsSync(x))})}
+  const ctx=await b.newContext({viewport:{width:393,height:851},hasTouch:true,serviceWorkers:"block"}),g=await ctx.newPage(),errs=[];g.on("pageerror",e=>errs.push(e.message));g.on("dialog",d=>d.accept());
+  const url=`http://localhost:${srv.address().port}/`,shot=async n=>{if(process.env.SHOTS)await g.screenshot({path:path.join(process.env.SHOTS,n+".png")})};
+  const txt=()=>g.textContent("#cookText"),num=()=>g.textContent("#cookNum"),vis=s=>({click:async()=>{const c=await g.isVisible("#cook");await g.locator((c?"#cook ":".wrap ")+s).first().click({timeout:4000})}});
+  const pick=id=>g.evaluate(i=>{pickBake(i);go("recipe")},id);
+  await g.goto(url);await g.waitForTimeout(600);await shot("0-start");
+  await pick("cynamonki");await g.waitForTimeout(50);assert(/nadzienie/.test(await g.textContent(".prepnote")),"brak ramki „Przygotuj wcześniej”");await shot("1-przepis");
+  await g.click("[data-cook]");assert(/^Przygotuj wcześniej/.test(await txt()));assert(/50 g bardzo miękkiego masła/.test(await txt()));assert.equal(await g.locator("#cookTimerBtns [data-timer]").count(),0);await shot("2-przygotuj");
+  for(let i=0;i<3;i++)await g.click("[data-cooknext]");const a=await num(),at=await txt();
+  await g.locator("#cookTimerBtns [data-timer]").first().click();
+  // druga karta
+  await vis("[data-tabadd]").click();assert(await g.isVisible("#vStart"),"nowa karta nie otwiera startu");assert(!(await g.isVisible("#cook")));
+  await pick("paczki");await g.evaluate(()=>{setDev("fry");calc()});await g.click("[data-cook]");
+  while(!(await g.locator("[data-frystart]").count()))await g.click("[data-cooknext]");await g.click("[data-frystart]");const c=await num();await shot("3-druga-karta");
+  assert(/krok 4 z/.test(await g.textContent("#cook [data-rtabs]")),"numer kroku na karcie w tle");await g.click("[data-cookclose]");await shot("3b-przepis-karty");await g.click("[data-cook]");while(!(await g.locator("[data-frystart]").count()))await g.click("[data-cooknext]");
+  // powrót: krok, urządzenie, minutnik i licznik w tle
+  await vis('[data-tab="0"]').click();assert.equal(await num(),a);assert.equal(await txt(),at);assert.equal(await g.evaluate(()=>curDev),"uni");
+  assert(/Cynamonki/.test(await g.textContent("#cookTimers"))&&/Pączki/.test(await g.textContent("#cookTimers")),"minutniki obu przepisów");assert.equal(await g.evaluate(()=>pushList().length),2);await shot("4-powrot");
+  await g.click('#cookTimers [data-frytab] [data-fry="pause"]');assert.equal(await g.evaluate(()=>!fry&&tabs[1].s.fry.left>0),true,"pauza licznika z drugiej karty");
+  // przeładowanie strony
+  await g.waitForTimeout(700);await g.reload();await g.waitForTimeout(700);assert.equal(await num(),a);assert.equal(await g.locator("#cook [data-tab]").count(),2);
+  await vis('[data-tab="1"]').click();assert.equal(await num(),c);assert.equal(await g.evaluate(()=>curDev),"fry");assert(await g.evaluate(()=>fry&&fry.left>0),"licznik po przeładowaniu");
+  // zamknięcie bieżącej karty
+  await vis('[data-tabx="1"]').click();assert.equal(await g.locator("#cook [data-tab]").count(),0);assert.equal(await num(),a);assert.equal(await g.evaluate(()=>tabs.length+"|"+$("bake").value),"1|cynamonki");
+  await vis("[data-tabadd]").click();await vis('[data-tabx="0"]').click();assert.equal(await g.evaluate(()=>tabs.length),1,"zamknięcie karty w tle");
+  // każdy przepis × urządzenie: lista bez błędów
+  const bad=await g.evaluate(()=>{const o=[];for(const d of DEV_ORDER){setDev(d);for(const x of BAKES){$("bake").value=x.id;setDefaults();calc();const t=stepsOf(cur)[0];if(/⟦|undefined|NaN/.test(t))o.push(d+"/"+x.id);if(d==="uni"&&!/^Przygotuj/.test(t))o.push("pusto "+x.id)}}return o});
+  console.log(`Karty: OK, przepisy bez listy lub z błędem: ${bad.length} ${bad.slice(0,30).join(", ")}`);assert(!bad.some(x=>!x.startsWith("pusto")));assert.deepEqual(errs,[]);code=0}
+ catch(e){console.error("Karty: BŁĄD",e.message)}finally{if(b)await b.close();srv.close();process.exit(code)}})();

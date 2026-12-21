@@ -68,6 +68,17 @@ details .inner{display:grid;gap:10px;margin-top:12px}
 .nutr th:first-child{text-align:left}
 .cookbtn{justify-self:start}
 .cook{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;gap:14px;padding-block:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:auto}
+.rtabs{display:flex;gap:6px;overflow-x:auto;align-items:stretch;scrollbar-width:none;min-height:44px;flex:none}
+.wrap .rtabs{margin-bottom:10px}.wrap .rtabs.onrec{margin-bottom:34px}.rtabs[hidden]{display:none!important}
+.rtab{display:flex;align-items:stretch;border:1px solid var(--line);border-bottom:3px solid var(--line);border-radius:12px 12px 4px 4px;background:var(--surface);flex:0 1 auto;min-width:0}
+.rtab.on{background:var(--accent-soft);border-color:var(--accent)}
+.rtsel{font:inherit;font-size:.95rem;font-weight:600;color:var(--fg);background:none;border:0;padding:6px 4px 6px 12px;min-height:44px;text-align:left;cursor:pointer;white-space:nowrap;display:flex;flex-direction:column;justify-content:center}
+.rtsel small{font-weight:400;font-size:.8rem;color:var(--muted)}
+.rtx{font:inherit;font-size:1.25rem;line-height:1;color:var(--muted);background:none;border:0;min-width:40px;cursor:pointer}
+.rtadd{font:inherit;font-size:.92rem;font-weight:600;color:var(--accent);background:none;border:1px dashed var(--accent);border-radius:12px;padding:6px 14px;min-height:44px;cursor:pointer;white-space:nowrap;flex:none}
+.rtadd.one{font-size:1.3rem;min-width:44px;padding:0}
+#cookText.prep{white-space:pre-line;font-size:1.12rem;line-height:1.45}
+.prepnote ul{margin:2px 0 8px;padding-left:1.2em}.prepnote .prept{color:var(--muted);margin-top:4px}
 .cookbar{display:flex;align-items:center;gap:10px;justify-content:space-between}
 .cookbar b{font-family:var(--display);font-size:1.1rem;text-align:center;min-width:0}
 .cookstep{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;max-width:760px;margin:0 auto;width:100%}
@@ -372,6 +383,7 @@ li.mumli{color:var(--accent)}
 
 <div class="wrap">
 <main>
+<div class="rtabs" data-rtabs role="group" aria-label="Otwarte przepisy"></div>
 <div class="view" id="vStart">
 <header class="top">
 <div class="brand"><span class="brandmark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FBF7F1" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M12 7c-2-2-5-2-5-2s0 3 2 5M12 7c2-2 5-2 5-2s0 3-2 5M12 12c-2-2-5-2-5-2s0 3 2 5M12 12c2-2 5-2 5-2s0 3-2 5"/><path d="M4 20L20 4" stroke="#E8A33D"/></svg></span><span>Bez glutenu</span></div>
@@ -470,6 +482,7 @@ li.mumli{color:var(--accent)}
 </div></div>
 
 <div id="cook" class="cook" hidden role="dialog" aria-modal="true" aria-labelledby="cookTitle">
+ <div class="rtabs" data-rtabs role="group" aria-label="Otwarte przepisy"></div>
  <div class="cookbar"><button type="button" class="btn ghost" data-cookclose="1">Zamknij</button><b id="cookTitle"></b><button type="button" class="btn ghost" data-cooking="1">Składniki</button></div>
  <div id="cookTimers" class="cooktimers"></div>
  <div id="cookIng" class="cooking" hidden></div>
@@ -488,6 +501,7 @@ li.mumli{color:var(--accent)}
 <script src="pastry.js"></script>
 <script src="nutrition.js"></script>
 <script src="sync.js"></script>
+<script src="prep.js"></script>
 <script>
 const {INGREDIENT_MATRIX:ING,RHEOLOGY_CLASSES:CLS,ALL_BAKES,CATEGORIES,calculateRecipe,suggestIdealBlend}=GFEngine;
 const BAKES=ALL_BAKES,defaultDough=b=>b.unitWeight*b.defaultCount;
@@ -574,7 +588,7 @@ function showSuggest(q){const n=norm(q||""),box=$("bakeSuggest");
  box.innerHTML=l.length?first.map(opt).join("")+(other.length?`<div class="sep">Zawiera „${q}” w nazwie</div>`+other.map(opt).join(""):""):`<div class="none">Brak przepisów na „${q}”</div>`;
  box.hidden=false;$("bakeSearch").setAttribute("aria-expanded","true")}
 function pickBake(id){$("bake").value=id;lastBake=id;$("bakeSearch").value="";renderBakeList("");$("bake").value=id;
- $("bakeSuggest").hidden=true;$("bakeSearch").setAttribute("aria-expanded","false");src="ideal";setDefaults();calc()}
+ $("bakeSuggest").hidden=true;$("bakeSearch").setAttribute("aria-expanded","false");src="ideal";ci=0;setDefaults();calc()}
 function renderBakeList(q){const n=norm(q||""),cur=$("bake").value||lastBake;
  const hit=b=>matches(b,n);
  $("bake").innerHTML=CATEGORIES.map(c=>{const l=BAKES.filter(b=>b.category===c&&hit(b));return l.length?`<optgroup label="${c}">`+l.map(b=>`<option value="${b.id}">${b.name}</option>`).join("")+"</optgroup>":""}).join("");
@@ -620,7 +634,7 @@ const pcsOf=(b,D)=>mode==="pcs"&&!b.anchor?Math.max(1,+$("count").value||1):Math
 function setMode(m){mode=m;$("mPcs").setAttribute("aria-pressed",m==="pcs");$("mGr").setAttribute("aria-pressed",m==="gr");$("lblCount").hidden=$("lblPortion").hidden=m!=="pcs";$("lblGrams").hidden=m==="pcs";calc()}
 $("mPcs").onclick=()=>setMode("pcs");$("mGr").onclick=()=>setMode("gr");
 let src="ideal"; // "ideal" = podgląd na najlepszym zestawie mąk, "pantry" = z mojej spiżarni
-$("bake").onchange=()=>{lastBake=$("bake").value;src="ideal";setDefaults();calc()};
+$("bake").onchange=()=>{ci=0;lastBake=$("bake").value;src="ideal";setDefaults();calc()};
 ["count","portion","grams"].forEach(i=>$(i).oninput=calc);
 
 // Podobieństwo do wersji pszennej (smak, konsystencja, odczucie w ustach) – SZACUNEK eksperta z 13.11.2026,
@@ -651,7 +665,7 @@ function simHtml(id,fam){const v=SIMILAR[id];if(!v)return"";const [p,n]=v;
  const lvl=p>=90?"prawie jak pszenne":p>=80?"bardzo podobne":p>=70?"podobne, z różnicami":"wyraźnie inne";
  return `<div>Podobieństwo do pszennego: <b>${p}%</b> – ${lvl}${n?`. ${n[0].toUpperCase()+n.slice(1)}.`:""}</div><div class="simbar"><i style="width:${p}%"></i></div>`+
   (fam==="yeast"?`<div>Najlepsze w dniu pieczenia; następnego dnia odśwież w piekarniku (bezglutenowe szybciej czerstwieje).</div>`:"")}
-function calc(){syncTex();
+function calc(){syncTex();setTimeout(renderTabs,0);
  const bakeId=$("bake").value,b=BAKES.find(x=>x.id===bakeId);qtyLabels(b);
  const cb=calFor(b.id);const mk=sel.has("milkpow")&&GFEngine.milkDose?GFEngine.milkDose(b,cb):0;const op=GFEngine.ovenPlan&&b.family==="yeast"?GFEngine.ovenPlan(b,mk?Object.assign({},cb,{milkSugar:mk*0.5}):cb,mode==="pcs"?+$("portion").value||0:(g=>g/Math.max(1,Math.round(g/b.unitWeight)))(+$("grams").value||0)):null;if(op){b.bakeNote=gorNote(op.note,b);if(b.doneness)b.doneness=op.doneness}
  $("simInfo").innerHTML=simHtml(b.id,b.family);
@@ -724,7 +738,7 @@ function calc(){syncTex();
  if(loaf)steps.push((pour||b.id==="babka"?"Wyjmij z formy i studź na kratce ":"Przełóż na kratkę (z formy najpierw wyjmij) i studź ")+"co najmniej 2 godziny przed krojeniem. Miąższ bezglutenowy ścina się dopiero podczas studzenia; pokrojony na ciepło będzie kleisty.");
  if(b.afterBake)steps.push(...[].concat(b.afterBake({pcs,pw,dev:(()=>{try{return curDev}catch(e){return "uni"}})()})));
  {const k=D/defaultDough(b);steps.forEach((x,i)=>{steps[i]=GFEngine.scaleMarks(x,k)})}
- cur={id:b.id,title:b.name,steps,lines:r.lines,pcs};
+ cur={id:b.id,title:b.name,steps,lines:r.lines,pcs,k:D/defaultDough(b)};
  const tip=pour?"":two?`<div class="note">Wybrałeś dwa wyrastania: przy cieście z samych mąk i większej ilości psyllium ciasto zniesie odgazowanie. Jeśli po uformowaniu słabo rośnie, wróć do jednego wyrastania.</div>`:`<div class="note">Ciasto bezglutenowe rośnie tylko raz. Jeśli wyrośnie w misce, a potem je ugnieciesz, już się nie podniesie, dlatego formujemy od razu.</div>`;
  $("out").innerHTML=`<h3>${b.name}</h3>
  <div class="hyd"><div><b>${water} g</b><span>wody wlej</span></div><div><b>${fmt(r.total)} g</b><span>ciasta wyjdzie</span></div></div>
@@ -737,7 +751,7 @@ function calc(){syncTex();
  <div class="note"><b>Dlaczego te mąki?</b> ${whyTxt()}${r.unused.length?` Tym razem nie są potrzebne: ${r.unused.map(f=>f.name.toLowerCase()).join(", ")}.`:""}</div>
  ${idealHtml(b.id)}
  <button type="button" class="btn cookbtn" data-cook="1">Gotuj krok po kroku (z minutnikami)</button>
- <div class="note"><b>Jak zrobić:</b><ol class="steps">${steps.map(x=>`<li>${x}</li>`).join("")}</ol></div>${tip}${fbHtml(b)}
+ ${prepHtml()}<div class="note"><b>Jak zrobić:</b><ol class="steps">${steps.map(x=>`<li>${x}</li>`).join("")}</ol></div>${tip}${fbHtml(b)}
  <details class="tech"><summary>Szczegóły techniczne</summary><div class="note">Hydratacja efektywna ${h.effective.toFixed(1)}% (baza klasy ${h.base.toFixed(1)}% ${sg(h.deltaWAC)} chłonność mieszanki, WAC ${p.wacMix.toFixed(2)}${h.deltaFat?`, ${sg(h.deltaFat)} tłuszcz`:""}${h.deltaSugar?`, ${sg(h.deltaSugar)} cukier`:""}). Profil mieszanki: białko ${p.protein.toFixed(1)}% (cel ${t.protein.join("–")}%), frakcja skrobiowa ${p.starch.toFixed(0)}% (cel ${t.starch.join("–")}%), błonnik ${p.fiber.toFixed(1)}% (cel ${t.fiber.join("–")}%). Klasa: ${CLS[b.rheologyClass].label}. Procenty w tabeli liczone od masy mąk.</div></details>`;
  $("out").querySelector("h3").insertAdjacentHTML("afterend",srcBar());
 }
@@ -873,7 +887,7 @@ function renderPastry(r,b,D){
  // przepis z wersjami na urządzenia (np. nuggetsy): od b.devFrom kroki dla wybranego urządzenia
  {const k=(()=>{try{return curDev==="gorenje"?"oven":curDev}catch(e){return "uni"}})(),alt=b.devSteps&&b.devSteps(k);if(alt)r=Object.assign({},r,{steps:[...r.steps.slice(0,b.devFrom),...alt]})}
  r=Object.assign({},r,{steps:withMilk(withPreheat(r.steps),r)});
- cur={id:b.id,title:b.name,steps:r.steps,lines:r.lines,pcs:pcsOf(b,D)};
+ cur={id:b.id,title:b.name,steps:r.steps,lines:r.lines,pcs:pcsOf(b,D),k:D/defaultDough(b)};
  const p=r.profile,t=p.target;
  const rows=r.lines.map(l=>`<tr data-ing="${l.label}"${l.sub?' class="sub"':""}><td>${l.label}</td><td class="p">${l.pct.toFixed(1)}%</td><td class="g">${fmt(l.grams)} g</td></tr>`).join("");
  const flour=r.lines.find(l=>l.key==="flour").grams,pcs=pcsOf(b,D);
@@ -888,7 +902,7 @@ function renderPastry(r,b,D){
  <div class="note"><b>Dlaczego te mąki?</b> ${whyTxt()}${r.unused.length?` Tym razem nie są potrzebne: ${r.unused.map(f=>f.name.toLowerCase()).join(", ")}.`:""}</div>
  ${idealHtml(b.id)}
  <button type="button" class="btn cookbtn" data-cook="1">Gotuj krok po kroku (z minutnikami)</button>
- <div class="note"><b>Jak zrobić:</b><ol class="steps">${r.steps.map(x=>`<li>${x}</li>`).join("")}</ol></div>
+ ${prepHtml()}<div class="note"><b>Jak zrobić:</b><ol class="steps">${r.steps.map(x=>`<li>${x}</li>`).join("")}</ol></div>
  ${r.tip?`<div class="note">${r.tip}</div>`:""}
  ${fbHtml(b)}
  <details class="tech"><summary>Szczegóły techniczne</summary><div class="note">Rodzaj: ${r.cls.label}. Profil mieszanki: białko ${p.protein.toFixed(1)}% (cel ${t.protein.join("–")}%), frakcja skrobiowa ${p.starch.toFixed(0)}% (cel ${t.starch.join("–")}%), błonnik ${p.fiber.toFixed(1)}% (cel ${t.fiber.join("–")}%). Procenty w tabeli liczone od masy mąk.</div></details>`;
@@ -939,11 +953,11 @@ function riseBtn(t){const r=/(urosn|urośnie|napusz)/i.test(t)&&!/nie jest wyras
  const p=t.match(/Po około (\d+) minutach (włącz|nagrzej|rozgrzej) ([^,.]+)/i),what=p?p[3].trim():"";
  return `<button type="button" class="btn" data-rise="${r[1]}|${p?p[1]:""}|${what}">▶ Start wyrastania${p?`: ${what} za ${p[1]} min,`:":"} sprawdź po ${r[1]} min</button>`}
 function startRise(v){const [a,p,what]=v.split("|");if(p)startTimer(+p*60,`włącz ${what}`);startTimer(+a*60,"koniec wyrastania – sprawdź, czy urosły (najwyżej 15 min dłużej)")}
-function showStep(){if(!cur)return;if(!cur.view)cur.view=cookView(cur);const n=cur.view.length;ci=Math.max(0,Math.min(n-1,ci));
- $("cookNum").textContent=`Krok ${ci+1} z ${n}`;$("cookText").textContent=cur.view[ci];
- const fr=fryOf(cur.id),isFry=fr&&fryStepOk(cur.view[ci]);
+function showStep(){if(!cur)return;if(!cur.view)cur.view=stepsOf(cur);const n=cur.view.length;ci=Math.max(0,Math.min(n-1,ci));
+ $("cookNum").textContent=`Krok ${ci+1} z ${n}`;$("cookText").textContent=cur.view[ci];const isPrep=cur.view[ci].startsWith(PREP_T);$("cookText").classList.toggle("prep",isPrep);renderTabs();
+ const fr=fryOf(cur.id),isFry=fr&&!isPrep&&fryStepOk(cur.view[ci]);
  $("cookTimerBtns").innerHTML=(isFry?`<button type="button" class="btn" data-frystart>▶ Licznik ${fr[4]?"gotowania":"smażenia"}: ${frN()} ${fr[2]>1?"partii":"szt."} (${fr[1]?"odwróć po "+fmtDur(fr[0])+", gotowe po "+fmtDur(fr[1]):fmtDur(fr[0])})</button>`:"")
-  +riseBtn(cur.view[ci])+findTimes(cur.view[ci]).map(m=>`<button type="button" class="chip" data-timer="${m}">Minutnik ${fmtDur(m)}</button>`).join("")
+  +(isPrep?"":riseBtn(cur.view[ci]))+(isPrep?[]:findTimes(cur.view[ci])).map(m=>`<button type="button" class="chip" data-timer="${m}">Minutnik ${fmtDur(m)}</button>`).join("")
   +`<button type="button" class="linkbtn" data-report>Zgłoś błąd w tym kroku</button><div data-reportbox hidden></div>`;
  document.querySelector("[data-cookprev]").disabled=ci===0;const nx=document.querySelector("[data-cooknext]");nx.textContent=ci===n-1?"Koniec":"Dalej →"}
 // Tryb gotowania (v2.22.1): kroki uzupełnione o MUM5 i wybrane urządzenie
@@ -993,7 +1007,12 @@ function cookView(c){const b=BAKES.find(x=>x.id===c.id);let s=[...c.steps];if(!b
  let prep=afterRise+`${name} – przygotuj: `+(why.length?why.join(" ")+" ":"")+(whyHasT?"":(fryT?`termostat ${fryT}°C. `:"")+(li.length?(nb>1&&k!=="gorenje"?"tryb ręczny – temperaturę i czas ustawiaj według kolejnych kroków. ":li.map((x,j)=>j?x.charAt(0).toLowerCase()+x.slice(1):x).join(", ")+". "):"")+(facts.length?facts.join(", ")+". ":""))+(nb>1&&k==="gorenje"?"Przepis ma kilka etapów pieczenia – temperaturę zmieniaj według kolejnych kroków. ":"")+tip.join(" ");
  if(nb>1&&k==="gorenje"&&F>=0){const t1=(s[F].match(/(\d{3})\s*°C/)||[])[1];if(t1)prep=prep.replace(/temperatura: \d{3}°C/,`temperatura na start: ${t1}°C`)}
  s.splice(i,0,prep.trim());return cap(s)}
-function openCook(){if(!cur)return;ci=0;cur.view=cookView(cur);$("cookTitle").textContent=cur.title;
+// „Przygotuj wcześniej” (prep.js): pierwszy krok gotowania i ramka nad krokami przepisu
+const PREP_T="Przygotuj wcześniej";
+function prepOf(){try{const b=BAKES.find(x=>x.id===cur.id);return GFPrep.prepList({id:cur.id,unit:b.unit,lines:cur.lines,view:cookView(cur),k:cur.k,dev:curDev})}catch(e){return[]}}
+const prepHtml=()=>{const p=prepOf();return p.length?`<div class="note prepnote"><b>${PREP_T}:</b>${p.map(([t,l])=>`<div class="prept">${t}</div><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul>`).join("")}</div>`:""};
+const stepsOf=c=>{const p=prepOf();return[...(p.length?[`${PREP_T}\n`+p.map(([t,l])=>`\n${t}:\n`+l.map(x=>"• "+x).join("\n")).join("\n")]:[]),...cookView(c)]};
+function openCook(){if(!cur)return;ci=0;cur.view=stepsOf(cur);$("cookTitle").textContent=cur.title;
  $("cookIng").innerHTML="<table>"+cur.lines.map(l=>`<tr data-ing="${l.label}"${l.sub?' class="sub"':""}><td>${l.label}</td><td class="g">${fmt(l.grams)} g</td></tr>`).join("")+"</table>";
  $("cookIng").hidden=true;$("cook").hidden=false;document.body.style.overflow="hidden";showStep();keepAwake()}
 function closeCook(){$("cook").hidden=true;document.body.style.overflow="";try{wake&&wake.release()}catch(e){}wake=null}
@@ -1023,7 +1042,7 @@ let fry=null;
 const frN=()=>{const f=fryOf(cur.id);return Math.max(1,Math.ceil((cur.pcs||1)/f[2]))};
 function fryStart(){const f=fryOf(cur.id),k=1+(calFor(cur.id).time||0)/100;fry={title:cur.title,a:Math.round(f[0]*k),b:Math.round(f[1]*k),word:f[3],float:!!f[4],n:frN(),i:1,phase:f[4]?0:1,end:f[4]?0:Date.now()+f[0]*1000,left:0};renderTimers()}
 function fryTick(now){if(!fry||fry.left||!fry.end||now<fry.end)return;
- if(fry.phase===1&&fry.b){fry.phase=2;fry.end=now+fry.b*1000;beep()}else{fry.phase=3;fry.end=0;beep()}timersChanged()}
+ if(fry.phase===1&&fry.b){fry.phase=2;fry.end=now+fry.b*1000;beep()}else{fry.phase=3;fry.end=0;beep()}setTimeout(timersChanged,0)}
 function fryHtml(now){if(!fry)return"";const f=fry,rem=f.left||Math.max(0,Math.ceil((f.end-now)/1000));
  const head=`${f.word} ${f.i} z ${f.n}`;
  const big=f.phase===0?"Start, gdy wypłyną":f.phase===3?(f.float?"WYJMUJ":"ZDEJMIJ")+(f.i<f.n?" – nakładaj następną":" – koniec"):(f.phase===2?"Strona 2 · ":f.b?"Strona 1 · ":"")+fmtT(rem);
@@ -1033,19 +1052,20 @@ function fryHtml(now){if(!fry)return"";const f=fry,rem=f.left||Math.max(0,Math.c
  return `<div class="fry${f.phase===3?" done":""}"><div><span>${f.title}: ${head}</span><b>${big}</b><small>${sub}</small></div><div class="frybtns">${btns}${f.phase!==3?`<button type="button" class="linkbtn" data-fry="stop">Stop</button>`:""}</div></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fry],[data-frystart]");if(!b)return;
  try{audio=audio||new (window.AudioContext||window.webkitAudioContext)()}catch(x){}
- if(b.dataset.frystart!==undefined){fryStart();return}const a=b.dataset.fry,now=Date.now();
+ if(b.dataset.frystart!==undefined){fryStart();return}const a=b.dataset.fry,now=Date.now(),ft=b.closest("[data-frytab]");
+ withTab(ft?+ft.dataset.frytab:act,()=>{if(!fry)return;
  if(a==="stop")fry=null;
  else if(a==="go"){fry.phase=1;fry.end=now+fry.a*1000}
  else if(a==="next"){fry.i++;fry.phase=fry.float?0:1;fry.end=fry.float?0:now+fry.a*1000}
  else if(a==="flip"){fry.phase=2;fry.end=now+fry.b*1000}
  else if(a==="plus"){if(fry.left)fry.left+=15;else fry.end+=15000}
- else if(a==="pause"){if(fry.left){fry.end=now+fry.left*1000;fry.left=0}else{fry.left=Math.max(1,Math.ceil((fry.end-now)/1000))}}
+ else if(a==="pause"){if(fry.left){fry.end=now+fry.left*1000;fry.left=0}else{fry.left=Math.max(1,Math.ceil((fry.end-now)/1000))}}});
  renderTimers();timersChanged()});
-function renderTimers(){const now=Date.now();fryTick(now);
+function renderTimers(){const now=Date.now();fryTick(now);bgTabs().forEach(x=>withTab(x.i,()=>fryTick(now)));
  for(const t of timers)if(!t.done&&t.end<=now){t.done=true;beep()}
  const html=timers.map((t,i)=>`<div class="timer${t.done?" done":""}"><span>${t.label}</span><b>${t.done?(now-t.end>90000?"Gotowe o "+new Date(t.end).toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"}):"Gotowe!"):fmtT(Math.ceil((t.end-now)/1000))}</b><button type="button" class="linkbtn" data-timerdel="${i}">${t.done?"OK":"Anuluj"}</button></div>`).join("");
- const all=fryHtml(now)+html+(fryHtml(now)+html?pushHtml():"");$("cookTimers").innerHTML=all;$("timerBadge").innerHTML=all;$("timerBadge").hidden=!all||!$("cook").hidden}
-setInterval(()=>{if(timers.length||fry)renderTimers()},1000);
+ const fh=fryHtml(now)+bgTabs().map(x=>`<div data-frytab="${x.i}">${withTab(x.i,()=>fryHtml(now))}</div>`).join(""),all=fh+html+(fh+html?pushHtml():"");$("cookTimers").innerHTML=all;$("timerBadge").innerHTML=all;$("timerBadge").hidden=!all||!$("cook").hidden}
+setInterval(()=>{if(timers.length||fry||bgTabs().length)renderTimers()},1000);
 // ===== Minutniki przy zamkniętej aplikacji (v2.26) =====
 // 1) Minutnik to godzina końca, zapisana od razu w osobnym kluczu – po zamknięciu i ponownym otwarciu liczy się dalej.
 // 2) Powiadomienie: serwer (worker.js, co minutę) wysyła push o czasie końca, service worker pokazuje je nawet przy zamkniętej aplikacji.
@@ -1070,7 +1090,8 @@ async function pushEnsure(){if(pushSub||pushOff)return pushSub;
  return pushSub}
 // Lista do powiadomień: minutniki i bieżąca faza smażenia, które jeszcze się nie skończyły (z opisem do treści powiadomienia)
 function pushList(){const now=Date.now(),l=timers.filter(t=>!t.done&&t.end>now).map(t=>({id:t.id,end:t.end,label:t.label}));
- if(fry&&fry.end&&!fry.left&&fry.end>now&&fry.phase!==3)l.push({id:"fry"+fry.i+"_"+fry.phase,end:fry.end,label:`${fry.title}: ${fry.phase===1&&fry.b?"odwróć":fry.float?"wyjmuj":"zdejmij"} (${fry.word.toLowerCase()} ${fry.i} z ${fry.n})`});
+ const fp=(k)=>{if(fry&&fry.end&&!fry.left&&fry.end>now&&fry.phase!==3)l.push({id:"fry"+k+fry.i+"_"+fry.phase,end:fry.end,label:`${fry.title}: ${fry.phase===1&&fry.b?"odwróć":fry.float?"wyjmuj":"zdejmij"} (${fry.word.toLowerCase()} ${fry.i} z ${fry.n})`})};
+ fp("");bgTabs().forEach(x=>withTab(x.i,()=>fp("k"+x.i+"_")));
  return l}
 async function timersChanged(){saveTimers();const l=pushList(),sig=JSON.stringify(l);if(sig===pushSent)return;pushSent=sig;
  try{navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.serviceWorker.controller.postMessage({timers:l})}catch(e){}
@@ -1085,7 +1106,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState!==
 document.addEventListener("click",e=>{const t=e.target;
  if(t.closest("[data-cook]")){openCook();renderTimers()}
  else if(t.closest("[data-cookclose]")){closeCook();renderTimers()}
- else if(t.closest("[data-cooknext]")){if(!cur.view)cur.view=cookView(cur);if(ci>=cur.view.length-1)closeCook();else{ci++;showStep()}}
+ else if(t.closest("[data-cooknext]")){if(!cur.view)cur.view=stepsOf(cur);if(ci>=cur.view.length-1)closeCook();else{ci++;showStep()}}
  else if(t.closest("[data-cookprev]")){ci--;showStep()}
  else if(t.closest("[data-cooking]")){$("cookIng").hidden=!$("cookIng").hidden}
  else if(t.closest("[data-rise]")){startRise(t.closest("[data-rise]").dataset.rise)}
@@ -1170,17 +1191,43 @@ new MutationObserver(markDone).observe($("out"),{childList:true});new MutationOb
 // ===== Pamięć ekranu: po zminimalizowaniu starszy telefon (np. Redmi 10) zamyka kartę w tle,
 // więc zapisujemy, gdzie użytkownik był (przepis, ilości, przewinięcie, tryb gotowania, minutniki) i odtwarzamy przy powrocie.
 const UI_KEY="gf_ui_v1";
-function saveUI(){try{localStorage.setItem(UI_KEY,JSON.stringify({t:Date.now(),bake:$("bake").value,mode,src,
+// ===== Karty z przepisami (jak w przeglądarce): każda pamięta przepis, ilości, urządzenie, krok, odhaczone składniki i licznik smażenia.
+// Bieżąca karta żyje w zmiennych aplikacji, pozostałe w tabs[i].s; minutniki są wspólne i mają nazwę przepisu.
+const MAX_TABS=4;let tabs=[{fresh:false,s:null}],act=0;
+const bakeName=id=>(BAKES.find(b=>b.id===id)||{}).name||"Przepis";
+const shortName=s=>{const n=s.replace(/\s*\(.*$/,"");return n.length>22?n.slice(0,21).trim()+"…":n};
+const viewLen=()=>cur?(cur.view||(cur.view=stepsOf(cur))).length:0; // cur.view znika po każdym przeliczeniu
+const capture=()=>({bake:$("bake").value,mode,src,count:$("count").value,portion:$("portion").value,grams:$("grams").value,dev:curDev,mum:useMum,cook:!$("cook").hidden,ci,n:ci>0||!$("cook").hidden?viewLen():0,ing:!$("cookIng").hidden,done:[...doneIng],doneSig,fry,view});
+const bgTabs=()=>tabs.map((t,i)=>({t,i})).filter(x=>x.i!==act&&x.t.s&&x.t.s.fry);
+function withTab(i,fn){if(i===act)return fn();const keep=fry;fry=tabs[i].s.fry;try{return fn()}finally{tabs[i].s.fry=fry;fry=keep}}
+function renderTabs(){const html=tabs.length<2?`<button type="button" class="rtadd" data-tabadd>+ Drugi przepis równolegle</button>`:tabs.map((t,i)=>{const on=i===act,s=on?null:t.s,id=on?$("bake").value:s.bake,k=on?ci:s.ci,ck=on?!$("cook").hidden||k>0:s.cook||k>0,n=!ck?0:on?viewLen():s.n;
+  return `<span class="rtab${on?" on":""}"><button type="button" class="rtsel" data-tab="${i}" aria-pressed="${on}">${t.fresh?"Wybierz przepis":shortName(bakeName(id))}${!t.fresh&&ck&&n?`<small>krok ${Math.min(k+1,n)} z ${n}</small>`:""}</button><button type="button" class="rtx" data-tabx="${i}" aria-label="Zamknij kartę ${t.fresh?"nową":bakeName(id)}">×</button></span>`}).join("")+(tabs.length<MAX_TABS?`<button type="button" class="rtadd one" data-tabadd aria-label="Dodaj kartę z przepisem">+</button>`:"");
+ document.querySelectorAll(".wrap .rtabs").forEach(x=>{x.hidden=tabs.length<2&&view!=="recipe";x.classList.toggle("onrec",view==="recipe")});document.querySelectorAll("[data-rtabs]").forEach(x=>{if(x.innerHTML!==html)x.innerHTML=html})}
+function applyTab(u){$("bake").value=u.bake;lastBake=u.bake;src=u.src||"ideal";
+ if(u.dev&&u.dev!==curDev)setDev(u.dev);if(u.mum!==undefined&&u.mum!==useMum){useMum=u.mum;try{localStorage.setItem("gf_mum",useMum?"1":"0")}catch(e){}}
+ $("count").value=u.count;$("portion").value=u.portion;$("grams").value=u.grams;
+ mode=u.mode||"pcs";$("mPcs").setAttribute("aria-pressed",mode==="pcs");$("mGr").setAttribute("aria-pressed",mode==="gr");
+ $("lblCount").hidden=$("lblPortion").hidden=mode!=="pcs";$("lblGrams").hidden=mode==="pcs";
+ doneIng=new Set(u.done||[]);doneSig=u.doneSig||"";fry=u.fry||null;ci=0;calc();
+ if(u.cook&&cur){openCook();ci=u.ci||0;showStep();$("cookIng").hidden=!u.ing}else{if(!$("cook").hidden)closeCook();ci=u.ci||0}}
+function switchTab(i){if(i===act||!tabs[i])return;tabs[act].s=capture();act=i;const u=tabs[i].s;tabs[i].s=null;applyTab(u);
+ renderDayDevs();renderCats();renderMum();go(tabs[i].fresh?"start":u.view==="pantry"?"recipe":u.view||"recipe");renderTabs();renderTimers();timersChanged();saveUI()}
+function addTab(){if(tabs.length>=MAX_TABS)return;const u=capture();tabs[act].s=u;tabs.push({fresh:true,s:null});act=tabs.length-1;
+ fry=null;ci=0;doneIng=new Set();doneSig="";if(!$("cook").hidden)closeCook();go("start");renderTabs();renderTimers();timersChanged();saveUI()}
+function closeTab(i){const on=i===act,t=tabs[i],f=on?fry:t.s&&t.s.fry,busy=!t.fresh&&((on?ci:t.s.ci)>0||f);
+ if(busy&&!confirm(`Zamknąć kartę „${bakeName(on?$("bake").value:t.s.bake)}”? Minutniki zostaną, ale numer kroku przepadnie.`))return;
+ if(on){const j=i>0?i-1:1;switchTab(j);i=tabs.indexOf(t)}
+ tabs.splice(i,1);if(act>i)act--;renderTabs();renderTimers();timersChanged();saveUI()}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-tab],[data-tabx],[data-tabadd]");if(!a)return;
+ if(a.dataset.tabx!==undefined)closeTab(+a.dataset.tabx);else if(a.dataset.tab!==undefined)switchTab(+a.dataset.tab);else addTab()});
+function saveUI(){try{localStorage.setItem(UI_KEY,JSON.stringify({t:Date.now(),tabs:tabs.map((t,i)=>({fresh:t.fresh,s:i===act?null:t.s})),act,bake:$("bake").value,mode,src,
  count:$("count").value,portion:$("portion").value,grams:$("grams").value,y:window.scrollY,
  cook:!$("cook").hidden,ci,ing:!$("cookIng").hidden,timers,fry,done:[...doneIng],doneSig}))}catch(e){}}
 function restoreUI(){let u;try{u=JSON.parse(localStorage.getItem(UI_KEY)||"null")}catch(e){}
  if(!u||Date.now()-u.t>2*864e5||!BAKES.some(b=>b.id===u.bake))return false;
- $("bake").value=u.bake;lastBake=u.bake;src=u.src||"ideal";
- $("count").value=u.count;$("portion").value=u.portion;$("grams").value=u.grams;
- mode=u.mode||"pcs";$("mPcs").setAttribute("aria-pressed",mode==="pcs");$("mGr").setAttribute("aria-pressed",mode==="gr");
- $("lblCount").hidden=$("lblPortion").hidden=mode!=="pcs";$("lblGrams").hidden=mode==="pcs";
- (u.timers||[]).forEach(t=>{if(!t.id)t.id="t"+t.end;if(!timers.some(x=>x.id===t.id))timers.push(t)});fry=fry||u.fry||null;doneIng=new Set(u.done||[]);doneSig=u.doneSig||"";calc();
- if(u.cook&&cur){openCook();ci=u.ci||0;showStep();$("cookIng").hidden=!u.ing}
+ if(Array.isArray(u.tabs)&&u.tabs.length>1&&u.tabs.every((t,i)=>i===u.act||(t.s&&BAKES.some(b=>b.id===t.s.bake)))&&u.tabs[u.act]){tabs=u.tabs;act=u.act}
+ (u.timers||[]).forEach(t=>{if(!t.id)t.id="t"+t.end;if(!timers.some(x=>x.id===t.id))timers.push(t)});
+ applyTab(Object.assign({},u,{fry:fry||u.fry||null}));renderTabs();
  renderTimers();const y=u.y||0;window.scrollTo(0,y);setTimeout(()=>window.scrollTo(0,y),300);return y}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveUI()});
 window.addEventListener("pagehide",saveUI);
@@ -1245,7 +1292,7 @@ $("labelFile").onchange=async e=>{const file=e.target.files&&e.target.files[0];e
 
 // ===== Układ 3.0: zakładki Start / Spiżarnia / Przepis (jak w makiecie). Logika obliczeń bez zmian – tylko przełączanie widoków. =====
 const VIEWS={start:"vStart",pantry:"vPantry",recipe:"vRecipe"};let view="start";
-function go(v,keepScroll){if(!VIEWS[v])v="start";view=v;for(const k in VIEWS)$(VIEWS[k]).hidden=k!==v;
+function go(v,keepScroll){if(!VIEWS[v])v="start";view=v;if(v==="recipe"&&tabs[act].fresh)tabs[act].fresh=false;renderTabs();for(const k in VIEWS)$(VIEWS[k]).hidden=k!==v;
  document.querySelectorAll(".tabbar [data-go]").forEach(b=>b.setAttribute("aria-current",b.dataset.go===v?"page":"false"));
  try{localStorage.setItem("gf_view",v)}catch(e){}if(!keepScroll)window.scrollTo(0,0);if(v==="start")renderStart()}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(g.dataset.go)});

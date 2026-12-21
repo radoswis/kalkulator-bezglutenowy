@@ -23,4 +23,9 @@ const c={pcs:8,pw:90};E(/cynamon/.test(B("cynamonki").shapeStep(c)),"cynamonki b
 for(const b of G.BAKES)E(!/[Pp]o upieczeniu/.test(b.preBake||""),`${b.id}: „po upieczeniu” przed pieczeniem`);
 for(const b of G.BAKES)if(b.oven===undefined||b.oven.temp>=240||b.hotStone){const n=/(2[4-9]\d|300)°C/.test(b.bakeNote);if(n)E(b.noPaper||(b.shapeStep&&/bez papieru/.test(b.shapeStep(c))),`${b.id}: papier przy ${b.bakeNote.slice(0,60)}`)}
 E(G.scaleMarks("⟦250⟧ g, ⟦2–3|jabłko|jabłka|jabłek⟧, ⟦1,5–2,0⟧ kg",2)==="500 g, 4–6 jabłek, 3–4 kg","scaleMarks ×2");
+// 4. „Przygotuj wcześniej”: ilości takie same jak w krokach
+const PP=require(path.join(R,"prep.js"));
+for(const [id,l] of Object.entries(PP.PREP)){const b=B(id);if(!b){err.push(`PREP: nieznany przepis ${id}`);continue}
+ const src=b.family==="pastry"?b.steps.toString():[b.shapeStep,b.preBake,b.afterBake,b.prepStep].map(String).join(" ");
+ for(const m of l.join(" ").matchAll(/⟦([\d,–]+)/g))E(src.includes("⟦"+m[1]),`${id}: „Przygotuj wcześniej” podaje ${m[1]}, a kroki nie`)}
 console.log(`Logika: błędy ${err.length}`);err.forEach(x=>console.log(" -",x));process.exit(err.length?1:0);

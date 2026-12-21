@@ -1,6 +1,8 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.47.0", d: "21.12.2026", t: ["Dwa przepisy naraz: „+ Drugi przepis równolegle” otwiera nową kartę, jak w przeglądarce (najwyżej 4). Każda karta pamięta swój przepis, ilości, urządzenie, krok i licznik smażenia. Minutniki z obu przepisów widać razem, z nazwą przepisu.",
+    "„Przygotuj wcześniej”: pierwszy krok każdego gotowania i ramka nad krokami. Pokazuje to, czego nie ma na liście składników: farsz, posypkę, jajko do smarowania, formę, papier, a także długie chłodzenie."] },
   { v: "2.46.0", d: "21.12.2026", t: ["Bezpieczeństwo: olej grzejesz dopiero pod koniec wyrastania, a nie przez całą godzinę. Przepis na ciasto parzone we frytkownicy olejowej prowadzi teraz do churros, a nie do pieczenia ptysiów w oleju.",
     "Air fryer: pączki, oponki, langosze i kotlety miały 1–3 minuty, czyli wyszłyby surowe. Mają teraz własne temperatury i czasy (szacunkowe – sprawdź pierwszą sztukę). W OptiGrillu krok smażenia na patelni zamieniony na pieczenie w grillu.",
     "Piekarnik włączasz we właściwej chwili: w szarlotce przed podpieczeniem spodu, w biszkoptach przed ubijaniem piany, a przy ciastkach razem z chłodzeniem. Pampuchy i bao nie każą już włączać piekarnika.",
