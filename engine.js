@@ -160,7 +160,7 @@
    * @property {boolean} [sweet]  filtr smaku: tylko mąki neutralne i łagodne
    */
   // Papier do pieczenia zwykle wytrzymuje 220–250°C – powyżej kładziemy ciasto bez papieru
-  const NO_PAPER = "Formuj na cienkiej metalowej blaszce posmarowanej olejem i oprószonej mąką ryżową, bez papieru do pieczenia – zwykle wytrzymuje tylko 220–250°C, a tu jest goręcej.";
+  const NO_PAPER = c => c.dev === "air" || c.dev === "opti" ? "Formuj na papierze do pieczenia – łatwo je potem przełożysz." : "Formuj na cienkiej metalowej blaszce posmarowanej olejem i oprószonej mąką ryżową, bez papieru do pieczenia – zwykle wytrzymuje tylko 220–250°C, a tu jest goręcej.";
   /** @type {Bake[]} */
   const BAKES = [
     // RHEO_POURABLE_HIGH_HYDRATION
@@ -175,10 +175,10 @@
     { id: "bagietka",    name: "Bagietka",              rheologyClass: "RHEO_FREE_STANDING_LOAF", salt: 2.0, yeastDry: 1.45, fat: 2, sugar: 0, eggs: 0, unitWeight: 300, defaultCount: 2, unit: "bagietka", bakeNote: "240°C, 25 min z parą", noPaper: true },
     // RHEO_TENSILE_SHAPED
     { id: "pizza_neapol", name: "Pizza neapolitańska",  rheologyClass: "RHEO_TENSILE_SHAPED", salt: 2.2, yeastDry: 1.45, fat: 4, sugar: 0, eggs: 0, unitWeight: 220, defaultCount: 3, unit: "pizza", bakeNote: "250–300°C, 6–8 min, najlepiej na kamieniu", hotStone: true,
-      shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "część", "części", "części")} po około ${c.pw} g. ${NO_PAPER} Mokrymi dłońmi rozciągnij każdą na koło o średnicy ok. ${Math.round(24 * Math.sqrt(c.pw / 220))} cm, z grubszym brzegiem.`,
+      shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "część", "części", "części")} po około ${c.pw} g. ${NO_PAPER(c)} Mokrymi dłońmi rozciągnij każdą na koło o średnicy ok. ${Math.round(24 * Math.sqrt(c.pw / 220))} cm, z grubszym brzegiem.`,
       preBake: "Posmaruj wyrośnięte placki sosem pomidorowym, zostawiając brzeg, ułóż odsączoną mozzarellę i skrop oliwą. Zsuń pizzę na rozgrzany kamień albo postaw na nim całą blaszkę." },
     { id: "pita",        name: "Pita",                  rheologyClass: "RHEO_TENSILE_SHAPED", salt: 2.0, yeastDry: 1.45, fat: 4, sugar: 1, eggs: 0, unitWeight: 90, defaultCount: 8, unit: "placek", bakeNote: "260°C, 4–5 min", hotStone: true,
-      shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "kawałek", "kawałki", "kawałków")} po około ${c.pw} g. ${NO_PAPER} Z każdego zrób kulkę i rozpłaszcz mokrymi dłońmi na równy placek grubości ok. 6 mm.` },
+      shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "kawałek", "kawałki", "kawałków")} po około ${c.pw} g. ${NO_PAPER(c)} Z każdego zrób kulkę i rozpłaszcz mokrymi dłońmi na równy placek grubości ok. 6 mm.` },
     { id: "naan",        name: "Naan",                  rheologyClass: "RHEO_TENSILE_SHAPED", salt: 1.8, yeastDry: 1.45, fat: 6, sugar: 3, eggs: 0, unitWeight: 100, defaultCount: 6, unit: "placek", bakeNote: "sucha patelnia, ok. 2 min na stronę" },
     { id: "hamburger",   name: "Bułki hamburgerowe",    rheologyClass: "RHEO_TENSILE_SHAPED", salt: 1.8, yeastDry: 1.45, fat: 7, sugar: 5, eggs: 8, unitWeight: 90, defaultCount: 8, unit: "bułka", bakeNote: "200°C, 18 min" },
     { id: "subway",      name: "Bułki subway / hot dog", rheologyClass: "RHEO_TENSILE_SHAPED", salt: 1.8, yeastDry: 1.45, fat: 6, sugar: 4, eggs: 5, unitWeight: 110, defaultCount: 6, unit: "bułka", bakeNote: "200°C, 20 min" },
@@ -214,7 +214,8 @@
     { id: "paszteciki",  name: "Paszteciki",            rheologyClass: "RHEO_LAMINATED_ROLLED_STUFFED", salt: 1.8, yeastDry: 1.45, fat: 11, sugar: 3, eggs: 10, unitWeight: 60, defaultCount: 12, unit: "pasztecik", bakeNote: "200°C, 20 min" },
     { id: "pierogi_drozdzowe", name: "Pierogi drożdżowe", rheologyClass: "RHEO_LAMINATED_ROLLED_STUFFED", salt: 1.6, yeastDry: 1.45, fat: 11, sugar: 4, eggs: 10, unitWeight: 50, defaultCount: 12, unit: "pieróg", bakeNote: "190°C, 20 min" },
     // RHEO_STIFF_EXTRUDED_BOILED
-    { id: "bajgle",      name: "Bajgle",                rheologyClass: "RHEO_STIFF_EXTRUDED_BOILED", salt: 2.0, yeastDry: 1.45, fat: 4, sugar: 3, eggs: 0, unitWeight: 100, defaultCount: 6, unit: "bajgiel", bakeNote: "1 min gotowania, potem 210°C 20 min" },
+    { id: "bajgle",      name: "Bajgle",                rheologyClass: "RHEO_STIFF_EXTRUDED_BOILED", salt: 2.0, yeastDry: 1.45, fat: 4, sugar: 3, eggs: 0, unitWeight: 100, defaultCount: 6, unit: "bajgiel", bakeNote: "1 min gotowania, potem 210°C 20 min",
+      preBake: "Zagotuj szeroki garnek wody z 1 łyżką cukru. Obgotuj po 2 bajgle, po 1 minucie z każdej strony, odsącz łyżką cedzakową i ułóż z powrotem na blasze. Jeszcze mokre posyp sezamem lub makiem." },
     { id: "precle",      name: "Precle",                rheologyClass: "RHEO_STIFF_EXTRUDED_BOILED", salt: 2.0, yeastDry: 1.45, fat: 5, sugar: 2, eggs: 0, unitWeight: 100, defaultCount: 6, unit: "precel", bakeNote: "kąpiel sodowa, potem 210°C 15 min", boilNote: "kąpiel sodowa 30 sekund",
       // Kąpiel z sody: ok. 40 g na 1 l wody, 20–30 s (typowe domowe receptury na precle)
       preBake: "Kąpiel sodowa (to ona daje preclom brązową skórkę i smak): w szerokim garnku ze stali nierdzewnej lub emaliowanym, nie aluminiowym, zagotuj 1,5 l wody. Wsypuj po łyżce 60 g sody oczyszczonej – woda mocno się pieni. Do tego wrzątku wkładaj po 1–2 precle na łyżce cedzakowej na 30 sekund, odsącz i ułóż z powrotem na papierze. Posyp gruboziarnistą solą." },
@@ -278,7 +279,8 @@
     // Pampuchy (kluski na parze / buchty): ciasto drożdżowe z mlekiem, gotowane na parze, bez piekarnika.
     { id: "pampuchy", name: "Pampuchy (kluski drożdżowe na parze)", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.5, yeastDry: 1.5, fat: 6, sugar: 5, eggs: 10, unitWeight: 70, defaultCount: 10, unit: "pampuch", bakeNote: "na parze, pod przykryciem, 15–18 min",
       shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "kulkę", "kulki", "kulek")} po około ${c.pw} g (mokre dłonie). Ułóż je na kwadratach papieru do pieczenia, z odstępami.`,
-      preBake: "Zagotuj wodę w szerokim garnku i nałóż na niego sitko lub parowar (woda nie może dotykać klusek). Wkładaj pampuchy razem z papierem, przykryj i gotuj na parze 15–18 minut, nie podnosząc pokrywki. Podawaj od razu, z sosem, jagodami albo masłem z cukrem." },
+      preBake: "Zagotuj wodę w szerokim garnku i nałóż na niego sitko lub parowar (woda nie może dotykać klusek). Wkładaj pampuchy razem z papierem, przykryj i nie podnoś pokrywki, dopóki się gotują.",
+      afterBake: () => "Podawaj od razu, z sosem, jagodami albo masłem z cukrem." },
     // ===== v2.16 (19.11.2026): kuchnie świata, kuchnia włoska, ciasta laminowane, święta, przekąski, śniadania. Proporcje piekarskie wg typowych receptur. =====
     // Laminowane: `laminate` = masło do przekładania jako ułamek masy ciasta (dopisywane w UI jako osobna pozycja). Technika wg The Loopy Whisk (GF croissants): ciasto bogate z psyllium, zimne, 3 złożenia pojedyncze.
     { id: "croissant", name: "Croissanty (rogaliki francuskie, listkowane)", laminate: 0.35, rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.8, yeastDry: 1.5, fat: 8, sugar: 10, eggs: 10, unitWeight: 75, defaultCount: 8, unit: "croissant", bakeNote: "200°C, 20 min", sweet: true,
@@ -301,14 +303,15 @@
       afterBake: () => "Wystudzone polej lukrem (cukier puder z gorącą wodą) i posyp posiekanymi orzechami." },
     { id: "bao", name: "Bułeczki bao (na parze, do nadziewania)", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.6, yeastDry: 1.5, fat: 6, sugar: 8, eggs: 0, unitWeight: 50, defaultCount: 12, unit: "bułeczka", bakeNote: "na parze, pod przykryciem, 12–14 min",
       shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "kulkę", "kulki", "kulek")} po około ${c.pw} g. Każdą rozwałkuj na owal grubości 5 mm, posmaruj odrobiną oleju i złóż na pół (zostanie kieszonka do nadziewania). Ułóż na kwadratach papieru do pieczenia.`,
-      preBake: "Gotuj na parze (woda nie może dotykać bułeczek), pod przykryciem, 12–14 minut. Nie podnoś pokrywki przez pierwsze 10 minut. Nadziewaj pieczonym boczkiem, kurczakiem w sosie, ogórkiem i kolendrą." },
+      preBake: "Ustaw parowar lub sitko nad gotującą się wodą (nie może dotykać bułeczek), włóż bułeczki razem z papierem i przykryj. Pokrywki nie podnoś prawie do końca, bo opadną.",
+      afterBake: () => "Nadziewaj pieczonym boczkiem, kurczakiem w sosie, ogórkiem i kolendrą." },
     { id: "pinsa", name: "Pinsa rzymska", rheologyClass: "RHEO_TENSILE_SHAPED", hydration: 85, salt: 2.2, yeastDry: 1.2, fat: 3, sugar: 0, eggs: 0, unitWeight: 300, defaultCount: 2, unit: "pinsa", bakeNote: "250°C, 10–12 min", hotStone: true,
-      shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "część", "części", "części")} po około ${c.pw} g. ${NO_PAPER} Mokrymi dłońmi rozciągnij każdą w owal ok. 30 × 20 cm, z grubszym brzegiem. Pinsa najlepiej wychodzi z wyrastania w lodówce przez noc.`,
-      preBake: "Piecz na rozgrzanej blasze lub kamieniu: najpierw 6 minut z samą oliwą, potem dodaj sos, mozzarellę i dodatki i piecz jeszcze 4–6 minut." },
+      shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "część", "części", "części")} po około ${c.pw} g. ${NO_PAPER(c)} Mokrymi dłońmi rozciągnij każdą w owal ok. 30 × 20 cm, z grubszym brzegiem. Pinsa najlepiej wychodzi z wyrastania w lodówce przez noc.`,
+      preBake: "Skrop pinsę oliwą. Przygotuj pod ręką sos, mozzarellę i dodatki – nałożysz je szybko w połowie pieczenia (po ok. 6 minutach), gdy spód już się zetnie." },
     { id: "panzerotti", name: "Panzerotti (smażone pierożki z pomidorem i mozzarellą)", rheologyClass: "RHEO_LAMINATED_ROLLED_STUFFED", salt: 2.0, yeastDry: 1.45, fat: 6, sugar: 2, eggs: 0, unitWeight: 75, defaultCount: 8, unit: "panzerotto", bakeNote: "smażenie w 175°C",
       shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "kulkę", "kulki", "kulek")} po około ${c.pw} g. Każdą rozwałkuj na papierze na koło o średnicy ok. 14 cm. Na połowę nałóż łyżkę gęstej passaty i kawałki odsączonej mozzarelli, złóż na pół i bardzo dokładnie zlep brzegi widelcem.` },
     { id: "bomboloni", name: "Bomboloni (włoskie pączki z kremem)", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.6, yeastDry: 1.5, fat: 12, sugar: 12, eggs: 22, unitWeight: 60, defaultCount: 10, unit: "bombolone", bakeNote: "smażenie w 170°C", sweet: true,
-      preBake: "Smaż w oleju rozgrzanym do 170°C po 2–3 minuty z każdej strony. Obtocz w cukrze i jeszcze ciepłe nadziej rękawem kremem budyniowym, kremem czekoladowo-orzechowym lub dżemem." },
+      afterBake: () => "Obtocz bomboloni w cukrze i jeszcze ciepłe nadziej rękawem kremem budyniowym, kremem czekoladowo-orzechowym lub dżemem." },
     { id: "paska", name: "Paska wielkanocna (słodki chleb z bakaliami)", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.4, yeastDry: 1.5, fat: 20, sugar: 18, eggs: 30, unitWeight: 750, defaultCount: 1, unit: "forma", bakeNote: "170°C, 45–50 min", sweet: true,
       shapeStep: () => "Wmieszaj w ciasto ⟦100⟧ g rodzynek i kandyzowanej skórki pomarańczowej oraz skórkę z ⟦1|cytryny|cytryn|cytryn⟧. Bez wyrastania w misce przełóż do wysokiej formy (np. puszki po panettone lub tortownicy 18 cm) wyłożonej papierem, wypełniając do połowy.",
       preBake: "Posmaruj jajkiem. Gdy wierzch się zrumieni (ok. 25 min), przykryj folią aluminiową.",
@@ -324,7 +327,8 @@
     { id: "paczki_air", device: "air", name: "Pączki z air fryera (pieczone, z nadzieniem)", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.5, yeastDry: 1.5, fat: 12, sugar: 12, eggs: 20, unitWeight: 50, defaultCount: 12, unit: "pączek", sweet: true,
       bakeNote: "frytkownica beztłuszczowa, tryb ręczny 170°C, 9–11 min, partiami po 5–6 sztuk",
       shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "kulkę", "kulki", "kulek")} po około ${c.pw} g (mokre dłonie) i ułóż każdą na kwadraciku papieru do pieczenia – łatwiej je potem przenieść do kosza.`,
-      preBake: "Posmaruj kulki roztopionym masłem. Rozgrzej frytkownicę przez 3 minuty w trybie ręcznym i włóż partię razem z papierkami (z odstępami, jedna warstwa). Komunikat „Potrząśnij” zignoruj. Gorące pączki posmaruj masłem, obtocz w cukrze i nadziej rękawem konfiturą lub budyniem." }
+      preBake: "Posmaruj kulki roztopionym masłem. Rozgrzej frytkownicę przez 3 minuty w trybie ręcznym i włóż partię razem z papierkami (z odstępami, jedna warstwa). Komunikat „Potrząśnij” zignoruj.",
+      afterBake: () => "Gorące pączki posmaruj masłem, obtocz w cukrze i nadziej rękawem konfiturą lub budyniem." }
 
 
 

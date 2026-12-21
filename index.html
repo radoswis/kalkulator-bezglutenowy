@@ -703,21 +703,23 @@ function calc(){syncTex();
   RHEO_LAMINATED_ROLLED_STUFFED:pcs>1?`podziel ciasto na ${kaw}, każdy rozwałkuj, nałóż farsz i zlep lub zwiń`:"rozwałkuj ciasto, nałóż farsz i zlep lub zwiń",RHEO_STIFF_EXTRUDED_BOILED:form,
   RHEO_ENRICHED_BRIOCHE_FRIED:form}[cl];
  const steamGor=(()=>{try{return isGor()&&!!(gorModeV(b)||{}).steam}catch(e){return false}})();
+ // Co grzać w czasie wyrastania: para i patelnia zamiast piekarnika; olej dopiero pod koniec (nie godzinę bez opieki)
+ const riseHeat=/na parze/.test(b.bakeNote)?" W tym czasie zagotuj wodę na parę.":b.device==="air"&&["uni","stove","air"].includes(curDev)?" W tym czasie przygotuj air fryer.":/smaż/i.test(b.bakeNote)?" Pod koniec wyrastania nagrzej olej – nie wcześniej i nie zostawiaj go bez opieki.":/patelni/i.test(b.bakeNote)?" W tym czasie przygotuj patelnię.":"";
  const steps=pour?[...(s0?[s0]:[]),s1,s2,
   "Od razu przełóż ciasto do naoliwionej formy lub na blachę i rozprowadź mokrymi dłońmi.",
   cold?"Przykryj formę szczelnie folią i wstaw do lodówki na 8–14 godzin (najlepiej na noc). Rano wyjmij i zostaw w ciepłym miejscu na 30–60 minut, aż wyraźnie urośnie. Po około 30 minutach włącz piekarnik (licząc od wyjęcia z lodówki), żeby zdążył się nagrzać.":`Przykryj ściereczką i zostaw w formie w ciepłym miejscu na ${rise}, aż wyraźnie urośnie. Po około 30 minutach włącz piekarnik, żeby zdążył się nagrzać.`,
   ...(b.preBake?[b.preBake]:[]),
-  `Na koniec: ${b.bakeNote.replace(/^kąpiel sodowa[^,]*, potem /,"")}.`,
-  ...(b.doneness?[`Czy już upieczone? ${b.doneness}`]:[])]
+  `Na koniec: ${b.bakeNote.replace(/(kąpiel sodowa|obgotuj)[^,]*, potem /,"")}.`,
+  ...(b.doneness?[`${/smaż|patelnia/i.test(b.bakeNote)?"Czy już gotowe?":"Czy już upieczone?"} ${b.doneness}`]:[])]
  :[...(b.prepStep?[b.prepStep({pcs,pw})]:[]),...(s0?[s0]:[]),s1,s2,
   ...[].concat(b.shapeStep?b.shapeStep({pcs,pw,dev:(()=>{try{return curDev}catch(e){return "uni"}})()}):`${two?"Teraz":"Od razu, bez wyrastania w misce,"} ${shape}. Zwilż dłonie wodą – wtedy ciasto nie będzie się kleić do rąk. ${pcs>1?"Ułóż je":"Połóż"} na blasze ${b.noPaper?"posmarowanej olejem i oprószonej mąką ryżową, bez papieru do pieczenia (przy 240°C może się przypalić)":"wyłożonej papierem do pieczenia"}.`),
-  cold?`Przykryj ${pcs>1?"je szczelnie folią, żeby nie obeschły":"ciasto szczelnie folią, żeby nie obeschło"}, i wstaw do lodówki na 8–14 godzin (najlepiej na noc). Rano wyjmij i zostaw w ciepłym miejscu na 30–60 minut, aż wyraźnie ${pcs>1?"urosną":"urośnie"}.`+(/smaż|patelni/i.test(b.bakeNote)?" W tym czasie przygotuj olej lub patelnię.":" Po około 30 minutach włącz piekarnik (licząc od wyjęcia z lodówki), żeby zdążył się nagrzać."):`Przykryj ${pcs>1?"je ściereczką lub folią, żeby nie obeschły":"ciasto ściereczką lub folią, żeby nie obeschło"}, i odstaw ${b.riseRoom?"w temperaturze pokojowej (nie w ciepłym miejscu – masło by się roztopiło)":"w ciepłe miejsce"} na ${two?rise2:rise}, aż wyraźnie ${pcs>1?"urosną":"urośnie"}${two?" (drugie wyrastanie)":""}.`+(/smaż|patelni/i.test(b.bakeNote)?" W tym czasie przygotuj olej lub patelnię.":" Po około 30 minutach włącz piekarnik, żeby zdążył się nagrzać."),
+  cold?`Przykryj ${pcs>1?"je szczelnie folią, żeby nie obeschły":"ciasto szczelnie folią, żeby nie obeschło"}, i wstaw do lodówki na 8–14 godzin (najlepiej na noc). Rano wyjmij i zostaw w ciepłym miejscu na 30–60 minut, aż wyraźnie ${pcs>1?"urosną":"urośnie"}.`+(riseHeat||" Po około 30 minutach włącz piekarnik (licząc od wyjęcia z lodówki), żeby zdążył się nagrzać."):`Przykryj ${pcs>1?"je ściereczką lub folią, żeby nie obeschły":"ciasto ściereczką lub folią, żeby nie obeschło"}, i odstaw ${b.riseRoom?"w temperaturze pokojowej (nie w ciepłym miejscu – masło by się roztopiło)":"w ciepłe miejsce"} na ${two?rise2:rise}, aż wyraźnie ${pcs>1?"urosną":"urośnie"}${two?" (drugie wyrastanie)":""}.`+(riseHeat||" Po około 30 minutach włącz piekarnik, żeby zdążył się nagrzać."),
   ...(b.preBake?[b.preBake]:[]),
-  `Na koniec: ${b.bakeNote.replace(/^kąpiel sodowa[^,]*, potem /,"")}.`,
-  ...(b.doneness?[`Czy już upieczone? ${b.doneness}`+(steamGor?" Spód blady? Wyjmij blachę z wodą (uważaj na parę), przesuń bułki na 2. poziom i dopiecz 3–5 minut.":"")]:[])];
+  `Na koniec: ${b.bakeNote.replace(/(kąpiel sodowa|obgotuj)[^,]*, potem /,"")}.`,
+  ...(b.doneness?[`${/smaż|patelnia/i.test(b.bakeNote)?"Czy już gotowe?":"Czy już upieczone?"} ${b.doneness}`+(steamGor?" Spód blady? Wyjmij blachę z wodą (uważaj na parę), przesuń bułki na 2. poziom i dopiecz 3–5 minut.":"")]:[])];
  {const uni=(()=>{try{return curDev==="uni"||curDev==="stove"}catch(e){return true}})();
   if(uni&&/z parą/.test(b.bakeNote)){const j=steps.findIndex(x=>/włącz piekarnik/.test(x));if(j>=0)steps[j]+=" Na dno piekarnika od razu wstaw pustą METALOWĄ blaszkę – tuż po włożeniu ciasta wlejesz do niej szklankę wrzątku (uważaj na parę). Nie używaj szkła ani ceramiki: rozgrzane mogą pęknąć od wody."}}
- if(b.hotStone){const j=steps.findIndex(x=>/Po około 30 minutach włącz piekarnik/.test(x));if(j>=0)steps[j]=steps[j].replace(/Po około 30 minutach włącz piekarnik[^.]*\./,(cold?"Zaraz po wyjęciu z lodówki":"Już teraz")+" włącz piekarnik na najwyższą temperaturę, z kamieniem lub odwróconą blachą w środku – muszą się grzać co najmniej 45 minut.")}
+ if(b.hotStone&&!["air","opti","fry"].includes(curDev)){const j=steps.findIndex(x=>/Po około 30 minutach włącz piekarnik/.test(x));if(j>=0)steps[j]=steps[j].replace(/Po około 30 minutach włącz piekarnik[^.]*\./,(cold?"Zaraz po wyjęciu z lodówki":"Już teraz")+" włącz piekarnik na najwyższą temperaturę, z kamieniem lub odwróconą blachą w środku – muszą się grzać co najmniej 45 minut.")}
  const loaf=cl==="RHEO_FREE_STANDING_LOAF"||["chleb_tostowy","babka","chalka"].includes(b.id)||/chleb/.test(b.id);
  if(loaf)steps.push((pour||b.id==="babka"?"Wyjmij z formy i studź na kratce ":"Przełóż na kratkę (z formy najpierw wyjmij) i studź ")+"co najmniej 2 godziny przed krojeniem. Miąższ bezglutenowy ścina się dopiero podczas studzenia; pokrojony na ciepło będzie kleisty.");
  if(b.afterBake)steps.push(...[].concat(b.afterBake({pcs,pw,dev:(()=>{try{return curDev}catch(e){return "uni"}})()})));
@@ -855,9 +857,14 @@ function srcBar(){return `<div class="seg srcbar" role="group" aria-label="Z jak
  <div class="note">${src==="ideal"?"Podgląd przepisu na najlepszych mąkach. Zaznacz w spiżarni, co masz, a przeliczę przepis na Twoje mąki.":"Przepis przeliczony na mąki z Twojej spiżarni."}</div>`}
 const whyTxt=()=>src==="ideal"?"To najlepszy zestaw z całej bazy mąk dla tego przepisu.":"Z tego, co masz w domu, ta mieszanka da wynik najbardziej podobny do tradycyjnego, pszennego.";
 // Przepisy bez drożdży: jeśli nic nie mówi o nagrzaniu piekarnika, dodaj krok „Nagrzej piekarnik” krok przed pieczeniem (v2.34)
+const OVEN_AT=/(?<![a-ząćęłńóśźż])(?:pod|za)?piecz\w*\s+(?:w\s+)?(?:temp|\d{3}°C)|suchą fasolą lub ryżem i piecz/i;
+// Kiedy włączyć piekarnik: przed krótkim chłodzeniem (nakłada się z nagrzewaniem) i przed ubijaniem jajek – piana nie może czekać
+function preheatIdx(st,i){
+ const foam=st.findIndex((x,j)=>j<=i&&/(białka|jajka)[^.]*\bubij|\bubij[^.]*(białka|jajka)/i.test(x));if(foam>=0)return foam;
+ if(i<1)return i;const w=findTimes(st[i-1]),mx=Math.max(0,...w);return !w.length||mx<=2700?i-1:i}
 function withPreheat(st){const dev=(()=>{try{return curDev}catch(e){return "uni"}})();if(!["uni","stove"].includes(dev))return st;
- const i=st.findIndex(x=>/\bpiecz\w*\s+(?:w\s+)?(\d{3})°C|\bpiecz\w*\s+(?:w\s+)?temp/i.test(x));if(i<0||st.slice(0,i+1).some(x=>/nagrzej|rozgrzej piekarnik|włącz piekarnik|nagrzanego piekarnika|nagrzanym piekarniku/i.test(x)))return st;
- const T=(st[i].match(/(\d{3})°C/)||[])[1];if(!T)return st;const j=i>0&&!findTimes(st[i-1]).length?i-1:i;
+ const i=st.findIndex(x=>OVEN_AT.test(x));if(i<0||st.slice(0,i+1).some(x=>/nagrzej|rozgrzej piekarnik|włącz piekarnik|nagrzanego piekarnika|nagrzanym piekarniku/i.test(x)))return st;
+ const T=(st[i].match(/(\d{3})°C/)||[])[1];if(!T)return st;const j=preheatIdx(st,i);
  return [...st.slice(0,j),`Włącz piekarnik na ${T}°C (grzanie góra–dół, bez termoobiegu), żeby zdążył się nagrzać. Nagrzewanie trwa ok. 15 minut – w tym czasie przygotuj resztę.`,...st.slice(j)]}
 // Mleko w proszku w przepisach bez drożdży: dopisz je do pierwszego kroku z mąkami
 function withMilk(st,r){const l=(r.lines||[]).find(x=>x.key==="milkpow");if(!l)return st;const i=st.findIndex(x=>/mąk/i.test(x));if(i<0)return st;
@@ -924,7 +931,7 @@ function findTimes(t){const out=[];let m;
  if(!out.length){if(/nagrzej piekarnik/i.test(t))out.push(900);if(/ugotuj (część )?ziemniak/i.test(t))out.push(1200);
   if(/całkowicie wystudź|\bwystudź/i.test(t))out.push(1800);else if(/przestudź|ostudź/i.test(t))out.push(600)}
  return [...new Set(out)].filter(x=>x>=5&&x<=54000)}
-const fmtDur=s=>s<60?s+" s":s<7200?(s%60?fmtT(s)+" min":s/60+" min"):Math.round(s/3600)+" godz.";
+const fmtDur=s=>s<60?s+" s":s<7200?(s%60?fmtT(s)+" min":s/60+" min"):String(Math.round(s/360)/10).replace(".",",")+" godz.";
 async function keepAwake(){try{if("wakeLock" in navigator&&!$("cook").hidden)wake=await navigator.wakeLock.request("screen")}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")keepAwake()});
 // Krok wyrastania: jeden przycisk włącza dwa minutniki – „włącz piekarnik” i „koniec wyrastania”
@@ -934,7 +941,7 @@ function riseBtn(t){const r=/(urosn|urośnie|napusz)/i.test(t)&&!/nie jest wyras
 function startRise(v){const [a,p,what]=v.split("|");if(p)startTimer(+p*60,`włącz ${what}`);startTimer(+a*60,"koniec wyrastania – sprawdź, czy urosły (najwyżej 15 min dłużej)")}
 function showStep(){if(!cur)return;if(!cur.view)cur.view=cookView(cur);const n=cur.view.length;ci=Math.max(0,Math.min(n-1,ci));
  $("cookNum").textContent=`Krok ${ci+1} z ${n}`;$("cookText").textContent=cur.view[ci];
- const fr=fryOf(cur.id),isFry=fr&&FRY_STEP.test(cur.view[ci]);
+ const fr=fryOf(cur.id),isFry=fr&&fryStepOk(cur.view[ci]);
  $("cookTimerBtns").innerHTML=(isFry?`<button type="button" class="btn" data-frystart>▶ Licznik ${fr[4]?"gotowania":"smażenia"}: ${frN()} ${fr[2]>1?"partii":"szt."} (${fr[1]?"odwróć po "+fmtDur(fr[0])+", gotowe po "+fmtDur(fr[1]):fmtDur(fr[0])})</button>`:"")
   +riseBtn(cur.view[ci])+findTimes(cur.view[ci]).map(m=>`<button type="button" class="chip" data-timer="${m}">Minutnik ${fmtDur(m)}</button>`).join("")
   +`<button type="button" class="linkbtn" data-report>Zgłoś błąd w tym kroku</button><div data-reportbox hidden></div>`;
@@ -963,20 +970,28 @@ function cookView(c){const b=BAKES.find(x=>x.id===c.id);let s=[...c.steps];if(!b
  const gT=body.querySelector(".frygauge svg"),fryT=gT?tOf((gT.getAttribute("aria-label")||"").replace(/(\d{3}) stopni/,"$1°C")):0,devT=fryT||tOf(li.join(" "));
  const whyHasT=why.some(x=>/\d{3}°C/.test(x));
  // --- urządzenie: słowa i nagrzewanie
- if(k!=="gorenje"){const w=k==="fry"?"nagrzej olej we frytkownicy":k==="air"?"włącz air fryer":"włącz OptiGrill";s=s.map(x=>x.replace(/(włącz|nagrzej|rozgrzej) piekarnik( do \d{3}\s*°C)?/gi,w).replace(/przygotuj olej lub patelnię/gi,k==="fry"?"nagrzej olej we frytkownicy":k==="air"?"przygotuj air fryer":"przygotuj OptiGrill"))}
- const RISE=/odstaw|wyrast|napusz|urosn|urośnie/i,PRE=/(włącz|nagrzej|rozgrzej) (air fryer|optigrill|olej|piekarnik|gofrownic|patelni)|przygotuj (air|optigrill)/i,BK=/\bpiecz(?!eni)|\bsmaż|^na koniec|\bgofrownic|\bgrill|odsmaż|\bsusz w/i;
+ if(k!=="gorenje"){const w=k==="fry"?"nagrzej olej we frytkownicy":k==="air"?"włącz air fryer":"włącz OptiGrill";s=s.map(x=>x.replace(/(włącz|nagrzej|rozgrzej) piekarnik( do \d{3}\s*°C)?/gi,w).replace(/przygotuj (patelnię|air fryer)/gi,k==="fry"?"przygotuj frytkownicę":k==="air"?"przygotuj air fryer":"przygotuj OptiGrill").replace(/nagrzej olej –/gi,k==="fry"?"nagrzej olej we frytkownicy –":"przygotuj urządzenie –"))}
+ const RISE=/odstaw|wyrast|napusz|urosn|urośnie/i,PRE=/(włącz|nagrzej|rozgrzej) (air fryer|optigrill|olej|piekarnik|gofrownic|patelni)|przygotuj (air|optigrill)/i,BK=/\b(?:pod)?piecz(?!eni)|\bsmaż|^na koniec|\bgofrownic|\bgrill|odsmaż|\bsusz w/i;
  const F=s.findIndex(x=>BK.test(x)&&!PRE.test(x)&&!/^po upiecz/i.test(x)),nb=new Set(s.filter(x=>BK.test(x)).flatMap(x=>[...x.matchAll(/(\d{3})\s*°C/g)].map(m=>m[1]))).size;
- let i,afterRise="";if(k==="gorenje"){i=s.findIndex(x=>PRE.test(x));if(i<0||(F>=0&&i>F))i=F<0?s.length:F;
+ let i,afterRise="";if(k==="gorenje"){i=s.findIndex(x=>PRE.test(x));if(i<0||(F>=0&&i>F))i=F<0?s.length:b.family==="pastry"&&/\d{3}°C/.test(s[F])?preheatIdx(s,F):F;
   // „Po około 30 minutach włącz piekarnik” jest w kroku wyrastania – przygotowanie piekarnika dopiero PO nim, nie przed
-  else if(RISE.test(s[i])){afterRise="W trakcie wyrastania, gdy zadzwoni minutnik „włącz piekarnik”: ";i++}}else{i=F<0?s.length:F;if(F>0&&PRE.test(s[F-1])&&!/odstaw|wyrast|napusz|przykryj/i.test(s[F-1]))i=F-1}
+  else if(RISE.test(s[i])&&/Po około \d+ minutach/.test(s[i])){afterRise="W trakcie wyrastania, gdy zadzwoni minutnik „włącz piekarnik”: ";i++}}else{i=F<0?s.length:F;if(F>0&&PRE.test(s[F-1])&&!/odstaw|wyrast|napusz|przykryj/i.test(s[F-1]))i=F-1}
  if(k==="air"||k==="opti"){for(let j=0;j<i;j++)s[j]=s[j].replace(/(Po około \d+ minutach )?(włącz|nagrzej|rozgrzej) (air fryer|optigrill)[^.]*\.\s*/i,"");const n0=s.length;s=s.filter((x,j)=>x.trim()||j>=i);i-=n0-s.length}
  if(k!=="gorenje"){s=s.map(x=>x.replace(/^Na koniec:.*(piekarnik|patelni|kamieni).*$/i,`Na koniec: ${name} – jak w kroku przygotowania.`).replace(/piekarnika/gi,"urządzenia").replace(/piekarniku/gi,"urządzeniu").replace(/piekarnik/gi,"urządzenie"));
   // temperatury i czasy w krokach pieczenia przeliczone pod urządzenie (zamiast dopisku „są do piekarnika”)
-  const own=b.device===k;for(let j=i;j<s.length;j++){if(own||whyHasT||!BK.test(s[j])||/^Na koniec/.test(s[j])||!/\d{3}\s*°C/.test(s[j]))continue;
-   if(k==="air")s[j]=s[j].replace(/(\d{3})\s*°C/g,(_,t)=>Math.min(200,+t-20)+"°C").replace(/(\d+)–(\d+) minut[y]?/g,(_,a,c)=>{const y=Math.round(c*.7);return Math.max(1,Math.round(a*.7))+"–"+y+"\u00a0"+plM(y)}).replace(/(\d+) minut[ęy]?/g,(z,a)=>{const y=Math.max(1,Math.round(a*.7));return y+" "+plM(y)})+" (czasy i temperatury przeliczone na air fryer)";
+  const own=b.device===k;for(let j=i;j<s.length;j++){if(own||whyHasT||(k==="air"&&AIR_SET[b.id])||!BK.test(s[j])||/^Na koniec/.test(s[j])||!/\d{3}\s*°C/.test(s[j]))continue;
+   // przeliczamy tylko zdania o pieczeniu: chłodzenie, studzenie i smażenie w oleju zostają bez zmian
+   if(k==="air")s[j]=s[j].split(/(?<=[.!?])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ])/).map(z=>/zamraż|lodów|schł|odczekaj|stud|olej|smaż|odstaw/i.test(z)?z:z.replace(/(\d{3})\s*°C/g,(_,t)=>Math.min(200,+t-20)+"°C").replace(/(\d+)–(\d+) minut[y]?/g,(_,a,c)=>{const y=Math.round(c*.7);return Math.max(1,Math.round(a*.7))+"–"+y+"\u00a0"+plM(y)}).replace(/(\d+) minut[ęy]?/g,(z,a)=>{const y=Math.max(1,Math.round(a*.7));return y+" "+plM(y)})).join(" ")+" (czasy i temperatury przeliczone na air fryer)";
    else if(devT)s[j]=s[j].replace(/(\d{3})\s*°C/g,devT+"°C")}}
+ if(k==="air"||k==="opti"){for(let j=0;j<s.length;j++)s[j]=s[j].replace(/Rozgrzej suchą patelnię[^.]*\.\s*/,"").replace(/obniż temperaturę oleju/,"obniż temperaturę")}
+ // smażone w air fryerze i patelniowe w OptiGrillu: krok smażenia zamieniony na pieczenie w urządzeniu
+ if(b.family==="pastry"){const A=k==="air"&&AIR_SET[b.id],op=k==="opti"&&f.acc==="plate"&&!b.devSteps&&b.device!=="opti";
+  if(A||op){const j=s.findIndex(x=>/^(smaż|piecz na suchej|rozgrzej olej)/i.test(x));if(j>=0)i=j;
+   if(j>=0)s[j]=A?`Posmaruj z wierzchu olejem i piecz partiami w ${A[0]}°C ${A[1]}–${A[2]} minut, w połowie obróć, aż będą złote. ${b.id==="panierka"?"Mięso w środku musi mieć co najmniej 70°C i nie może być różowe.":"Przełam pierwszą sztukę – środek ma być suchy, nie surowy."}`
+    :"Piecz w zamkniętym OptiGrillu 2–4 minuty, bez obracania, aż pojawią się brązowe plamki."}}
  // --- jeden krok przygotowania urządzenia
  let prep=afterRise+`${name} – przygotuj: `+(why.length?why.join(" ")+" ":"")+(whyHasT?"":(fryT?`termostat ${fryT}°C. `:"")+(li.length?(nb>1&&k!=="gorenje"?"tryb ręczny – temperaturę i czas ustawiaj według kolejnych kroków. ":li.map((x,j)=>j?x.charAt(0).toLowerCase()+x.slice(1):x).join(", ")+". "):"")+(facts.length?facts.join(", ")+". ":""))+(nb>1&&k==="gorenje"?"Przepis ma kilka etapów pieczenia – temperaturę zmieniaj według kolejnych kroków. ":"")+tip.join(" ");
+ if(nb>1&&k==="gorenje"&&F>=0){const t1=(s[F].match(/(\d{3})\s*°C/)||[])[1];if(t1)prep=prep.replace(/temperatura: \d{3}°C/,`temperatura na start: ${t1}°C`)}
  s.splice(i,0,prep.trim());return cap(s)}
 function openCook(){if(!cur)return;ci=0;cur.view=cookView(cur);$("cookTitle").textContent=cur.title;
  $("cookIng").innerHTML="<table>"+cur.lines.map(l=>`<tr data-ing="${l.label}"${l.sub?' class="sub"':""}><td>${l.label}</td><td class="g">${fmt(l.grams)} g</td></tr>`).join("")+"</table>";
@@ -1002,6 +1017,8 @@ const FRY={tortilla:[50,50,1,"Placek"],nalesniki:[75,30,1,"Naleśnik"],pancakes:
 const FRY_DEV={fry:{placki_ziemniaczane:[150,120,4,"Partia"]},opti:{placki_ziemniaczane:[390,0,4,"Partia"]}};
 const fryOf=id=>{const d=(()=>{try{return curDev}catch(e){return "uni"}})();return (FRY_DEV[d]&&FRY_DEV[d][id])||FRY[id]};
 const FRY_STEP=/smaż|patelni|obgotuj|wrzątk|gotuj partiami/i;
+// Licznik tylko w kroku, w którym naprawdę się smaży lub gotuje (nie przy moczeniu, wyrastaniu ani rozgrzewaniu)
+const fryStepOk=x=>FRY_STEP.test(x)&&!/urosn|urośnie|suszonych grzybów|przy smażeniu|– przygotuj:/i.test(x)&&(findTimes(x).length>0||/^smaż/i.test(x));
 let fry=null;
 const frN=()=>{const f=fryOf(cur.id);return Math.max(1,Math.ceil((cur.pcs||1)/f[2]))};
 function fryStart(){const f=fryOf(cur.id),k=1+(calFor(cur.id).time||0)/100;fry={title:cur.title,a:Math.round(f[0]*k),b:Math.round(f[1]*k),word:f[3],float:!!f[4],n:frN(),i:1,phase:f[4]?0:1,end:f[4]?0:Date.now()+f[0]*1000,left:0};renderTimers()}
@@ -1330,7 +1347,7 @@ function gorMode(b){if(b.ovenAlt)return GOR[b.ovenAlt.mode];return NO_OVEN.test(
 // Tryb z wybranym wariantem pary (prefs.gorSteam): „para” = woda w głębokiej blasze na 2. poziomie, wypiek na 3.; „bez” = bez pary
 function gorModeV(b){const m=gorMode(b);if(!m||!m.steam)return m;return prefs.gorSteam==="bez"?Object.assign({},m,{name:m.name.replace(" + para",""),steam:0}):Object.assign({},m,{lvl:"3. poziom"})}
 // Tekst kroków drożdżowych (ovenPlan) w wersji pod Gorenje
-function gorNote(note,b){if(curDev==="air"&&!b.device&&devFit(b,"air").ok!=="no"){const T=tOf(note),mm=minOf(note);return `frytkownica beztłuszczowa Xiaomi, tryb ręczny ${Math.min(200,T?T-20:180)}°C${mm?`, ok. ${Math.round(mm[0]*.7)}–${Math.round(mm[1]*.7)} min`:""} (sprawdzaj wcześniej)`}
+function gorNote(note,b){if(curDev==="air"&&!b.device&&devFit(b,"air").ok!=="no"){const A=AIR_SET[b.id];if(A)return `frytkownica beztłuszczowa Xiaomi, tryb ręczny ${A[0]}°C, ok. ${A[1]}–${A[2]} min, w połowie obróć (sprawdzaj wcześniej)`;const T=tOf(note),mm=minOf(note);return `frytkownica beztłuszczowa Xiaomi, tryb ręczny ${Math.min(200,T?T-20:180)}°C${mm?`, ok. ${Math.round(mm[0]*.7)}–${Math.round(mm[1]*.7)} min`:""} (sprawdzaj wcześniej)`}
  if(!isGor())return note;const m=gorModeV(b);if(!m)return note;
  const where=`blacha na ${m.lvl.replace(/poziom$/,"poziomie")}${m.steam?" (woda w głębokiej blasze pod spodem, na 2. poziomie)":""}`;
  let n=note.replace(/, góra–dół bez termoobiegu/,"").replace(/środkowa półka/,where).replace(/, z parą przez [^(]*\(metalowa blaszka z wrzątkiem na dnie piekarnika\)( – skórka zostaje cienka i miękka)?/,"").replace(/, z parą na początku/,"");
@@ -1378,6 +1395,8 @@ const DEV_SVG={air:'<rect x="5" y="3" width="14" height="18" rx="4"/><rect x="7"
 const devIcon=(k,s=28)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DEV_SVG[k]}</svg>`;
 const L=s=>new Set(s.split(" "));
 const AIR_YES=L("kajzerki hamburger subway bulki_ziarniste bajgle precle drozdzowki cynamonki szneki jagodzianki drozdzowki_budyn rogaliki_drozdzowe buleczki_maslane bulki_czosnkowe croissant rogale_marcinskie pizzerinki paszteciki pierogi_drozdzowe pide cebularze english_muffin naan pita grissini cookies kruche_ciastka biscoff pierniczki krakersy lamance taralli cantucci rogaliki_serowe paluszki_serowe paluchy_francuskie tartaletki muffinki muffinki_wytrawne scones parzone gougeres brownie lava_cake crumble clafoutis");
+// Smażone i patelniowe w air fryerze: własna temperatura i czas [°C, od, do] – 70% czasu smażenia w oleju dałoby surowy środek (szacunek; jak pączki z air fryera 170°C, 9–11 min)
+const AIR_SET={naan:[200,4,6],english_muffin:[180,10,12],paczki:[170,10,12],bomboloni:[170,9,11],langosz:[190,7,9],panzerotti:[190,9,11],oponki:[180,9,11],paczki_serowe:[175,10,12],panierka:[200,12,15]};
 const AIR_PART={
  bread:[L("chleb_jasny chleb_gryczany chleb_ziarnisty chleb_proteinowy chleb_owsiany bagietka ciabatta bulka_tarta chalka brioche babka"),"Tylko mały bochenek lub keks: połowa porcji (do ok. 450 g ciasta), forma do 16 cm. Po 15 minutach przykryj wierzch folią, żeby się nie przypalił."],
  pizza:[L("pizza_patelnia pizza_blacha pizza_neapol pinsa focaccia calzone"),"Jeden placek do 18 cm średnicy naraz, na papierze perforowanym. Dodatki dopiero na podpieczony spód (po 4–5 min)."],
@@ -1399,7 +1418,7 @@ const OPTI_WAFFLE=L("gofry gofry_bialkowe gofry_ziemniaczane gofry_pizzowe");
 const OPTI_TRAY=L("brownie ciasto_jogurtowe placek_kruszonka crumble clafoutis pizza_patelnia focaccia quiche lasagne cookies murzynek");
 const OPTI_PART=L("placki_ziemniaczane placki_twarogowe");
 // Przepisy z OPTI_PART z własną temperaturą, czasem i opisem: [°C, czas, dlaczego]
-const OPTI_SET={placki_ziemniaczane:[230,"6–8 min","Płyty grillowe i placki cienko posmaruj olejem. Placki grubości ok. 7 mm, zamknij pokrywę: 230°C, 6–8 min bez obracania (surowy ziemniak potrzebuje dłużej niż 2–4 min). Wyjdą płaskie, z paskami z grilla i mniej chrupiące niż z patelni."]};
+const OPTI_SET={english_muffin:[165,"8–10 min"],placki_ziemniaczane:[230,"6–8 min","Płyty grillowe i placki cienko posmaruj olejem. Placki grubości ok. 7 mm, zamknij pokrywę: 230°C, 6–8 min bez obracania (surowy ziemniak potrzebuje dłużej niż 2–4 min). Wyjdą płaskie, z paskami z grilla i mniej chrupiące niż z patelni."]};
 const FRY_YES=L("nuggetsy_ziemniaczane paczki bomboloni oponki faworki roze_karnawalowe paczki_serowe panzerotti langosz racuchy tempura panierka parzone");
 const FRY_PART=L("pierogi placki_ziemniaczane");
 const OPTI_T=[110,150,165,190,205,230,255,270];
@@ -1431,14 +1450,14 @@ function fryGauge(t){const p=Math.max(2,Math.min(100,(t-150)/40*100));
  <div class="oil" role="img" aria-label="Olej między MIN 1,6 l a MAX 1,8 l"><div class="tube"><i></i><u class="mx"></u><u class="mn"></u></div><small>MAX 1,8 l<br>MIN 1,6 l</small></div></div>`}
 const batch=n=>`<span class="batch">${'<i></i>'.repeat(Math.min(n,8))}</span>`;
 function devCard(b){const k=curDev;if(k==="uni"||k==="stove")return "";if(k==="gorenje")return gorCard(b);
- const f=devFit(b,k),d=DEVS[k],note=b.bakeNote||"",T=tOf(note),mm=minOf(note);
+ const f=devFit(b,k),d=DEVS[k],note=b.bakeNote||"",T=tOf(note),mm=k==="fry"&&b.id==="parzone"?[2,3]:minOf(note);
  if(f.ok==="no")return `<div class="ovencard no">${devIcon(k,40)}<div><b>${d.short}: nie polecam do tego przepisu</b><span>${f.why}</span><small>Wybierz inne urządzenie powyżej.</small></div></div>`;
  let body="";
- if(k==="air"){const wt=f.ok==="part"?tOf(f.why):0,wm=wt?minOf(f.why):null,done=b.device==="air"||/^frytkownica beztłuszczowa/.test(note),t=wt||(done?T:Math.min(200,T?T-20:180)),m=wm||(mm?(done?mm:[Math.round(mm[0]*.7),Math.round(mm[1]*.7)]):null),ms=m?`${m[0]}–${m[1]} min`:"krócej o 30%";
+ if(k==="air"){const wt=f.ok==="part"?tOf(f.why):0,wm=wt?minOf(f.why):AIR_SET[b.id]?AIR_SET[b.id].slice(1):null,done=b.device==="air"||/^frytkownica beztłuszczowa/.test(note),t=wt||(AIR_SET[b.id]||[])[0]||(done?T:Math.min(200,T?T-20:180)),m=wm||(mm?(done?mm:[Math.round(mm[0]*.7),Math.round(mm[1]*.7)]):null),ms=m?`${m[0]}–${m[1]} min`:"krócej o 30%";
   const two=/bułk|bułecz|ciastk|pączek|rogalik|donut|pizzerin/i.test(b.unit||"");
   body=`<div class="drow">${airDial(t,ms)}${STEPS(["Pokrętłem wybierz „Ręczne”",`Naciśnij, ustaw <b>${t}°C</b>`,`Naciśnij, ustaw <b>${ms}</b>`,"Naciśnij – start"])}</div>
   ${two?airLayers(false):""}
-  <small>Rozgrzej pustą frytkownicę 3–5 min. Ciasto na papierze perforowanym lub w foremce silikonowej, z odstępami, nie wyżej niż do linii MAX. Napis <span class="pilldark">Potrząśnij</span> przy cieście zignoruj – sprawdź tylko kolor.${done?"":" Temperatura o 20°C niższa i czas krótszy niż w piekarniku."}</small>`}
+  <small>Zanim włożysz ciasto, rozgrzej pustą frytkownicę 3–5 min i dopiero wtedy ustaw czas pieczenia. Ciasto na papierze perforowanym lub w foremce silikonowej, z odstępami, nie wyżej niż do linii MAX. Napis <span class="pilldark">Potrząśnij</span> przy cieście zignoruj – sprawdź tylko kolor.${done?"":" Temperatura o 20°C niższa i czas krótszy niż w piekarniku."}</small>`}
  if(k==="opti"){const os=OPTI_SET[b.id],t=os?os[0]:b.device==="opti"&&T?T:f.acc==="waffle"?200:f.acc==="plate"?240:OPTI_T.reduce((a,c)=>Math.abs(c-(T||180))<Math.abs(a-(T||180))?c:a,190),acc=f.acc||"tray";
   const tm=os?os[1]:acc==="waffle"?(mm?`${mm[0]}–${mm[1]} min`:"5–7 min"):acc==="plate"?(b.device?`${mm?mm[0]+"–"+mm[1]:"8–10"} min`:"2–4 min"):(mm?`${mm[0]}–${mm[1]} min`:"wg przepisu");
   body=`${optiPanel(t,acc)}<div class="facts"><span>${tm}</span><span>${acc==="waffle"?"2 gofry naraz":acc==="plate"?"bez obracania":"warstwa do 3 cm"}</span><span>czekaj na sygnał</span></div>

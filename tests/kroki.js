@@ -75,6 +75,16 @@ const DEVN = { air: "Air fryer", opti: "OptiGrill", fry: "Frytkownica", gorenje:
       if (new Set(s).size < s.length) add("duplikat kroku", key);
       if (s.some(x => /NaN|undefined|\b0 g\b|ok\. 0 /.test(x))) add("pusta wartość", key);
       if (v.m && s.some(x => /mikserem/.test(x))) add("mikser przy MUM5", key);
+      // v2.46: logika kolejności
+      if (s.some(x => /Już teraz\s*$/.test(x))) add("urwane zdanie", key);
+      const on = s.findIndex(x => /(włącz|nagrzej) piekarnik/i.test(x)), ov = s.findIndex(x => /(pod)?piecz\S* w \d{3}°C/i.test(x));
+      if (d === "uni" && ov >= 0 && (on < 0 || on > ov)) add("piekarnik włączony po pieczeniu", key);
+      const foam = s.findIndex(x => /ubij[^.]*(białka|jajka)|(białka|jajka)[^.]*ubij/i.test(x));
+      if (d === "uni" && ov >= 0 && foam >= 0 && on > foam) add("piana czeka na piekarnik", key);
+      if (/pampuchy|bao/.test(v.id) && d === "uni" && on >= 0) add("piekarnik przy gotowaniu na parze", key);
+      if (s.filter(x => /^Na koniec: .*(sodow|obgotuj)/.test(x)).length) add("kąpiel w kroku pieczenia", key);
+      if (d === "air" && v.fit !== "no" && s.some(x => /(ok\.|ustaw) 1–2 min/.test(x))) add("air fryer: za krótko", key);
+      if (d === "air" && v.fit !== "no" && s.some(x => /^(smaż|rozgrzej olej)/i.test(x))) add("smażenie w oleju w air fryerze", key);
       if (v.miss) add("punkt karty MUM5 bez kroku", key);
     }
     console.log(`Kroki: ${V.length} kombinacji, błędy JS: ${errs.length}`);

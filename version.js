@@ -1,6 +1,11 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.46.0", d: "21.12.2026", t: ["Bezpieczeństwo: olej grzejesz dopiero pod koniec wyrastania, a nie przez całą godzinę. Przepis na ciasto parzone we frytkownicy olejowej prowadzi teraz do churros, a nie do pieczenia ptysiów w oleju.",
+    "Air fryer: pączki, oponki, langosze i kotlety miały 1–3 minuty, czyli wyszłyby surowe. Mają teraz własne temperatury i czasy (szacunkowe – sprawdź pierwszą sztukę). W OptiGrillu krok smażenia na patelni zamieniony na pieczenie w grillu.",
+    "Piekarnik włączasz we właściwej chwili: w szarlotce przed podpieczeniem spodu, w biszkoptach przed ubijaniem piany, a przy ciastkach razem z chłodzeniem. Pampuchy i bao nie każą już włączać piekarnika.",
+    "Gorenje: przepisy z dwiema temperaturami startują od pierwszej, wyższej. Air fryer: czasy chłodzenia i studzenia nie są już skracane.",
+    "Licznik smażenia i gotowania pojawia się tylko w kroku, w którym jest potrzebny. Bajgle mają osobny krok obgotowania, a w bomboloni, pampuchach, bao i pączkach z air fryera nic się nie powtarza."] },
   { v: "2.45.1", d: "21.12.2026", t: ["Pizza neapolitańska, pita, pinsa i bagietka: bez papieru do pieczenia, bo w tak gorącym piekarniku może się przypalić. Kamień lub blacha grzeją się od początku wyrastania, co najmniej 45 minut. Pizza neapolitańska ma krok z dodatkami, a pinsa jeden, spójny czas pieczenia."] },
   { v: "2.45.0", d: "21.12.2026", t: ["Bezpieczeństwo: wrzątek na parę wlewaj tylko do METALOWEJ blaszki. Rozgrzane szkło lub ceramika mogą pęknąć.",
     "Uzupełnione kroki: kąpiel sodowa w preclach, nadzienie i zwijanie cynamonek, miód w chlebie owsianym, forma do babki. Suszenie bułki tartej i lukier są teraz po pieczeniu.",

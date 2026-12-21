@@ -533,6 +533,12 @@
     { id: "parzone", name: "Ciasto parzone (ptysie, eklery, churros)", category: "Ciasta, biszkopty i desery", rheologyClass: "RHEO_CHEM_LEAVENED_MUFFIN_CHOUX",
       basis: "flour", components: [["milkOrWater", 155], ["butter", 65], ["eggs", 160], ["salt", 1.2], ["sugar", 2.0]],
       unitWeight: 40, defaultCount: 15, unit: "ptyś", bakeNote: "200°C 15 min, potem 180°C 15–20 min", sweet: true,
+      // Olej: tylko churros – ptysie piecze się w piekarniku
+      devFrom: 5, devSteps: k => k === "fry" ? [
+        "We frytkownicy usmażysz churros (ptysi i eklerów tu nie zrobisz – wybierz inne urządzenie). Przełóż ciasto do rękawa z końcówką w kształcie gwiazdki – gładkie churros mogą pękać i pryskać olejem.",
+        "Smaż w oleju rozgrzanym do 180°C: wyciskaj paski długości 10–12 cm i odcinaj nożyczkami. Po 4–5 sztuk naraz, 2–3 minuty, obracając, na złoto.",
+        "Odsącz na ręczniku papierowym i jeszcze ciepłe obtocz w cukrze z cynamonem."
+      ] : null,
       steps: c => [
         `W garnku zagotuj wodę lub mleko (${c.g("milkOrWater")}) z masłem, solą i cukrem.`,
         `Zdejmij z ognia, wsyp od razu wszystkie mąki (${c.flour}) i energicznie mieszaj.`,
