@@ -159,6 +159,8 @@
    * @property {string} bakeNote
    * @property {boolean} [sweet]  filtr smaku: tylko mąki neutralne i łagodne
    */
+  // Papier do pieczenia zwykle wytrzymuje 220–250°C – powyżej kładziemy ciasto bez papieru
+  const NO_PAPER = "Formuj na cienkiej metalowej blaszce posmarowanej olejem i oprószonej mąką ryżową, bez papieru do pieczenia – zwykle wytrzymuje tylko 220–250°C, a tu jest goręcej.";
   /** @type {Bake[]} */
   const BAKES = [
     // RHEO_POURABLE_HIGH_HYDRATION
@@ -170,10 +172,13 @@
     // RHEO_FREE_STANDING_LOAF
     { id: "chleb_jasny", name: "Chleb jasny",           rheologyClass: "RHEO_FREE_STANDING_LOAF", salt: 2.0, yeastDry: 1.45, fat: 2, sugar: 1, eggs: 0, unitWeight: 700, defaultCount: 1, unit: "bochenek", bakeNote: "220°C 15 min, potem 200°C 40 min" },
     { id: "chleb_gryczany", boldByDesign: true, preferFlour: { gry: 0.3 }, name: "Chleb gryczany / ciemny", rheologyClass: "RHEO_FREE_STANDING_LOAF", salt: 2.0, yeastDry: 1.45, fat: 2, sugar: 1, eggs: 0, unitWeight: 700, defaultCount: 1, unit: "bochenek", bakeNote: "220°C 15 min, potem 200°C 45 min" },
-    { id: "bagietka",    name: "Bagietka",              rheologyClass: "RHEO_FREE_STANDING_LOAF", salt: 2.0, yeastDry: 1.45, fat: 2, sugar: 0, eggs: 0, unitWeight: 300, defaultCount: 2, unit: "bagietka", bakeNote: "240°C, 25 min z parą" },
+    { id: "bagietka",    name: "Bagietka",              rheologyClass: "RHEO_FREE_STANDING_LOAF", salt: 2.0, yeastDry: 1.45, fat: 2, sugar: 0, eggs: 0, unitWeight: 300, defaultCount: 2, unit: "bagietka", bakeNote: "240°C, 25 min z parą", noPaper: true },
     // RHEO_TENSILE_SHAPED
-    { id: "pizza_neapol", name: "Pizza neapolitańska",  rheologyClass: "RHEO_TENSILE_SHAPED", salt: 2.2, yeastDry: 1.45, fat: 4, sugar: 0, eggs: 0, unitWeight: 220, defaultCount: 3, unit: "pizza", bakeNote: "250–300°C, 6–8 min, najlepiej na kamieniu" },
-    { id: "pita",        name: "Pita",                  rheologyClass: "RHEO_TENSILE_SHAPED", salt: 2.0, yeastDry: 1.45, fat: 4, sugar: 1, eggs: 0, unitWeight: 90, defaultCount: 8, unit: "placek", bakeNote: "260°C, 4–5 min" },
+    { id: "pizza_neapol", name: "Pizza neapolitańska",  rheologyClass: "RHEO_TENSILE_SHAPED", salt: 2.2, yeastDry: 1.45, fat: 4, sugar: 0, eggs: 0, unitWeight: 220, defaultCount: 3, unit: "pizza", bakeNote: "250–300°C, 6–8 min, najlepiej na kamieniu", hotStone: true,
+      shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "część", "części", "części")} po około ${c.pw} g. ${NO_PAPER} Mokrymi dłońmi rozciągnij każdą na koło o średnicy ok. ${Math.round(24 * Math.sqrt(c.pw / 220))} cm, z grubszym brzegiem.`,
+      preBake: "Posmaruj wyrośnięte placki sosem pomidorowym, zostawiając brzeg, ułóż odsączoną mozzarellę i skrop oliwą. Zsuń pizzę na rozgrzany kamień albo postaw na nim całą blaszkę." },
+    { id: "pita",        name: "Pita",                  rheologyClass: "RHEO_TENSILE_SHAPED", salt: 2.0, yeastDry: 1.45, fat: 4, sugar: 1, eggs: 0, unitWeight: 90, defaultCount: 8, unit: "placek", bakeNote: "260°C, 4–5 min", hotStone: true,
+      shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "kawałek", "kawałki", "kawałków")} po około ${c.pw} g. ${NO_PAPER} Z każdego zrób kulkę i rozpłaszcz mokrymi dłońmi na równy placek grubości ok. 6 mm.` },
     { id: "naan",        name: "Naan",                  rheologyClass: "RHEO_TENSILE_SHAPED", salt: 1.8, yeastDry: 1.45, fat: 6, sugar: 3, eggs: 0, unitWeight: 100, defaultCount: 6, unit: "placek", bakeNote: "sucha patelnia, ok. 2 min na stronę" },
     { id: "hamburger",   name: "Bułki hamburgerowe",    rheologyClass: "RHEO_TENSILE_SHAPED", salt: 1.8, yeastDry: 1.45, fat: 7, sugar: 5, eggs: 8, unitWeight: 90, defaultCount: 8, unit: "bułka", bakeNote: "200°C, 18 min" },
     { id: "subway",      name: "Bułki subway / hot dog", rheologyClass: "RHEO_TENSILE_SHAPED", salt: 1.8, yeastDry: 1.45, fat: 6, sugar: 4, eggs: 5, unitWeight: 110, defaultCount: 6, unit: "bułka", bakeNote: "200°C, 20 min" },
@@ -297,8 +302,8 @@
     { id: "bao", name: "Bułeczki bao (na parze, do nadziewania)", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.6, yeastDry: 1.5, fat: 6, sugar: 8, eggs: 0, unitWeight: 50, defaultCount: 12, unit: "bułeczka", bakeNote: "na parze, pod przykryciem, 12–14 min",
       shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "kulkę", "kulki", "kulek")} po około ${c.pw} g. Każdą rozwałkuj na owal grubości 5 mm, posmaruj odrobiną oleju i złóż na pół (zostanie kieszonka do nadziewania). Ułóż na kwadratach papieru do pieczenia.`,
       preBake: "Gotuj na parze (woda nie może dotykać bułeczek), pod przykryciem, 12–14 minut. Nie podnoś pokrywki przez pierwsze 10 minut. Nadziewaj pieczonym boczkiem, kurczakiem w sosie, ogórkiem i kolendrą." },
-    { id: "pinsa", name: "Pinsa rzymska", rheologyClass: "RHEO_TENSILE_SHAPED", hydration: 85, salt: 2.2, yeastDry: 1.2, fat: 3, sugar: 0, eggs: 0, unitWeight: 300, defaultCount: 2, unit: "pinsa", bakeNote: "250°C, 10–12 min",
-      shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "część", "części", "części")} po około ${c.pw} g. Na papierze do pieczenia, mokrymi dłońmi, rozciągnij każdą w owal ok. 30 × 20 cm, z grubszym brzegiem. Pinsa najlepiej wychodzi z wyrastania w lodówce przez noc.`,
+    { id: "pinsa", name: "Pinsa rzymska", rheologyClass: "RHEO_TENSILE_SHAPED", hydration: 85, salt: 2.2, yeastDry: 1.2, fat: 3, sugar: 0, eggs: 0, unitWeight: 300, defaultCount: 2, unit: "pinsa", bakeNote: "250°C, 10–12 min", hotStone: true,
+      shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "część", "części", "części")} po około ${c.pw} g. ${NO_PAPER} Mokrymi dłońmi rozciągnij każdą w owal ok. 30 × 20 cm, z grubszym brzegiem. Pinsa najlepiej wychodzi z wyrastania w lodówce przez noc.`,
       preBake: "Piecz na rozgrzanej blasze lub kamieniu: najpierw 6 minut z samą oliwą, potem dodaj sos, mozzarellę i dodatki i piecz jeszcze 4–6 minut." },
     { id: "panzerotti", name: "Panzerotti (smażone pierożki z pomidorem i mozzarellą)", rheologyClass: "RHEO_LAMINATED_ROLLED_STUFFED", salt: 2.0, yeastDry: 1.45, fat: 6, sugar: 2, eggs: 0, unitWeight: 75, defaultCount: 8, unit: "panzerotto", bakeNote: "smażenie w 175°C",
       shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "kulkę", "kulki", "kulek")} po około ${c.pw} g. Każdą rozwałkuj na papierze na koło o średnicy ok. 14 cm. Na połowę nałóż łyżkę gęstej passaty i kawałki odsączonej mozzarelli, złóż na pół i bardzo dokładnie zlep brzegi widelcem.` },
@@ -341,7 +346,7 @@
     english_muffin: [0, 7, 9, "griddle"], brioche: [190, 15, 18], placek_kruszonka: [180, 30, 35],
     chleb_ziarnisty: [220, 50, 55, "twoStage"], chleb_owsiany: [200, 45, 50], bulki_ziarniste: [220, 18, 20, "steam"], cebularze: [230, 12, 14], pide: [230, 12, 14],
     bulki_czosnkowe: [190, 22, 25], szneki: [180, 18, 20], drozdzowki_budyn: [180, 18, 20], jagodzianki: [180, 18, 20], strucla_makowa: [175, 35, 40], rogaliki_drozdzowe: [180, 13, 15],
-    croissant: [200, 18, 20], rogale_marcinskie: [180, 22, 25], pinsa: [250, 10, 12], panzerotti: [175, 0, 0, "fry"], bomboloni: [170, 0, 0, "fry"], paska: [175, 45, 50],
+    croissant: [200, 18, 20], rogale_marcinskie: [180, 22, 25], pinsa: [250, 10, 12, "stone"], panzerotti: [175, 0, 0, "fry"], bomboloni: [170, 0, 0, "fry"], paska: [175, 45, 50],
     pizzerinki: [220, 12, 14], chleb_proteinowy: [220, 50, 55, "twoStage"], bulka_tarta: [220, 45, 55, "twoStage"]
     // bao: na parze – bez piekarnika
     // pampuchy: na parze – bez piekarnika (ovenPlan zwraca null, używany bakeNote)

@@ -272,7 +272,7 @@
       // poszerzają ciastka (Figoni; Pareyt 2009), skrobia kukurydziana zwiększa, białko zmniejsza rozlewanie (Mancebo 2016),
       // dłuższe chłodzenie zmniejsza rozlewanie. Spoiwo daje Schär Mix B (psyllium + HPMC) – bez dodatkowego psyllium.
       // Zimne masło wcierane (bez napowietrzania), jajko jako białko, soda 0,6%.
-      // 21.12.2026: upieczone przez użytkownika; na jego prośbę usunięta próba 3 sztuk – zwykły przepis, proporcje bez zmian.
+      // 21.12.2026: upieczone przez użytkownika, wyszły dobrze; na jego prośbę usunięta próba 3 sztuk – zwykły przepis, proporcje bez zmian.
       basis: "flour", components: [["coldButter", 40], ["brownSugar", 52], ["sugar", 8], ["eggs", 20], ["cinnamon", 2.4], ["speculoos", 1.3], ["bakingSoda", 0.6], ["salt", 1.0]],
       unitWeight: 14, defaultCount: 40, unit: "ciastko", bakeNote: "170°C, 12–15 min", sweet: true, prefer: { mixc: 0.5, mixb: 0.5 },
       steps: c => [

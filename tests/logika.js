@@ -21,5 +21,6 @@ E(m("chleb_jasny",{temp:-10})/m("chleb_jasny",{})<=1.12,"podwójna korekta tempe
 // 3. Kroki zgodne z nazwą i kolejnością
 const c={pcs:8,pw:90};E(/cynamon/.test(B("cynamonki").shapeStep(c)),"cynamonki bez cynamonu");E(/sody/.test(B("precle").preBake),"precle bez sody");E(B("chleb_owsiany").sugarWord==="miód","chleb owsiany bez miodu");
 for(const b of G.BAKES)E(!/[Pp]o upieczeniu/.test(b.preBake||""),`${b.id}: „po upieczeniu” przed pieczeniem`);
+for(const b of G.BAKES)if(b.oven===undefined||b.oven.temp>=240||b.hotStone){const n=/(2[4-9]\d|300)°C/.test(b.bakeNote);if(n)E(b.noPaper||(b.shapeStep&&/bez papieru/.test(b.shapeStep(c))),`${b.id}: papier przy ${b.bakeNote.slice(0,60)}`)}
 E(G.scaleMarks("⟦250⟧ g, ⟦2–3|jabłko|jabłka|jabłek⟧, ⟦1,5–2,0⟧ kg",2)==="500 g, 4–6 jabłek, 3–4 kg","scaleMarks ×2");
 console.log(`Logika: błędy ${err.length}`);err.forEach(x=>console.log(" -",x));process.exit(err.length?1:0);
