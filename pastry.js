@@ -270,9 +270,10 @@
       // 20.12.2026: wersja 3 po rozlaniu wersji 1 (19.12). Analiza Claude + Muse + badania: cukier rozpuszczony w syrop i miód
       // poszerzają ciastka (Figoni; Pareyt 2009), skrobia kukurydziana zwiększa, białko zmniejsza rozlewanie (Mancebo 2016),
       // dłuższe chłodzenie zmniejsza rozlewanie. Spoiwo daje Schär Mix B (psyllium + HPMC) – bez dodatkowego psyllium.
-      // Zimne masło wcierane (bez napowietrzania), jajko jako białko, soda 0,6%. NIESPRAWDZONE – czeka na próbę 3 sztuk.
+      // Zimne masło wcierane (bez napowietrzania), jajko jako białko, soda 0,6%.
+      // 21.12.2026: upieczone przez użytkownika; na jego prośbę usunięta próba 3 sztuk – zwykły przepis, proporcje bez zmian.
       basis: "flour", components: [["coldButter", 40], ["brownSugar", 52], ["sugar", 8], ["eggs", 20], ["cinnamon", 2.4], ["speculoos", 1.3], ["bakingSoda", 0.6], ["salt", 1.0]],
-      unitWeight: 14, defaultCount: 40, unit: "ciastko", bakeNote: "170°C, 13 min (najpierw próba 3 sztuk)", sweet: true, prefer: { mixc: 0.5, mixb: 0.5 },
+      unitWeight: 14, defaultCount: 40, unit: "ciastko", bakeNote: "170°C, 12–15 min", sweet: true, prefer: { mixc: 0.5, mixb: 0.5 },
       steps: c => [
         `Masło (${c.g("coldButter")}) pokrój w kostkę ok. 1 cm i włóż na 10–15 minut do zamrażarki.`,
         `Mąki (${c.flour}) wymieszaj bardzo dokładnie z cukrem muscovado (${c.g("brownSugar")}), białym cukrem (${c.g("sugar")}), sodą (${c.g("bakingSoda")}), solą, cynamonem (${c.g("cinnamon")}) i przyprawami speculoos (${c.g("speculoos")}). Przyprawy speculoos to imbir i kardamon po 4 części, gałka i ziele angielskie po 2, goździki 1 część i szczypta białego pieprzu. Rozetrzyj palcami grudki muscovado, żeby soda i goździki nie zostały w gniazdach – byłyby gorzkie. Bez miodu i syropu: od nich ciastka się rozlewają.`,
@@ -282,11 +283,9 @@
         "Płat ciasta razem z papierem przykryj i schłódź w lodówce co najmniej 2 godziny, najlepiej przez noc – przyprawy lepiej się przegryzą, a ciasto mniej się rozleje.",
         `Wytnij prostokąty 8 × 4 cm (wyjdzie ok. ${c.pcs} sztuk). Resztki rozwałkuj jeszcze raz, ale nie po raz trzeci. Ułóż na blasze z papierem co 1,5 cm i nakłuj każde wykałaczką w 5–6 miejscach.`,
         "Blachę z ciastkami włóż na 15–20 minut do zamrażarki.",
-        "Za pierwszym razem zmierz linijką jedno surowe ciastko. Upiecz najpierw tylko 3 sztuki: 13 minut w 170°C. Brzegi mają być wyraźnie ciemniejsze, środek matowy.",
-        "Gdy próbne ostygną, zmierz to samo ciastko. Do ok. 84 × 42 mm jest dobrze – piecz resztę tak samo. Urosło bardziej albo zniknęły brzegi – nie piecz reszty, tylko zgłoś to w „Jak wyszło?”.",
-        "Piecz resztę po jednej blasze, na środkowej półce, 12–15 minut. Po 8 minutach obróć blachę. Nie czekaj, aż środek ściemnieje – muscovado szybko robi się gorzkie.",
+        "Piecz w 170°C po jednej blasze, na środkowej półce, 12–15 minut. Po 8 minutach obróć blachę. Gotowe, gdy brzegi są wyraźnie ciemniejsze, a środek matowy. Nie czekaj, aż środek ściemnieje – muscovado szybko robi się gorzkie.",
         "Zostaw ciastka 5 minut na blasze, potem przełóż na kratkę. Chrupiące stają się dopiero po 45–60 minutach: mają łamać się z trzaskiem, nie zginać. Przechowuj w szczelnym szklanym słoju do 2–3 tygodni.",
-        "Krem jak Biscoff Creamy (słoik ok. 400 g, skład jak w oryginale: ok. 58% ciastek, olej, cukier): 230 g ostudzonych ciastek zmiel w blenderze na pył. Dodaj 120 g oleju rzepakowego, 50 g cukru pudru i szczyptę soli. Miksuj blenderem 5–8 minut z przerwami, aż masa będzie gładka i błyszcząca. Przełóż do wyparzonego słoika. Bez nabiału, więc postoi w szafce 2–3 tygodnie. Gęstnieje po schłodzeniu, a gdy jest za gęsty, dodaj łyżkę oleju."
+        "Jeśli chcesz, zrób z części ciastek krem jak Biscoff Creamy (słoik ok. 400 g, skład jak w oryginale: ok. 58% ciastek, olej, cukier): 230 g ostudzonych ciastek zmiel w blenderze na pył. Dodaj 120 g oleju rzepakowego, 50 g cukru pudru i szczyptę soli. Miksuj blenderem 5–8 minut z przerwami, aż masa będzie gładka i błyszcząca. Przełóż do wyparzonego słoika. Bez nabiału, więc postoi w szafce 2–3 tygodnie. Gęstnieje po schłodzeniu, a gdy jest za gęsty, dodaj łyżkę oleju."
       ] },
     { id: "faworki", name: "Chruściki (faworki)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
       basis: "flour", components: [["yolks", 28], ["sourCream", 38], ["meltedButter", 8], ["powderedSugar", 5], ["vinegarOrSpirit", 4], ["psy", 1.0], ["bakingPowder", 0.5], ["salt", 0.5]],

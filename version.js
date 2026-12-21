@@ -1,6 +1,7 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.44.1", d: "21.12.2026", t: ["Ciastka Biscoff: zwykły przepis, bez pieczenia 3 sztuk na próbę i mierzenia linijką. Całą blachę pieczesz od razu: 170°C, 12–15 minut. Proporcje bez zmian."] },
   { v: "2.44.0", d: "20.12.2026", t: ["Przegląd wszystkich przepisów z badaniami i sprawdzonymi blogami bezglutenowymi. Poprawione: clafoutis (mniej mąki, więcej jajek i mleka – konsystencja budyniu), naleśniki (więcej jajek, mniej się rwą), cookies (więcej cukru, bliżej oryginału) i kolejność kroków w cookies.",
     "Lava cake: mniej mąki na czekoladę (jak w sprawdzonych przepisach), żeby środek był płynny. Chlebek bananowy: więcej bananów, masła i cukru – był chudszy niż wszystkie wzorce i mógł wyjść suchy. Oponki serowe: mniej sody (było jej więcej niż w sprawdzonych przepisach – groził posmak mydła). Wszystkie trzy niesprawdzone – oceń je w „Jak wyszło?”."] },
   { v: "2.43.0", d: "20.12.2026", t: ["Nowy przepis na ciastka Biscoff po analizie badań i drugiej opinii: zimne masło wcierane zamiast ucierania, więcej muscovado, jajko, pełne przyprawy speculoos, mieszanka pół na pół Schär Mix C i Mix B (spoiwo jest już w Mix B), ciasto 4 mm chłodzone przez noc.",
