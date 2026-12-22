@@ -91,7 +91,12 @@ details .inner{display:grid;gap:10px;margin-top:12px}
 .cooknav{display:flex;gap:12px;max-width:760px;margin:0 auto;width:100%}
 .cooknav .btn{flex:1;padding:16px;font-size:1.1rem}
 .cooknav .btn:disabled{opacity:.4}
-.cooking{max-width:760px;margin:0 auto;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-sizing:border-box;flex:none;max-height:42vh;overflow-y:auto;overscroll-behavior:contain}
+.cooking{max-width:760px;margin:0 auto;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-sizing:border-box;flex:none}
+/* Szybki podgląd: cała lista naraz, drobniej i w dwóch kolumnach, bez przewijania */
+#cook .cooking{padding:8px 14px}#cook .cooking table,#cook .cooking tbody{display:block;margin:0;width:100%}#cook .cooking tbody{columns:2;column-gap:20px}
+#cook .cooking tr{display:flex;gap:8px;justify-content:space-between;align-items:center;break-inside:avoid;min-height:28px;border-bottom:1px solid var(--line)}
+#cook .cooking td{display:block;border:0;padding:3px 0;font-size:.85rem;line-height:1.2}#cook .cooking td.g{white-space:nowrap;font-size:.9rem}#cook .cooking .inghint{margin:4px 0 0;font-size:.8rem}
+#cook:has(#cookIng:not([hidden])) #cookText{font-size:1.15rem;line-height:1.35}#cook:has(#cookIng:not([hidden])) .cookstep{gap:8px;flex:0 0 auto;margin-block:auto 0}
 .cooktimers,.timerbadge{display:grid;gap:8px;max-width:760px;margin:0 auto;width:100%}
 .timer{display:flex;align-items:center;gap:12px;justify-content:space-between;background:var(--accent-soft);border-radius:10px;padding:10px 14px}
 .timer,.fry{cursor:pointer}.timergo{flex:1;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:32px}.timergo small{display:block;font-size:.8rem;text-decoration:underline;opacity:.8}
