@@ -28,6 +28,13 @@ const srv=http.createServer((q,r)=>{let p=q.url.split("?")[0];if(p==="/")p="/ind
   // zamknięcie bieżącej karty
   await vis('[data-tabx="1"]').click();assert.equal(await g.locator("#cook [data-tab]").count(),0);assert.equal(await num(),a);assert.equal(await g.evaluate(()=>tabs.length+"|"+$("bake").value),"1|cynamonki");
   await vis("[data-tabadd]").click();await vis('[data-tabx="0"]').click();assert.equal(await g.evaluate(()=>tabs.length),1,"zamknięcie karty w tle");
+  // zamknięcie gotowania i powrót: ten sam krok (też po ponownym wybraniu przepisu, zmianie ilości i przeładowaniu), od początku tylko po „Koniec”
+  if(await g.isVisible("#cook"))await g.click("[data-cookclose]");await pick("szarlotka");await g.waitForTimeout(30);await g.click("[data-cook]");for(let i=0;i<4;i++)await g.click("[data-cooknext]");
+  const n5=await num();await g.click("[data-cookclose]");assert(/Wróć do kroku 5 z/.test(await g.textContent("#out [data-cook]")),"przycisk powrotu");await shot("7-powrot-do-kroku");await g.click("#out [data-cook]");assert.equal(await num(),n5,"krok po zamknięciu");
+  await g.click("[data-cookclose]");await pick("szarlotka");await g.evaluate(()=>{$("count").value=2;calc()});await g.click("#out [data-cook]");assert.equal(await num(),n5,"krok po ponownym wyborze i zmianie ilości");
+  await g.click("[data-cookclose]");await g.waitForTimeout(700);await g.reload();await g.waitForTimeout(700);await g.click("#out [data-cook]");assert.equal(await num(),n5,"krok po przeładowaniu");
+  while(await g.isVisible("#cook"))await g.click("[data-cooknext]");assert(/^Gotuj/.test(await g.textContent("#out [data-cook]")));await g.click("#out [data-cook]");assert.equal(await g.evaluate(()=>ci),0,"po „Koniec” od początku");
+  await g.click("[data-cooknext]");await g.click("[data-cookclose]");await g.click("[data-cookreset]");assert.equal(await g.evaluate(()=>ci),0,"Zacznij od początku");await g.click("[data-cookclose]");
   // ostrzeżenie o wspólnym piekarniku
   const two=async(x,y)=>{await g.evaluate(()=>{if(!$("cook").hidden)closeCook();tabs=[{fresh:false,s:null}];act=0;fry=null;setDev("uni")});await pick(x);await g.evaluate(()=>addTab());await pick(y);await g.waitForTimeout(30);return g.evaluate(()=>ovenClash().replace(/<[^>]+>/g," "))};
   let w=await two("szarlotka","cynamonki");console.log(" ",w);assert(/różne temperatury|potrzebny w obu/.test(w)&&/1\. Cynamonki/.test(w)&&/nie może czekać/.test(w));await shot("5-piekarnik");
