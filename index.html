@@ -77,6 +77,10 @@ details .inner{display:grid;gap:10px;margin-top:12px}
 .rtx{font:inherit;font-size:1.25rem;line-height:1;color:var(--muted);background:none;border:0;min-width:40px;cursor:pointer}
 .rtadd{font:inherit;font-size:.92rem;font-weight:600;color:var(--accent);background:none;border:1px dashed var(--accent);border-radius:12px;padding:6px 14px;min-height:44px;cursor:pointer;white-space:nowrap;flex:none}
 .rtadd.one{font-size:1.3rem;min-width:44px;padding:0}
+.rtwarn{flex:none;background:var(--warn-soft);color:var(--warn);border:1px solid var(--gold);border-radius:12px;padding:0 14px;position:relative;z-index:1}
+.rtwarn[hidden]{display:none}.wrap .rtabs.onrec+.rtwarn:not([hidden]){margin:-24px 0 34px}
+.rtwarn details,.rtwarn details[open]{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
+.rtwarn summary{cursor:pointer;font-weight:600;padding:11px 0;line-height:1.35}.rtwarn p{margin:0 0 12px;color:var(--fg);line-height:1.45}
 #cookText.prep{white-space:pre-line;font-size:1.12rem;line-height:1.45}
 .prepnote ul{margin:2px 0 8px;padding-left:1.2em}.prepnote .prept{color:var(--muted);margin-top:4px}
 .cookbar{display:flex;align-items:center;gap:10px;justify-content:space-between}
@@ -383,7 +387,7 @@ li.mumli{color:var(--accent)}
 
 <div class="wrap">
 <main>
-<div class="rtabs" data-rtabs role="group" aria-label="Otwarte przepisy"></div>
+<div class="rtabs" data-rtabs role="group" aria-label="Otwarte przepisy"></div><div class="rtwarn" data-rtwarn role="status" hidden></div>
 <div class="view" id="vStart">
 <header class="top">
 <div class="brand"><span class="brandmark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FBF7F1" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M12 7c-2-2-5-2-5-2s0 3 2 5M12 7c2-2 5-2 5-2s0 3-2 5M12 12c-2-2-5-2-5-2s0 3 2 5M12 12c2-2 5-2 5-2s0 3-2 5"/><path d="M4 20L20 4" stroke="#E8A33D"/></svg></span><span>Bez glutenu</span></div>
@@ -482,7 +486,7 @@ li.mumli{color:var(--accent)}
 </div></div>
 
 <div id="cook" class="cook" hidden role="dialog" aria-modal="true" aria-labelledby="cookTitle">
- <div class="rtabs" data-rtabs role="group" aria-label="Otwarte przepisy"></div>
+ <div class="rtabs" data-rtabs role="group" aria-label="Otwarte przepisy"></div><div class="rtwarn" data-rtwarn role="status" hidden></div>
  <div class="cookbar"><button type="button" class="btn ghost" data-cookclose="1">Zamknij</button><b id="cookTitle"></b><button type="button" class="btn ghost" data-cooking="1">Składniki</button></div>
  <div id="cookTimers" class="cooktimers"></div>
  <div id="cookIng" class="cooking" hidden></div>
@@ -1197,12 +1201,37 @@ const MAX_TABS=4;let tabs=[{fresh:false,s:null}],act=0;
 const bakeName=id=>(BAKES.find(b=>b.id===id)||{}).name||"Przepis";
 const shortName=s=>{const n=s.replace(/\s*\(.*$/,"");return n.length>22?n.slice(0,21).trim()+"…":n};
 const viewLen=()=>cur?(cur.view||(cur.view=stepsOf(cur))).length:0; // cur.view znika po każdym przeliczeniu
-const capture=()=>({bake:$("bake").value,mode,src,count:$("count").value,portion:$("portion").value,grams:$("grams").value,dev:curDev,mum:useMum,cook:!$("cook").hidden,ci,n:ci>0||!$("cook").hidden?viewLen():0,ing:!$("cookIng").hidden,done:[...doneIng],doneSig,fry,view});
+const capture=()=>({bake:$("bake").value,mode,src,count:$("count").value,portion:$("portion").value,grams:$("grams").value,dev:curDev,mum:useMum,cook:!$("cook").hidden,ci,n:ci>0||!$("cook").hidden?viewLen():0,ing:!$("cookIng").hidden,done:[...doneIng],doneSig,fry,view,need:needOf()});
+// Co i kiedy zajmuje przepis: urządzenie, temperatury kolejnych pieczeń, ostatni krok pieczenia (po nim konfliktu już nie ma)
+function needOf(){if(!cur)return null;if(cur.need!==undefined)return cur.need;const b=BAKES.find(x=>x.id===cur.id);if(!b)return null;
+ const fit=["air","opti","fry"].includes(curDev)&&devFit(b,curDev).ok!=="no",k=fit?curDev:b.device||(NO_OVEN.test(b.bakeNote)&&!/potem \d{3}°C/.test(b.bakeNote)?null:"oven");
+ if(!k)return cur.need=null;viewLen();let last=-1;const t=[];
+ cur.view.forEach((x,i)=>{if(/^(Czy już|Przygotuj wcześniej|Włącz piekarnik)/.test(x)||/– przygotuj:/.test(x))return;
+  x.split(/(?<=[.!?])\s+/).forEach(z=>{if(k==="oven"&&/olej|smaż/i.test(z)||!/piecz|na koniec|susz|smaż|frytkownic|optigrill/i.test(z))return;
+   if(k!=="oven"&&/na koniec|optigrill|smaż/i.test(z))last=i;const m=[...z.matchAll(/(\d{3})(?:–\d{3})?°C/g)].map(a=>+a[1]).filter(v=>v>=100);if(m.length){t.push(...m);last=i}})});
+ if(!t.length)t.push(...[...b.bakeNote.matchAll(/(\d{3})(?:–\d{3})?°C/g)].map(a=>+a[1]));
+ if(last<0){cur.view.forEach((x,i)=>{if(!/^(Czy już|Przygotuj wcześniej|Włącz piekarnik)/.test(x)&&/(?<![a-ząćęłńóśźż])(piecz|wstaw|włóż do piek|zamknij)/i.test(x))last=i});if(last<0)last=cur.view.length-1}
+ if(k==="oven"&&!t.length)return cur.need=null;const plus=b.bakeNote.match(/(\d+) min[^+]*\+ \d+–(\d+) min/);return cur.need={k,t,last,min:plus?+plus[1]+ +plus[2]:(minOf(b.bakeNote)||[0,0])[1],yeast:b.family==="yeast"}}
+const NEED_T={oven:["Piekarnik","piekarnika"],air:["Air fryer","air fryera"],opti:["OptiGrill","OptiGrilla"],fry:["Frytkownica olejowa","frytkownicy"]};
+// Ostrzeżenie, gdy otwarte karty potrzebują tego samego urządzenia: kolejność (najpierw drożdżowe – nie mogą czekać, potem od niższej temperatury)
+function ovenClash(){const l=tabs.map((t,i)=>{if(t.fresh)return null;const on=i===act,n=on?needOf():t.s&&t.s.need;if(!n||(on?ci:t.s.ci)>n.last)return null;return{...n,name:shortName(bakeName(on?$("bake").value:t.s.bake))}}).filter(Boolean),out=[];
+ for(const k in NEED_T){const g=l.filter(x=>x.k===k);if(g.length<2)continue;
+  g.sort((a,b)=>(b.yeast-a.yeast)||(a.yeast?a.min-b.min:0)||((a.t[0]||0)-(b.t[0]||0)));
+  const T=x=>[...new Set(x.t)].join(" → ")+"°C",all=g.flatMap(x=>x.t),df=Math.max(...all)-Math.min(...all),same=df<10,tips=[`Kolejność: ${g.map((x,i)=>`${i+1}. ${x.name}${x.min?` (ok. ${x.min} min)`:""}`).join(", ")}.`];
+  if(g[0].yeast&&!g[1].yeast)tips.push("Drożdżowe idzie pierwsze, bo wyrośnięte ciasto nie może czekać.");
+  if(g[1].yeast)tips.push(`Ciasto „${g[1].name}” zacznij${g[0].min?` ok. ${Math.ceil((g[0].min+15)/5)*5} minut`:""} później, żeby nie przerosło w kolejce.`);
+  if(k==="oven")for(let i=1;i<g.length;i++){const a=g[i-1].t[g[i-1].t.length-1],b=g[i].t[0];if(a-b>=10)tips.push(`Po „${g[i-1].name}” uchyl drzwiczki i poczekaj, aż piekarnik ostygnie do ${b}°C.`);else if(b-a>=10)tips.push(`Po „${g[i-1].name}” podgrzej piekarnik do ${b}°C, zanim włożysz następne.`)}
+  if(same)tips.push(k==="oven"?`Temperatura jest ${df?"prawie ":""}ta sama, więc piecz jedno zaraz po drugim.`:"Wkładaj następne zaraz po pierwszym.");
+  const x=cur&&cur.view&&!$("cook").hidden?cur.view[ci]:"",open=/włącz piekarnik|– przygotuj:|piecz\S* [^.]*°C|^na koniec/i.test(x)&&needOf()&&needOf().k===k;
+  out.push(`<details${open?" open":""}><summary>${NEED_T[k][0]}: ${same||k!=="oven"?"potrzebny w obu":"różne temperatury"} – ${g.map(x=>x.name+(k==="oven"?" "+T(x):"")).join(", ")}</summary><p>${g.length>2?"Kilka przepisów potrzebuje":"Oba przepisy potrzebują"} ${NEED_T[k][1]}. ${tips.join(" ")}</p></details>`)}
+ return out.join("")}
+let warnHtml="";
+function renderClash(){let h="";try{h=tabs.length>1?ovenClash():""}catch(e){}if(h===warnHtml)return;warnHtml=h;document.querySelectorAll("[data-rtwarn]").forEach(x=>{x.innerHTML=h;x.hidden=!h})}
 const bgTabs=()=>tabs.map((t,i)=>({t,i})).filter(x=>x.i!==act&&x.t.s&&x.t.s.fry);
 function withTab(i,fn){if(i===act)return fn();const keep=fry;fry=tabs[i].s.fry;try{return fn()}finally{tabs[i].s.fry=fry;fry=keep}}
 function renderTabs(){const html=tabs.length<2?`<button type="button" class="rtadd" data-tabadd>+ Drugi przepis równolegle</button>`:tabs.map((t,i)=>{const on=i===act,s=on?null:t.s,id=on?$("bake").value:s.bake,k=on?ci:s.ci,ck=on?!$("cook").hidden||k>0:s.cook||k>0,n=!ck?0:on?viewLen():s.n;
   return `<span class="rtab${on?" on":""}"><button type="button" class="rtsel" data-tab="${i}" aria-pressed="${on}">${t.fresh?"Wybierz przepis":shortName(bakeName(id))}${!t.fresh&&ck&&n?`<small>krok ${Math.min(k+1,n)} z ${n}</small>`:""}</button><button type="button" class="rtx" data-tabx="${i}" aria-label="Zamknij kartę ${t.fresh?"nową":bakeName(id)}">×</button></span>`}).join("")+(tabs.length<MAX_TABS?`<button type="button" class="rtadd one" data-tabadd aria-label="Dodaj kartę z przepisem">+</button>`:"");
- document.querySelectorAll(".wrap .rtabs").forEach(x=>{x.hidden=tabs.length<2&&view!=="recipe";x.classList.toggle("onrec",view==="recipe")});document.querySelectorAll("[data-rtabs]").forEach(x=>{if(x.innerHTML!==html)x.innerHTML=html})}
+ document.querySelectorAll(".wrap .rtabs").forEach(x=>{x.hidden=tabs.length<2&&view!=="recipe";x.classList.toggle("onrec",view==="recipe")});document.querySelectorAll("[data-rtabs]").forEach(x=>{if(x.innerHTML!==html)x.innerHTML=html});renderClash()}
 function applyTab(u){$("bake").value=u.bake;lastBake=u.bake;src=u.src||"ideal";
  if(u.dev&&u.dev!==curDev)setDev(u.dev);if(u.mum!==undefined&&u.mum!==useMum){useMum=u.mum;try{localStorage.setItem("gf_mum",useMum?"1":"0")}catch(e){}}
  $("count").value=u.count;$("portion").value=u.portion;$("grams").value=u.grams;

@@ -28,6 +28,14 @@ const srv=http.createServer((q,r)=>{let p=q.url.split("?")[0];if(p==="/")p="/ind
   // zamknięcie bieżącej karty
   await vis('[data-tabx="1"]').click();assert.equal(await g.locator("#cook [data-tab]").count(),0);assert.equal(await num(),a);assert.equal(await g.evaluate(()=>tabs.length+"|"+$("bake").value),"1|cynamonki");
   await vis("[data-tabadd]").click();await vis('[data-tabx="0"]').click();assert.equal(await g.evaluate(()=>tabs.length),1,"zamknięcie karty w tle");
+  // ostrzeżenie o wspólnym piekarniku
+  const two=async(x,y)=>{await g.evaluate(()=>{if(!$("cook").hidden)closeCook();tabs=[{fresh:false,s:null}];act=0;fry=null;setDev("uni")});await pick(x);await g.evaluate(()=>addTab());await pick(y);await g.waitForTimeout(30);return g.evaluate(()=>ovenClash().replace(/<[^>]+>/g," "))};
+  let w=await two("szarlotka","cynamonki");console.log(" ",w);assert(/różne temperatury|potrzebny w obu/.test(w)&&/1\. Cynamonki/.test(w)&&/nie może czekać/.test(w));await shot("5-piekarnik");
+  await g.click("[data-cook]");while(!/^Na koniec/.test(await txt()))await g.click("[data-cooknext]");await shot("6-piekarnik-krok");assert(await g.locator("#cook [data-rtwarn] details[open]").count(),"rozwinięte przy pieczeniu");
+  await g.click("[data-cooknext]");assert.equal(await g.evaluate(()=>ovenClash()),"","po upieczeniu bez ostrzeżenia");
+  assert.equal(await two("pierogi","szarlotka"),"");assert.equal(await two("paczki","kajzerki"),"");
+  for(const p of [["chleb_jasny","kajzerki"],["biszkopt","pavlova"],["sernik","murzynek"],["bajgle","quiche"]]){w=await two(...p);console.log(" ",w);assert(w,p.join())}
+  const nb=await g.evaluate(()=>{const o=[];setDev("uni");for(const x of BAKES){$("bake").value=x.id;setDefaults();calc();const n=needOf();if(/\d{3}°C/.test(x.bakeNote)&&!NO_OVEN.test(x.bakeNote)&&!n)o.push(x.id);if(n&&(n.k==="oven"&&!n.t.length||n.t.some(v=>v>300)))o.push("T "+x.id)}return o});assert.deepEqual(nb,[]);
   // każdy przepis × urządzenie: lista bez błędów
   const bad=await g.evaluate(()=>{const o=[];for(const d of DEV_ORDER){setDev(d);for(const x of BAKES){$("bake").value=x.id;setDefaults();calc();const t=stepsOf(cur)[0];if(/⟦|undefined|NaN/.test(t))o.push(d+"/"+x.id);if(d==="uni"&&!/^Przygotuj/.test(t))o.push("pusto "+x.id)}}return o});
   console.log(`Karty: OK, przepisy bez listy lub z błędem: ${bad.length} ${bad.slice(0,30).join(", ")}`);assert(!bad.some(x=>!x.startsWith("pusto")));assert.deepEqual(errs,[]);code=0}
