@@ -588,7 +588,7 @@ function showSuggest(q){const n=norm(q||""),box=$("bakeSuggest");
  if(!n){box.hidden=true;$("bakeSearch").setAttribute("aria-expanded","false");return}
  const first=VB().filter(b=>norm(b.name).startsWith(n)),other=VB().filter(b=>matches(b,n)&&!first.includes(b));
  const l=first.concat(other);
- const opt=b=>`<button type="button" role="option" data-pick="${b.id}">${b.name}<small>${b.category}</small></button>`;
+ const opt=b=>`<button type="button" role="option" data-pick="${b.id}">${b.name}<small>${b.category}${triedOf(b).k==="ok"?" · ✓ wypróbowane":""}</small></button>`;
  box.innerHTML=l.length?first.map(opt).join("")+(other.length?`<div class="sep">Zawiera „${q}” w nazwie</div>`+other.map(opt).join(""):""):`<div class="none">Brak przepisów na „${q}”</div>`;
  box.hidden=false;$("bakeSearch").setAttribute("aria-expanded","true")}
 function pickBake(id){$("bake").value=id;lastBake=id;$("bakeSearch").value="";renderBakeList("");$("bake").value=id;
@@ -674,8 +674,9 @@ function calc(){syncTex();setTimeout(renderTabs,0);
  const cb=calFor(b.id);const mk=sel.has("milkpow")&&GFEngine.milkDose?GFEngine.milkDose(b,cb):0;const op=GFEngine.ovenPlan&&b.family==="yeast"?GFEngine.ovenPlan(b,mk?Object.assign({},cb,{milkSugar:mk*0.5}):cb,mode==="pcs"?+$("portion").value||0:(g=>g/Math.max(1,Math.round(g/b.unitWeight)))(+$("grams").value||0)):null;if(op){b.bakeNote=gorNote(op.note,b);if(b.doneness)b.doneness=op.doneness}
  $("simInfo").innerHTML=simHtml(b.id,b.family);
  $("bakeInfo").textContent=`Rodzaj: ${CLS[b.rheologyClass].label} · Domyślnie ${b.defaultCount} × ${b.unitWeight} g (${b.unit}) · ${b.bakeNote}`;
+ $("bakeInfo").insertAdjacentHTML("beforeend",`<br>${triedHtml(b)}`);
  const AW=b.anchor?(mode==="pcs"?(+$("count").value||0)*b.anchor.per:(+$("grams").value||0)):0;
- if(b.anchor){$("bakeInfo").textContent=`Rodzaj: beza (piana z cukrem) · Liczona od białek: 1 białko ≈ ${b.anchor.per} g (jajko M–L) · Domyślnie ${b.anchor.def} białka`;
+ if(b.anchor){$("bakeInfo").textContent=`Rodzaj: beza (piana z cukrem) · Liczona od białek: 1 białko ≈ ${b.anchor.per} g (jajko M–L) · Domyślnie ${b.anchor.def} białka`;$("bakeInfo").insertAdjacentHTML("beforeend",`<br>${triedHtml(b)}`);
   if(AW<20){$("out").innerHTML=`<h3>${b.name}</h3><div class="warn">Podaj, ile masz białek (min. 1 białko, ok. 20 g).</div>`;return}}
  const D=b.anchor?AW*100/GFEngine.anchorPct(b):mode==="pcs"?(+$("count").value||0)*(+$("portion").value||0):(+$("grams").value||0);
  if(D<50){$("out").innerHTML=`<h3>${b.name}</h3><div class="warn">Podaj ilość ciasta (min. 50 g).</div>`;return}
@@ -705,11 +706,11 @@ function calc(){syncTex();setTimeout(renderTabs,0);
  const tzF=tzOn&&fl?Math.round(flT*0.05):0,tzW=tzF*5,tz=tzF>=5&&water-tzW>=40;
  const wMain=tz?Math.round((water-tzW)*10)/10:water;
  const s0=tz?`Najpierw zaparzka (dzięki niej miąższ jest miększy i dłużej świeży): z odważonej porcji „${fl.label.replace(/^\s*[–-]\s*/,"")}” odsyp ${tzF} g, a z wody do dolania odlej ${tzW} g. Wymieszaj w rondelku na gładko i podgrzewaj na małym ogniu, cały czas mieszając, 1–2 minuty, aż zgęstnieje jak budyń. Przełóż do miski i ostudź do letniej (ok. 10 minut).`:"";
- const pr=1+((calib[b.id]&&calib[b.id].proof)||0)/100,rise=`${Math.round(45*pr)}–${Math.round(60*pr)} minut`,rise2=`${Math.round(35*pr)}–${Math.round(45*pr)} minut`;
+ const pr=1+((calib[b.id]&&calib[b.id].proof)||0)/100,rm=b.riseMin||[45,60],rise=`${Math.round(rm[0]*pr)}–${Math.round(rm[1]*pr)} minut`,rise2=`${Math.round(35*pr)}–${Math.round(45*pr)} minut`;
  const two=!pour&&!cold&&prefs.rise2&&r.binderShare<0.5;
  // guma ksantanowa źle znosi odgazowanie i drugie formowanie (King Arthur Baking; Foods 2024, 13, 1691)
  const xan=two&&(r.blend||[]).some(x=>/ksantan/i.test(x.ingredient.composition||""));
- const s1=hasPsy?`Do dużej miski wlej ${wMain} g ${wTxt}. Rozkrusz w niej drożdże i wymieszaj, aż się rozpuszczą. Wsyp psyllium (najlepiej jasną łuskę – ciemna barwi ciasto) i wymieszaj. Odczekaj 5 minut, aż zrobi się gęsta galaretka.`:`Do dużej miski wlej ${wMain} g ${wTxt} i rozkrusz w niej drożdże${hasXan?", potem wmieszaj gumę ksantanową":""}.`;
+ const s1=hasPsy?`Do dużej miski wlej ${wMain} g ${wTxt}. Rozkrusz w niej drożdże i wymieszaj, aż się rozpuszczą. ${b.laminate?(prefs.psyForm==="powder"?"Wsyp psyllium w proszku":"Zmiel psyllium w młynku na proszek (waga ta sama; cała łuska rozcina warstwy masła), wsyp"):"Wsyp psyllium (najlepiej jasną łuskę – ciemna barwi ciasto)"} i wymieszaj. Odczekaj 5 minut, aż zrobi się gęsta galaretka.`:`Do dużej miski wlej ${wMain} g ${wTxt} i rozkrusz w niej drożdże${hasXan?", potem wmieszaj gumę ksantanową":""}.`;
  const add2=[...(tz?["zaparzkę"]:[]),"mąki"+(tz?" (bez odsypanej porcji)":""),"sól",...(b.sugar?[b.sugarWord||"cukier"]:[]),...(r.lines.some(l=>l.key==="milkpow")?["mleko w proszku"]:[]),...(b.fat?[b.fatWord||(b.sweet?"roztopione masło":"oliwę")]:[]),...(hasEggs?["roztrzepane jajka"]:[])];
  const s2=`Dodaj ${add2.slice(0,-1).join(", ")} i ${add2[add2.length-1]}. Wyrabiaj ręką lub mikserem 3–4 minuty, aż ciasto będzie gładkie. Będzie bardziej klejące niż pszenne – tak ma być.`
   +(pour?"":two?` Przykryj miskę i zostaw w ciepłym miejscu na ${rise}, aż ciasto wyraźnie urośnie (pierwsze wyrastanie). Potem wyłóż je na blat i krótko zagnieć, żeby wypuścić powietrze.`+(xan?" Ta mieszanka ma gumę ksantanową – po odgazowaniu rośnie słabiej, więc zagniataj bardzo krótko i delikatnie. Jeśli wyjdzie płaskie, wybierz jedno wyrastanie.":""):" Przykryj miskę i odstaw ciasto na 15–20 minut, żeby psyllium i mąki dobrze związały wodę (to nie jest wyrastanie). Potem ciasto mniej się klei, lepiej formuje i nie pęka.");
@@ -725,13 +726,13 @@ function calc(){syncTex();setTimeout(renderTabs,0);
  const riseHeat=/na parze/.test(b.bakeNote)?" W tym czasie zagotuj wodę na parę.":b.device==="air"&&["uni","stove","air"].includes(curDev)?" W tym czasie przygotuj air fryer.":/smaż/i.test(b.bakeNote)?" Pod koniec wyrastania nagrzej olej – nie wcześniej i nie zostawiaj go bez opieki.":/patelni/i.test(b.bakeNote)?" W tym czasie przygotuj patelnię.":"";
  const steps=pour?[...(s0?[s0]:[]),s1,s2,
   b.panStep?b.panStep({pcs,pw}):"Od razu przełóż ciasto do naoliwionej formy lub na blachę i rozprowadź mokrymi dłońmi.",
-  cold?"Przykryj formę szczelnie folią i wstaw do lodówki na 8–14 godzin (najlepiej na noc). Rano wyjmij i zostaw w ciepłym miejscu na 30–60 minut, aż wyraźnie urośnie. Po około 30 minutach włącz piekarnik (licząc od wyjęcia z lodówki), żeby zdążył się nagrzać.":`Przykryj ściereczką i zostaw w formie w ciepłym miejscu na ${rise}, aż wyraźnie urośnie. Po około 30 minutach włącz piekarnik, żeby zdążył się nagrzać.`,
+  cold?(b.id==="ciabatta"?"Przykryj blachę":"Przykryj formę")+" szczelnie folią i wstaw do lodówki na 8–14 godzin (najlepiej na noc). Rano wyjmij i zostaw w ciepłym miejscu na 30–60 minut, aż wyraźnie urośnie. Po około 30 minutach włącz piekarnik (licząc od wyjęcia z lodówki), żeby zdążył się nagrzać.":`Przykryj ściereczką i zostaw ${b.id==="ciabatta"?"na blasze":"w formie"} w ciepłym miejscu na ${rise}, aż wyraźnie urośnie. Po około 30 minutach włącz piekarnik, żeby zdążył się nagrzać.`,
   ...(b.preBake?[b.preBake]:[]),
   `Na koniec: ${b.bakeNote.replace(/(kąpiel sodowa|obgotuj)[^,]*, potem /,"")}.`,
   ...(b.doneness?[`${/smaż|patelnia/i.test(b.bakeNote)?"Czy już gotowe?":"Czy już upieczone?"} ${b.doneness}`]:[])]
  :[...(b.prepStep?[b.prepStep({pcs,pw})]:[]),...(s0?[s0]:[]),s1,s2,
   ...[].concat(b.shapeStep?b.shapeStep({pcs,pw,dev:(()=>{try{return curDev}catch(e){return "uni"}})()}):`${two?"Teraz":"Od razu, bez wyrastania w misce,"} ${shape}. Zwilż dłonie wodą – wtedy ciasto nie będzie się kleić do rąk. ${pcs>1?"Ułóż je":"Połóż"} na blasze ${b.noPaper?"posmarowanej olejem i oprószonej mąką ryżową, bez papieru do pieczenia (przy 240°C może się przypalić)":"wyłożonej papierem do pieczenia"}.`),
-  cold?`Przykryj ${pcs>1?"je szczelnie folią, żeby nie obeschły":"ciasto szczelnie folią, żeby nie obeschło"}, i wstaw do lodówki na 8–14 godzin (najlepiej na noc). Rano wyjmij i zostaw w ciepłym miejscu na 30–60 minut, aż wyraźnie ${pcs>1?"urosną":"urośnie"}.`+(riseHeat||" Po około 30 minutach włącz piekarnik (licząc od wyjęcia z lodówki), żeby zdążył się nagrzać."):`Przykryj ${pcs>1?"je ściereczką lub folią, żeby nie obeschły":"ciasto ściereczką lub folią, żeby nie obeschło"}, i odstaw ${b.riseRoom?"w temperaturze pokojowej (nie w ciepłym miejscu – masło by się roztopiło)":"w ciepłe miejsce"} na ${two?rise2:rise}, aż wyraźnie ${pcs>1?"urosną":"urośnie"}${two?" (drugie wyrastanie)":""}.`+(riseHeat||" Po około 30 minutach włącz piekarnik, żeby zdążył się nagrzać."),
+  cold?`Przykryj ${pcs>1?"je szczelnie folią, żeby nie obeschły":"ciasto szczelnie folią, żeby nie obeschło"}, i wstaw do lodówki na 8–14 godzin (najlepiej na noc). Rano wyjmij i zostaw ${b.riseRoom?"w temperaturze pokojowej (nie w ciepłym miejscu – masło by się roztopiło) na 60–90 minut":"w ciepłym miejscu na 30–60 minut"}, aż wyraźnie ${pcs>1?"urosną":"urośnie"}.`+(riseHeat||" Po około 30 minutach włącz piekarnik (licząc od wyjęcia z lodówki), żeby zdążył się nagrzać."):`Przykryj ${pcs>1?"je ściereczką lub folią, żeby nie obeschły":"ciasto ściereczką lub folią, żeby nie obeschło"}, i odstaw ${b.riseRoom?"w temperaturze pokojowej (nie w ciepłym miejscu – masło by się roztopiło)":"w ciepłe miejsce"} na ${two?rise2:rise}, aż wyraźnie ${pcs>1?"urosną":"urośnie"}${two?" (drugie wyrastanie)":""}.`+(riseHeat||` Po około ${b.riseMin?Math.round(b.riseMin[0]*pr)-15:30} minutach włącz piekarnik, żeby zdążył się nagrzać.`),
   ...(b.preBake?[b.preBake]:[]),
   `Na koniec: ${b.bakeNote.replace(/(kąpiel sodowa|obgotuj)[^,]*, potem /,"")}.`,
   ...(b.doneness?[`${/smaż|patelnia/i.test(b.bakeNote)?"Czy już gotowe?":"Czy już upieczone?"} ${b.doneness}`+(steamGor?" Spód blady? Wyjmij blachę z wodą (uważaj na parę), przesuń bułki na 2. poziom i dopiecz 3–5 minut.":"")]:[])];
@@ -829,6 +830,13 @@ function applyFeedback(id,sel,stars){const c=calib[id]||{water:0,yeast:0,temp:0,
   if(r.tex){c.tex=c.tex||{};for(const k in r.tex)c.tex[k]=Math.round(Math.max(-TEX_CAP[k],Math.min(TEX_CAP[k],(c.tex[k]||0)+r.tex[k]))*100)/100}}
  c.log=(c.log||[]).concat({d:new Date().toISOString().slice(0,10),v:picked.length?picked.join(", "):"Wyszło idealnie",s:stars||0,dev:curDev,mum:useMum?1:0}).slice(-20);
  calib[id]=c;fbSel=new Set();fbStars=0;fbMore=false;syncTex();save();calc()}
+// Czy przepis był już pieczony w domu: z ocen „Jak wyszło?” albo z pola homeTested (zgłoszone autorowi)
+function triedOf(b){const l=(calib[b.id]&&calib[b.id].log)||[],st=l.filter(x=>x.s),e=l[l.length-1];
+ if(!l.length)return b.homeTested?{k:"ok",n:1}:{k:"no",n:0};
+ return{k:(e.s?e.s>=4:e.v==="Wyszło idealnie"||e.v==="idealne")?"ok":"fix",n:l.length,avg:st.length?st.reduce((a,x)=>a+x.s,0)/st.length:0}}
+function triedHtml(b){const t=triedOf(b),x=t.n>1?` ${t.n}×`:"",a=t.avg?`, średnia ${t.avg.toFixed(1).replace(".",",")} ★`:"";
+ return t.k==="ok"?`<b>✓ Wypróbowane u Was${x}</b> – ostatnio wyszło dobrze${a}`:t.k==="fix"?`<b>Wypróbowane u Was${x}</b> – ostatnio były uwagi${a}; przepis jest już poprawiony`:"Niesprawdzone u Was – pierwszy raz zrób małą porcję i oceń w „Jak wyszło?”"}
+const triedMark=b=>{const k=triedOf(b).k;return k==="no"?"":` <small title="${k==="ok"?"wypróbowane, wyszło dobrze":"wypróbowane, były uwagi"}">${k==="ok"?"✓ wypróbowane":"· były uwagi"}</small>`};
 function refreshFb(){const box=document.querySelector("#out .fb"),b=BAKES.find(x=>x.id===$("bake").value);if(box&&b)box.outerHTML=fbHtml(b)}
 function syncTex(){const m={};for(const id in calib)if(calib[id].tex)m[id]=calib[id].tex;GFEngine.setTexAdj(m)}
 function fbHtml(b){const c=calib[b.id]?calFor(b.id):null,parts=[],dn=DEV_ADJ()==="oven"?"":` (${DEVS[curDev].short})`;
@@ -1356,7 +1364,7 @@ const plural=(n,a,b,c)=>n===1?a:(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?b:c;
 const byName=(a,b)=>a.name.localeCompare(b.name,"pl");
 let openCat=-1,openTheme=-1;
 function themeBakes(i){const t=THEMES[i][1];return (t?VB().filter(b=>t.includes(b.id)):VB().filter(b=>b.family==="pastry"))}
-function pillsHtml(list){const one=l=>`<div class="pills">${l.sort(byName).map(b=>`<button type="button" class="pill" data-pick="${b.id}">${b.name}${b.family==="yeast"?' <small>· drożdżowe</small>':""}${b.device?' <small>· '+DEVS[b.device].short+'</small>':""}</button>`).join("")}</div>`;
+function pillsHtml(list){const one=l=>`<div class="pills">${l.sort(byName).map(b=>`<button type="button" class="pill" data-pick="${b.id}">${b.name}${b.family==="yeast"?' <small>· drożdżowe</small>':""}${b.device?' <small>· '+DEVS[b.device].short+'</small>':""}${triedMark(b)}</button>`).join("")}</div>`;
  if(curDev==="uni")return one(list);const y=list.filter(b=>devFit(b,curDev).ok==="yes"),p=list.filter(b=>devFit(b,curDev).ok==="part");
  return (y.length?one(y):"")+(p.length?`<details class="partlist"><summary>Da się, ale z ograniczeniami (${p.length})</summary>${one(p)}</details>`:"")}
 function renderCats(){
@@ -1446,7 +1454,13 @@ function gorCard(b){if(!isGor())return "";let m=gorMode(b);
  ${b.id==="lasagne"||b.id==="quiche"?`<small>Na koniec 3–5 min <img src="gorenje/grill.png" alt="" class="inl2"> „Duży grill” do zrumienienia sera.</small>`:""}</div></div>`}
 // Urządzenie „na czym dziś?” – zapamiętane na tym telefonie (znajomi bez ustawień = Uniwersalnie, przepisy bez zmian)
 let curDev="uni";try{curDev=localStorage.getItem("gf_dev")||"uni"}catch(e){}
-function setDev(k){curDev=k;try{localStorage.setItem("gf_dev",k)}catch(e){}}
+// Przepisy pod air fryer mają też wersję do piekarnika (ovenVer) – włącza się po wybraniu Gorenje
+const VER0={};for(const b of BAKES)if(b.ovenVer)VER0[b.id]={device:b.device,bakeNote:b.bakeNote,preBake:b.preBake,shapeStep:b.shapeStep,steps:b.steps};
+function syncVer(){for(const id in VER0){const b=BAKES.find(x=>x.id===id),o=VER0[id],v=b.ovenVer;Object.assign(b,o);if(!isGor())continue;
+ b.device=undefined;b.bakeNote=v.bakeNote;if(v.preBake)b.preBake=v.preBake;if(v.shapeStep)b.shapeStep=v.shapeStep;
+ if(v.swap)b.steps=c=>o.steps(c).map(x=>v.swap.reduce((y,[re,f])=>y.replace(re,f),x))}}
+syncVer();
+function setDev(k){curDev=k;syncVer();try{localStorage.setItem("gf_dev",k)}catch(e){}}
 function ovenSeg(){}
 document.addEventListener("click",e=>{const o=e.target.closest("[data-oven]");if(!o)return;setDev(o.dataset.oven);calc()});
 

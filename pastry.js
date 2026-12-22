@@ -267,7 +267,7 @@
         "Piecz w 180°C 10–12 minut. Środek ma zostać miękki, stężeje podczas studzenia."
       ] },
     // Biscoff (speculoos) – proporcje wg typowych receptur domowych speculoos: masło ~50%, cukier brązowy ~65%, cynamon ~2,5% od mąki, soda.
-    { id: "biscoff", masked: true, name: "Ciastka karmelowe w stylu Biscoff (speculoos)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
+    { id: "biscoff", homeTested: true, masked: true, name: "Ciastka karmelowe w stylu Biscoff (speculoos)", category: "Ciastka, pierniczki i kruche", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
       // 20.12.2026: wersja 3 po rozlaniu wersji 1 (19.12). Analiza Claude + Muse + badania: cukier rozpuszczony w syrop i miód
       // poszerzają ciastka (Figoni; Pareyt 2009), skrobia kukurydziana zwiększa, białko zmniejsza rozlewanie (Mancebo 2016),
       // dłuższe chłodzenie zmniejsza rozlewanie. Spoiwo daje Schär Mix B (psyllium + HPMC) – bez dodatkowego psyllium.
@@ -891,17 +891,17 @@
         "Smaż na patelni z odrobiną masła ok. 3 minuty z każdej strony, aż będzie złoty.",
         "Pokrój w kwadraty, podawaj z jogurtem czosnkowym."
       ] },
-    { id: "francuskie", name: "Ciasto francuskie szybkie (do paluchów, krokietów, tart)", category: "Ciasto francuskie i rogale", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
+    { id: "francuskie", puff: true, name: "Ciasto francuskie szybkie (do paluchów, krokietów, tart)", category: "Ciasto francuskie i rogale", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
       basis: "flour", components: [["coldButter", 90], ["iceWater", 45], ["psy", 1.5], ["salt", 1.2]],
       unitWeight: 600, defaultCount: 1, unit: "porcja (2 arkusze)", bakeNote: "200°C, 20–25 min",
       steps: c => [
         `Wymieszaj mąki (${c.flour}), psyllium i sól. Zimne masło (${c.g("coldButter")}) pokrój w kostkę 1 cm i wymieszaj z mąką – kawałki masła mają zostać widoczne.`,
         `Wlej lodowatą wodę (${c.g("iceWater")}) i zbierz ciasto rękami, bez wyrabiania. Owiń folią i schłódź 30 minut.`,
         "Rozwałkuj na papierze oprószonym mąką ryżową na prostokąt, złóż na trzy jak list, obróć o 90° i znowu rozwałkuj. Złóż na trzy i schłódź 30 minut.",
-        "Powtórz wałkowanie i składanie jeszcze 2 razy (razem 4 złożenia), za każdym razem chłodząc.",
+        "Powtórz wałkowanie i składanie jeszcze 2 razy (razem 4 złożenia), za każdym razem schłódź 30 minut. Po ostatnim złożeniu trzymaj ciasto w lodówce co najmniej 1 godzinę, a przed wałkowaniem daj mu 10 minut na blacie, żeby nie pękało.",
         "Rozwałkuj na 3–4 mm i użyj do paluchów, tart, krokietów. Piecz w 200°C 20–25 minut, aż będzie złote. Ciasto musi być zimne, gdy trafia do piekarnika."
       ] },
-    { id: "paluchy_francuskie", name: "Paluchy francuskie z serem", category: "Ciasto francuskie i rogale", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
+    { id: "paluchy_francuskie", puff: true, name: "Paluchy francuskie z serem", category: "Ciasto francuskie i rogale", rheologyClass: "RHEO_SHORTCRUST_COOKIE_CRISP",
       basis: "flour", components: [["coldButter", 90], ["iceWater", 45], ["cheese", 40], ["psy", 1.5], ["salt", 1.2]],
       unitWeight: 15, defaultCount: 36, unit: "paluch", bakeNote: "200°C, 15–18 min",
       steps: c => [
@@ -1115,6 +1115,9 @@
     { id: "donuty_air", device: "air", name: "Donuty pieczone (z air fryera, w foremkach)", category: "Pączki i słodkie smażone", rheologyClass: "RHEO_CHEM_LEAVENED_MUFFIN_CHOUX",
       basis: "flour", components: [["milkOrYogurt", 75], ["eggs", 45], ["oil", 22], ["sugar", 40], ["bakingPowder", 3.0], ["salt", 0.4]],
       unitWeight: 45, defaultCount: 12, unit: "donut", bakeNote: "frytkownica beztłuszczowa, tryb ręczny 160°C, 9–10 min, partiami", sweet: true,
+      // Wersja do piekarnika (wybrane Gorenje); czas jak dla małych muffinek – szacunek
+      ovenVer: { bakeNote: "180°C, 12–14 min", swap: [[/^Wyciśnij ciasto.*$/, x => x.replace(/Foremki muszą się zmieścić.*$/, "Ustaw foremki na blasze.")],
+        [/^Rozgrzej frytkownicę.*$/, () => "Piecz w piekarniku w 180°C 12–14 minut. Patyczek ma być suchy."]] },
       steps: c => [
         `Wymieszaj mąki (${c.flour}) z proszkiem i solą. W drugiej misce roztrzep jajka (${c.g("eggs")}) z cukrem, jogurtem lub mlekiem (${c.g("milkOrYogurt")}) i olejem.`,
         "Połącz krótko łyżką. Przełóż do rękawa lub woreczka z odciętym rogiem.",
@@ -1209,33 +1212,6 @@
     return SWEET_ALLOWED.has(i.id);
   }
 
-  function pastryCost(blend, b, cls, candIds, tasteW = 0) {
-    const t = Object.assign({}, cls.target, b.target || {});
-    let P = 0, F = 0, S = 0, c = 0;
-    for (const [ing, x] of blend) {
-      if (x <= 1e-9) continue;
-      P += x * ing.macros.protein; F += x * ing.macros.fiber; S += x * starchFraction(ing) * 100;
-      c += 0.15;
-      if (tasteW) c += tasteW * x * G.flavorOf(ing, b);
-      const cap = maxShareOf(ing, b);
-      if (cap && x > cap + 1e-9) c += (x - cap) * 200;
-      if (ing.isCommercialMix && !(b.target && b.target.starch && b.target.starch[0] >= 90)) c -= (cls.mixPriority[ing.id] ?? 1) * x;
-      // tapioka daje gumowatość: w cukiernictwie preferuj skrobię ziemniaczaną/kukurydzianą, chyba że przepis chce tapioki
-      if (ing.id === "tap" && cls.solverMode === "PASTRY_STARCH_MODE" && !(b.prefer && b.prefer.tap)) c += 0.5 * x;
-    }
-    c += G.textureCost(blend, b);
-    // odległość od zakresu celu (0 w środku zakresu) + słabe przyciąganie do środka
-    const d = (x, r) => (x < r[0] ? r[0] - x : x > r[1] ? x - r[1] : 0);
-    c += (d(P, t.protein) / 1.0) ** 2 + (d(S, t.starch) / 3) ** 2 + (d(F, t.fiber) / 1.0) ** 2
-       + 0.02 * (((P - mid(t.protein)) / 1.0) ** 2 + ((S - mid(t.starch)) / 3) ** 2);
-    for (const [id, want] of Object.entries(b.prefer || {})) {
-      if (!candIds.has(id)) continue; // preferencja tylko, gdy składnik jest w spiżarni
-      const hit = blend.find(([i]) => i.id === id);
-      c += (((hit ? hit[1] : 0) - want) / 0.05) ** 2 * 0.3;
-    }
-    return c;
-  }
-
   /** Wspinaczka po siatce 5% (start z każdej mąki i każdej pary). Odporna na pustą lub jednoelementową spiżarnię. */
   const pastryCache = new Map();
   function solvePastryBlend(pantryFlours, b, tasteW = 0) {
@@ -1253,34 +1229,31 @@
     }
     const n = cands.length;
     if (!n) return [];
-    const candIds = new Set(cands.map(i => i.id));
-    const toBlend = w => cands.map((c, i) => [c, w[i]]).filter(p => p[1] > 1e-9);
-    const starts = [];
-    for (let i = 0; i < n; i++) {
-      const w = Array(n).fill(0); w[i] = 1; starts.push(w);
-      for (let j = i + 1; j < n; j++) { const v = Array(n).fill(0); v[i] = v[j] = 0.5; starts.push(v); }
-    }
-    let bestW = starts[0], bestCost = Infinity;
-    for (const w of starts) {
-      let cur = pastryCost(toBlend(w), b, cls, candIds, tasteW);
-      for (let it = 0; it < 60; it++) {
-        let move = null, mc = cur;
-        for (let i = 0; i < n; i++) {
-          if (w[i] < STEP - 1e-9) continue;
-          for (let j = 0; j < n; j++) {
-            if (i === j) continue;
-            w[i] -= STEP; w[j] += STEP;
-            const c = pastryCost(toBlend(w), b, cls, candIds, tasteW);
-            if (c < mc - 1e-9) { mc = c; move = [i, j]; }
-            w[i] += STEP; w[j] -= STEP;
-          }
-        }
-        if (!move) break;
-        w[move[0]] -= STEP; w[move[1]] += STEP; cur = mc;
+    // Koszt mieszanki rozłożony na sumy (agg) i części własne mąk (own) – liczony przyrostowo w climbBlend
+    const t = Object.assign({}, cls.target, b.target || {}), T = G.texTarget(b), pf = b.prefer || {};
+    const noMixBonus = b.target && b.target.starch && b.target.starch[0] >= 90;
+    const vec = cands.map(i => [i.macros.protein, i.macros.fiber, starchFraction(i) * 100, ...G.texOf(i).slice(0, 3)]);
+    const own = (k, x) => {
+      const ing = cands[k]; let c = 0;
+      if (x > 0) {
+        c += 0.15 + (tasteW ? tasteW * x * G.flavorOf(ing, b) : 0);
+        const cap = maxShareOf(ing, b);
+        if (cap && x > cap + 1e-9) c += (x - cap) * 200;
+        if (ing.isCommercialMix && !noMixBonus) c -= (cls.mixPriority[ing.id] ?? 1) * x;
+        // tapioka daje gumowatość: w cukiernictwie preferuj skrobię ziemniaczaną/kukurydzianą, chyba że przepis chce tapioki
+        if (ing.id === "tap" && cls.solverMode === "PASTRY_STARCH_MODE" && !pf.tap) c += 0.5 * x;
       }
-      if (cur < bestCost) { bestCost = cur; bestW = w.map(x => Math.round(x * 100) / 100); }
-    }
-    return toBlend(bestW);
+      if (T) c += 2 * T[3] * x * G.texOf(ing)[3] + (ing.id === "tap" ? Math.max(0, x - 0.3) * 20 : 0);
+      if (pf[ing.id] !== undefined) c += ((x - pf[ing.id]) / 0.05) ** 2 * 0.3; // preferencja tylko, gdy składnik jest w spiżarni
+      return c;
+    };
+    // odległość od zakresu celu (0 w środku zakresu) + słabe przyciąganie do środka
+    const d = (x, r) => (x < r[0] ? r[0] - x : x > r[1] ? x - r[1] : 0), mP = mid(t.protein), mS = mid(t.starch);
+    const agg = s => d(s[0], t.protein) ** 2 + (d(s[2], t.starch) / 3) ** 2 + d(s[1], t.fiber) ** 2
+      + 0.02 * ((s[0] - mP) ** 2 + ((s[2] - mS) / 3) ** 2)
+      + (T ? ((s[3] - T[0]) / 0.15) ** 2 + ((s[4] - T[1]) / 0.2) ** 2 + ((s[5] - T[2]) / 0.2) ** 2 : 0);
+    const w = G.climbBlend(n, vec, own, agg);
+    return cands.map((c, i) => [c, w[i]]).filter(x => x[1] > 1e-9);
   }
 
   const round05 = x => Math.round(x * 2) / 2;
@@ -1330,6 +1303,11 @@
     // Ciasta zaparzane i makarony bez mieszanki ze spoiwem: 0,9–1,2% łuski nie utrzyma ciasta przy wałkowaniu i gotowaniu.
     // Mnożnik 2,2 (do ok. 2–2,6%) i 6 g wody na każdy dodany 1 g łuski – szacunek, bez próby wypieku.
     const psy0 = comps.find(([k]) => k === "psy");
+    // Francuskie z mąk bez spoiwa: wzorce dają ok. 1–1,5% ksantanu (Coeliac UK, Cookidoo) i 47–63% wody (King Arthur) – samo 1,5% łuski popęka przy składaniu
+    if (psy0 && bake.puff && G.binderShareOf(blend) < 0.4) {
+      comps = comps.map(([k, p]) => (k === "psy" ? [k, p * 1.8] : k === "iceWater" ? [k, p + 7] : [k, p]));
+      warnings.push("Mąki bez spoiwa, dlatego daję więcej psyllium i wody – ciasto nie popęka przy składaniu.");
+    }
     if (psy0 && bake.rheologyClass === "RHEO_SCALDED_BOILED_DOUGH" && G.binderShareOf(blend) < 0.4) {
       const extra = psy0[1] * 1.2, liqK = comps.filter(([k]) => LIQUIDS.includes(k)).sort((a, z) => z[1] - a[1])[0];
       comps = comps.map(([k, p]) => (k === "psy" ? [k, p + extra] : liqK && k === liqK[0] ? [k, p + extra * 6] : [k, p]));

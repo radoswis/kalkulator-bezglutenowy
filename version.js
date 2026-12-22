@@ -1,6 +1,10 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.50.0", d: "22.12.2026", t: ["Przy każdym przepisie widać, czy był już u Was pieczony i jak ostatnio wyszedł. Dane pochodzą z ocen „Jak wyszło?”, znaczek „✓ wypróbowane” jest też w wyszukiwarce i na listach.",
+    "Trudne przepisy porównane ze sprawdzonymi recepturami bezglutenowymi. Ciabatta ma więcej psyllium i daje się uformować. Croissanty i rogale świętomarcińskie: psyllium zmielone na proszek, wyrastanie 1,5–2,5 godziny zamiast 45–60 minut i 20 minut w lodówce przed pieczeniem. Ciasto francuskie: dłuższe chłodzenie na koniec, a z samych mąk więcej psyllium i wody.",
+    "Pączki i donuty z air fryera po wybraniu Gorenje mają kroki, temperaturę i czas do piekarnika.",
+    "Przeliczanie przepisów jest kilkadziesiąt razy szybsze, z tymi samymi wynikami. Nowe proporcje i czasy są porównane ze źródłami, ale nie wypieczone – oceń je w „Jak wyszło?”."] },
   { v: "2.49.0", d: "22.12.2026", t: ["Przegląd wszystkich 141 przepisów pod kątem „czy to się uda”. Doszły wymiary i sposób formowania m.in. langoszy, naanów, pączków, bajgli, precli, chałki, calzone, pasztecików i drożdżówek – za grube zostawały surowe.",
     "Rzadkie ciasta mają podaną właściwą formę i jej wielkość (tostowy, owsiany, focaccia, pizze), a ciabatta sposób, żeby się nie rozlała. Pizza z blachy i z patelni ma krok z sosem i serem.",
     "Strucla makowa piecze się dłużej. Ciasto jogurtowe ma ilość właściwą dla blachy 24 × 30 cm. Panierka: 2 jajka na 6–8 kotletów zamiast 6.",

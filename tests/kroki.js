@@ -51,7 +51,14 @@ const DEVN = { air: "Air fryer", opti: "OptiGrill", fry: "Frytkownica", gorenje:
           res.push({ d, m, id: b.id, fit: ["uni", "stove", "gorenje"].includes(d) ? "yes" : devFit(b, d).ok, view: cookView(cur), miss: m ? (() => { const sp = mumSpec(b, cur.steps); if (!sp || sp.tool === "hand") return 0; const v = cookView(cur).join(" "); return sp.steps.filter((h, n) => n && sp.at[n] && !v.includes("MUM5: " + txt(h).replace(/\s*Czasy odliczysz minutnikiem.*$/, "").replace(/\.$/, ""))).length; })() : 0 });
         }
       }
+      // „Wypróbowane”: bez ocen, dobra ocena, uwagi
+      const t0 = calib.pita; delete calib.pita; const pb = BAKES.find(x => x.id === "pita"), T = [triedOf(pb).k];
+      calib.pita = { log: [{ d: "2026-12-01", v: "Kleiste", s: 2 }] }; T.push(triedOf(pb).k);
+      calib.pita.log.push({ d: "2026-12-02", v: "Wyszło idealnie", s: 0 }); T.push(triedOf(pb).k);
+      if (t0) calib.pita = t0; else delete calib.pita;
+      if (T.join() !== "no,fix,ok") res.push({ d: "uni", id: "oznaczenie wypróbowane: " + T, fit: "yes", view: ["", ""], tried: 1 });
       setDev("uni"); useMum = false;
+      if (BAKES.some(b => b.ovenVer && !b.device)) res.push({ d: "uni", id: "ovenVer nie wrócił do air fryera", fit: "yes", view: [""], tried: 1 });
       return res;
     });
     await b.close();
@@ -60,6 +67,8 @@ const DEVN = { air: "Air fryer", opti: "OptiGrill", fry: "Frytkownica", gorenje:
     const add = (k, v) => (F[k] = F[k] || []).push(v);
     const idx = (s, fn) => s.map((x, i) => (fn(x) ? i : -1)).filter(i => i >= 0);
     for (const v of V) {
+      if (v.tried) { add("oznaczenia i wersje", v.id); continue; }
+      if (v.d === "gorenje" && /_air$/.test(v.id) && v.view.some(x => /frytkownic|air fryer|kosz/i.test(x))) add("frytkownica w wersji do piekarnika", v.id);
       const s = v.view, d = v.d, key = `${v.id}/${d}${v.m ? "/MUM5" : ""}`;
       const bi = idx(s, x => BAKE.test(x) && !Object.values(DEVN).some(n => x.startsWith(n)));
       if (bi.length && s.some((x, i) => i > bi[0] && MIX.test(x) && !AFTER.test(x))) add("mieszanie po pieczeniu", key);

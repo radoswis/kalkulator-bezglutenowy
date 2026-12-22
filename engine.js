@@ -175,8 +175,10 @@
       preBake: "Rozsmaruj na wyrośniętym cieście cienko sos pomidorowy. Ser i dodatki nałóż dopiero po ok. 8 minutach pieczenia, gdy spód się zetnie." },
     { id: "chleb_tostowy", name: "Chleb tostowy",       rheologyClass: "RHEO_POURABLE_HIGH_HYDRATION", salt: 2.0, yeastDry: 1.45, fat: 4, sugar: 3, eggs: 0, unitWeight: 700, defaultCount: 1, unit: "forma", bakeNote: "190°C, 45 min",
       panStep: c => `Od razu przełóż ciasto do ${c.pcs > 1 ? `${c.pcs} keksówek` : "keksówki"} ok. 25 × 11 cm, wyłożonej papierem do pieczenia albo naoliwionej. Napełnij najwyżej do połowy, bo ciasto urośnie. Wierzch wyrównaj mokrą łyżką.` },
-    { id: "ciabatta",    name: "Ciabatta",              rheologyClass: "RHEO_POURABLE_HIGH_HYDRATION", salt: 2.0, yeastDry: 1.45, fat: 3, sugar: 0, eggs: 0, unitWeight: 350, defaultCount: 2, unit: "bochenek", bakeNote: "230°C, 30 min z parą",
-      panStep: c => `Ciasto jest luźne i nie da się go uformować jak pszenne. Na blasze z papierem oprószonym mąką ryżową wyłóż mokrą łyżką ${pl(c.pcs, "podłużną porcję", "podłużne porcje", "podłużnych porcji")} po ok. ${c.pw} g (mniej więcej 10 × 22 cm, co 8 cm). Między porcjami podciągnij papier w wysoką fałdę, a z boków podeprzyj go np. zwiniętym ręcznikiem – inaczej chlebki się rozleją. Ręcznik wyjmij przed pieczeniem. Wierzch oprósz mąką ryżową.` },
+    // Ciabatta: więcej psyllium niż w chlebie z formy, żeby dała się uformować. Wzorce (2026-12): georgeats.com – 400 g mąk, 450–475 g wody,
+    // 15 g psyllium w proszku; glutenfreegourmand – 225 g mąk, 260 g wody, 10 g mielonego. Tu: 3% łuski przy mieszance ze spoiwem, 5% z samych mąk.
+    { id: "ciabatta",    name: "Ciabatta", psyllium: 3, psyPure: 5, hydration: 103, rheologyClass: "RHEO_POURABLE_HIGH_HYDRATION", salt: 2.0, yeastDry: 1.45, fat: 3, sugar: 0, eggs: 0, unitWeight: 350, defaultCount: 2, unit: "bochenek", bakeNote: "230°C, 30 min z parą",
+      panStep: c => `Ciasto jest miękkie i klejące, ale trzyma kształt. Odczekaj 10 minut, aż psyllium zwiąże wodę. Na blachę z papierem mocno oprószonym mąką ryżową wyłóż ${pl(c.pcs, "podłużną porcję", "podłużne porcje", "podłużnych porcji")} po ok. ${c.pw} g. Mokrymi dłońmi nadaj kształt ok. 10 × 22 cm, wysokości ok. 3 cm, w odstępach 8 cm; nie ugniataj. Między porcjami podciągnij papier w fałdę, żeby się nie rozpłynęły na boki. Wierzch oprósz mąką ryżową.` },
     // RHEO_FREE_STANDING_LOAF
     { id: "chleb_jasny", name: "Chleb jasny",           rheologyClass: "RHEO_FREE_STANDING_LOAF", salt: 2.0, yeastDry: 1.45, fat: 2, sugar: 1, eggs: 0, unitWeight: 700, defaultCount: 1, unit: "bochenek", bakeNote: "220°C 15 min, potem 200°C 40 min" },
     { id: "chleb_gryczany", boldByDesign: true, preferFlour: { gry: 0.3 }, name: "Chleb gryczany / ciemny", rheologyClass: "RHEO_FREE_STANDING_LOAF", salt: 2.0, yeastDry: 1.45, fat: 2, sugar: 1, eggs: 0, unitWeight: 700, defaultCount: 1, unit: "bochenek", bakeNote: "220°C 15 min, potem 200°C 45 min" },
@@ -306,7 +308,9 @@
       afterBake: () => "Podawaj od razu, z sosem, jagodami albo masłem z cukrem." },
     // ===== v2.16 (19.11.2026): kuchnie świata, kuchnia włoska, ciasta laminowane, święta, przekąski, śniadania. Proporcje piekarskie wg typowych receptur. =====
     // Laminowane: `laminate` = masło do przekładania jako ułamek masy ciasta (dopisywane w UI jako osobna pozycja). Technika wg The Loopy Whisk (GF croissants): ciasto bogate z psyllium, zimne, 3 złożenia pojedyncze.
-    { id: "croissant", name: "Croissanty (rogaliki francuskie, listkowane)", laminate: 0.35, rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.8, yeastDry: 1.5, fat: 8, sugar: 10, eggs: 10, unitWeight: 75, defaultCount: 8, unit: "croissant", bakeNote: "200°C, 20 min", sweet: true,
+    // Porównanie 2026-12: America's Test Kitchen – psyllium w proszku 5,6% mąk, masło do przekładania 35% ciasta, wyrastanie 1,5–4 h poniżej 28°C,
+    // 20–30 min w lodówce po posmarowaniu; glutenfreegourmand – mielone psyllium 5,3%, wyrastanie 3–4 h. Stąd: psyllium 4% (z samych mąk 6% łuski), zmielone, wyrastanie `riseMin` 90–150 min.
+    { id: "croissant", name: "Croissanty (rogaliki francuskie, listkowane)", laminate: 0.35, psyllium: 4, psyPure: 6, riseMin: [90, 150], rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.8, yeastDry: 1.5, fat: 8, sugar: 10, eggs: 10, unitWeight: 75, defaultCount: 8, unit: "croissant", bakeNote: "200°C, 20 min", sweet: true,
       shapeStep: c => [
         "To ciasto listkowane – potrzebuje czasu i zimna, ale NIE wyrasta w cieple. Owiń ciasto folią, rozpłaszcz na prostokąt i schłódź w lodówce 1 godzinę. W tym czasie zimne masło do przekładania rozbij wałkiem między dwoma arkuszami papieru na płaski prostokąt ok. 15 × 20 cm i też włóż do lodówki.",
         "Rozwałkuj ciasto na papierze oprószonym mąką ryżową na prostokąt dwa razy dłuższy niż masło. Połóż masło na połowie ciasta, przykryj drugą połową i dociśnij brzegi. Rozwałkuj na długi pas, złóż na trzy jak list i schłódź 30 minut. To pierwsze złożenie.",
@@ -314,15 +318,15 @@
         `Rozwałkuj ciasto na grubość 5 mm, pokrój na ${pl(c.pcs, "wysoki trójkąt", "wysokie trójkąty", "wysokich trójkątów")} i zwiń każdy luźno od szerszego boku. Ułóż na blasze z papierem.`
       ],
       riseRoom: true,
-      preBake: "Posmaruj roztrzepanym jajkiem (ostrożnie, nie zalewaj warstw na bokach). Wstaw do piekarnika od razu, zanim masło zacznie się topić." },
-    { id: "rogale_marcinskie", name: "Rogale świętomarcińskie (z białym makiem)", laminate: 0.3, rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.6, yeastDry: 1.5, fat: 8, sugar: 10, eggs: 12, unitWeight: 150, defaultCount: 4, unit: "rogal", bakeNote: "180°C, 25 min", sweet: true,
+      preBake: "Posmaruj roztrzepanym jajkiem (ostrożnie, nie zalewaj warstw na bokach) i wstaw blachę na 20 minut do lodówki, żeby masło stężało. Prosto z lodówki włóż do nagrzanego piekarnika." },
+    { id: "rogale_marcinskie", name: "Rogale świętomarcińskie (z białym makiem)", laminate: 0.3, psyllium: 4, psyPure: 6, riseMin: [90, 150], rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.6, yeastDry: 1.5, fat: 8, sugar: 10, eggs: 12, unitWeight: 150, defaultCount: 4, unit: "rogal", bakeNote: "180°C, 25 min", sweet: true,
       shapeStep: c => [
         "Masa (zrób ją teraz): ⟦250⟧ g gotowej masy z białym makiem (bez glutenu – sprawdź etykietę, bywa z herbatnikami lub kaszą) wymieszaj z ⟦2|łyżką|łyżkami|łyżkami⟧ pokruszonych bezglutenowych biszkoptów i bakaliami. Ciasto owiń folią, rozpłaszcz i schłódź w lodówce 1 godzinę. W tym czasie zimne masło do przekładania rozbij wałkiem między papierem na prostokąt ok. 15 × 20 cm i też włóż do lodówki.",
         "Zawiń masło w ciasto, rozwałkuj na długi pas, złóż na trzy jak list i schłódź 30 minut. Zrób tak jeszcze 2 razy – razem 3 złożenia, za każdym razem 30 minut w lodówce.",
         `Rozwałkuj ciasto na grubość 5 mm, pokrój na ${pl(c.pcs, "trójkąt", "trójkąty", "trójkątów")}, nałóż masę na szerszy brzeg i zwiń w rogale. Ułóż na blasze z papierem.`
       ],
       riseRoom: true,
-      preBake: "Posmaruj jajkiem.",
+      preBake: "Posmaruj jajkiem i wstaw blachę na 20 minut do lodówki, żeby masło stężało. Prosto z lodówki włóż do nagrzanego piekarnika.",
       afterBake: () => "Wystudzone polej lukrem (cukier puder z gorącą wodą) i posyp posiekanymi orzechami." },
     { id: "bao", name: "Bułeczki bao (na parze, do nadziewania)", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.6, yeastDry: 1.5, fat: 6, sugar: 8, eggs: 0, unitWeight: 50, defaultCount: 12, unit: "bułeczka", bakeNote: "na parze, pod przykryciem, 12–14 min",
       shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "kulkę", "kulki", "kulek")} po około ${c.pw} g. Każdą rozwałkuj na owal grubości 5 mm, posmaruj odrobiną oleju i złóż na pół (zostanie kieszonka do nadziewania). Ułóż na kwadratach papieru do pieczenia.`,
@@ -349,6 +353,9 @@
       afterBake: () => "Wystudzony chleb (najlepiej zostaw do następnego dnia) pokrój w kostkę 1 cm i susz w 120°C przez 40–60 minut, mieszając co 15 minut, aż będzie zupełnie sucha. Wystudź i zmiel w blenderze. Wyjdzie ok. ⟦400⟧ g bułki tartej; przechowuj w słoiku do 2 miesięcy." },
     // ===== v2.20: przepisy dedykowane urządzeniom (pole `device`) =====
     { id: "paczki_air", device: "air", name: "Pączki z air fryera (pieczone, z nadzieniem)", rheologyClass: "RHEO_ENRICHED_BRIOCHE_FRIED", salt: 1.5, yeastDry: 1.5, fat: 12, sugar: 12, eggs: 20, unitWeight: 50, defaultCount: 12, unit: "pączek", sweet: true,
+      // Wersja do piekarnika (wybrane Gorenje); temperatura i czas jak dla małych bułeczek maślanych – szacunek
+      ovenVer: { bakeNote: "180°C, 15–17 min", preBake: "Posmaruj kulki roztopionym masłem. Wstaw blachę do nagrzanego piekarnika.",
+        shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "kulkę", "kulki", "kulek")} po około ${c.pw} g (mokre dłonie) i ułóż na blasze z papierem do pieczenia, w odstępach 4 cm.` },
       bakeNote: "frytkownica beztłuszczowa, tryb ręczny 170°C, 9–11 min, partiami po 5–6 sztuk",
       shapeStep: c => `Bez wyrastania w misce podziel ciasto na ${pl(c.pcs, "kulkę", "kulki", "kulek")} po około ${c.pw} g (mokre dłonie) i ułóż każdą na kwadraciku papieru do pieczenia – łatwiej je potem przenieść do kosza.`,
       preBake: "Posmaruj kulki roztopionym masłem. Rozgrzej frytkownicę przez 3 minuty w trybie ręcznym i włóż partię razem z papierkami (z odstępami, jedna warstwa). Komunikat „Potrząśnij” zignoruj.",
@@ -578,6 +585,46 @@
     return Math.max(0, Math.round(100 - d * 120));
   }
 
+  /**
+   * Wspinaczka po siatce 5% (start z każdej mąki i każdej pary). Koszt = agg(sumy ważone) + suma kosztów własnych składników,
+   * więc zamianę 5% liczy się przyrostowo. Punkt, przez który już szła inna ścieżka, prowadzi do tego samego końca – pomijamy go.
+   * @param {number} n liczba mąk  @param {number[][]} vec cechy mąki (sumowane wagowo)
+   * @param {(k:number, x:number)=>number} own koszt własny mąki k przy udziale x  @param {(s:number[])=>number} agg
+   * @returns {number[]} udziały 0–1
+   */
+  function climbBlend(n, vec, own, agg) {
+    const U = Math.round(1 / STEP), m = vec[0].length, seen = new Set(), tmp = Array(m).fill(0);
+    const H = vec.map((_, k) => Array.from({ length: U + 1 }, (_, u) => own(k, u / U)));
+    let bestW = null, bestCost = Infinity;
+    const run = (/** @type {number[]} */ w) => {
+      const s = Array(m).fill(0);
+      const load = () => { let h = 0; s.fill(0); for (let k = 0; k < n; k++) { h += H[k][w[k]]; if (w[k]) for (let q = 0; q < m; q++) s[q] += vec[k][q] * w[k] / U; } return h; };
+      let h = load(), cur = h + agg(s);
+      for (let it = 0; it < 60; it++) {
+        const key = w.join(); if (seen.has(key)) return; seen.add(key);
+        let mi = -1, mj = -1, mc = cur;
+        for (let i = 0; i < n; i++) {
+          if (!w[i]) continue;
+          const hi = h + H[i][w[i] - 1] - H[i][w[i]];
+          for (let j = 0; j < n; j++) {
+            if (i === j) continue;
+            for (let q = 0; q < m; q++) tmp[q] = s[q] + (vec[j][q] - vec[i][q]) / U;
+            const c = hi + H[j][w[j] + 1] - H[j][w[j]] + agg(tmp);
+            if (c < mc - 1e-9) { mc = c; mi = i; mj = j; }
+          }
+        }
+        if (mi < 0) break;
+        w[mi]--; w[mj]++; h = load(); cur = h + agg(s);
+      }
+      if (cur < bestCost - 1e-9) { bestCost = cur; bestW = w.slice(); }
+    };
+    for (let i = 0; i < n; i++) {
+      const w = Array(n).fill(0); w[i] = U; run(w);
+      for (let j = i + 1; j < n; j++) { const v = Array(n).fill(0); v[i] = v[j] = U / 2; run(v); }
+    }
+    return (bestW || [U]).map((/** @type {number} */ x) => x / U);
+  }
+
   /** Funkcja kosztu solvera. @param {Blend} blend @param {RheologyClass} cls */
   function blendCost(blend, cls, tasteW = 0, bake = null, avail = null) {
     const p = profileOf(blend), t = cls.target;
@@ -664,34 +711,29 @@
       return { blend: best, cost: bestCost, mode: "commercial_base" };
     }
 
-    // B) bez gotowej mieszanki
-    const n = cands.length, starts = [];
-    for (let i = 0; i < n; i++) {
-      const w = Array(n).fill(0); w[i] = 1; starts.push(w);
-      for (let j = i + 1; j < n; j++) { const v = Array(n).fill(0); v[i] = v[j] = 0.5; starts.push(v); }
-    }
-    const toBlend = (/** @type {number[]} */ w) => /** @type {Blend} */ (cands.map((c, i) => [c, w[i]]).filter(p => p[1] > 1e-9));
-    let bestW = starts[0], bestCost = Infinity;
-    for (const w of starts) {
-      let cur = cost(toBlend(w));
-      for (let it = 0; it < 60; it++) {
-        let move = null, mc = cur;
-        for (let i = 0; i < n; i++) {
-          if (w[i] < STEP - 1e-9) continue;
-          for (let j = 0; j < n; j++) {
-            if (i === j) continue;
-            w[i] -= STEP; w[j] += STEP;
-            const c = cost(toBlend(w));
-            if (c < mc - 1e-9) { mc = c; move = [i, j]; }
-            w[i] += STEP; w[j] -= STEP;
-          }
-        }
-        if (!move) break;
-        w[move[0]] -= STEP; w[move[1]] += STEP; cur = mc;
+    // B) bez gotowej mieszanki – ten sam koszt co blendCost, rozłożony na sumy i części własne mąk
+    const t = cls.target, T = texTarget(bake), pf = bake.preferFlour || {};
+    const vec = cands.map(i => [i.macros.protein, i.macros.fiber, starchFraction(i) * 100, ...texOf(i).slice(0, 3)]);
+    const own = (/** @type {number} */ k, /** @type {number} */ x) => {
+      const ing = cands[k]; let c = 0;
+      if (x > 0) {
+        c += 0.15 + (tasteW ? tasteW * x * flavorOf(ing, bake) : 0);
+        if (ing.maxShare && x > ing.maxShare + 1e-9) c += (x - ing.maxShare) * 200;
       }
-      if (cur < bestCost) { bestCost = cur; bestW = w.map(x => Math.round(x * 100) / 100); }
-    }
-    return { blend: toBlend(bestW), cost: bestCost, mode: "free" };
+      if (T) c += 2 * T[3] * x * texOf(ing)[3] + (ing.id === "tap" ? Math.max(0, x - 0.3) * 20 : 0);
+      if (pf[ing.id] !== undefined) c += ((x - pf[ing.id]) / 0.05) ** 2 * 3 + (x > 0 ? 0 : 80);
+      return c;
+    };
+    const d = (/** @type {number} */ x, /** @type {number} */ lo, /** @type {number} */ hi) => (x < lo ? lo - x : x > hi ? x - hi : 0);
+    const pDiv = cls.proteinPriority ? 0.5 / cls.proteinPriority : 0.5, mP = mid(t.protein), mS = mid(t.starch), mF = mid(t.fiber);
+    const agg = (/** @type {number[]} */ s) => (tasteW
+      ? (d(s[0], t.protein[0] - 2.5, t.protein[1]) / 1.1) ** 2 + ((s[2] - mS) / 2) ** 2 + (d(s[1], t.fiber[0] - 1.5, t.fiber[1] + 1) / 0.9) ** 2 + 0.05 * ((s[0] - mP) / 1.1) ** 2
+      : ((s[0] - mP) / pDiv) ** 2 + ((s[2] - mS) / 2) ** 2 + ((s[1] - mF) / 0.5) ** 2)
+      + (T ? ((s[3] - T[0]) / 0.15) ** 2 + ((s[4] - T[1]) / 0.2) ** 2 + ((s[5] - T[2]) / 0.2) ** 2 : 0);
+    const w = climbBlend(cands.length, vec, own, agg);
+    /** @type {Blend} */ const blend = [];
+    cands.forEach((c, i) => { if (w[i] > 1e-9) blend.push([c, w[i]]); });
+    return { blend, cost: cost(blend), mode: "free" };
   }
 
   /**
@@ -732,7 +774,7 @@
     // sama guma guar (Mix C) nie utrzyma ciasta drożdżowego: psyllium liczone jak przy mąkach bez spoiwa
     const binderShare = binderShareOf(sol.blend.filter(([i]) => !i.guarOnly));
     const psyBase = bake.psyllium ?? mid(cls.psyllium); // zakresy klas zakładają obecność spoiwa w mieszance
-    const psyPure = Math.max(psyBase, PSY_PURE[bake.rheologyClass] || psyBase * 2);
+    const psyPure = Math.max(psyBase, bake.psyPure || PSY_PURE[bake.rheologyClass] || psyBase * 2);
     const psyHusk = (psyBase + (psyPure - psyBase) * (1 - binderShare)) * (1 + (calib.psy || 0) / 100);
     let psy = psyHusk * (psyForm === "powder" ? PSY_POWDER : 1);
     // więcej psyllium = więcej wody (żel); 8 pkt % hydratacji na każdy dodatkowy 1% łuski
@@ -830,7 +872,7 @@
     return out;
   }
 
-  const GFEngine = { scaleMarks, hasBinder, binderShareOf, PSY_POWDER, setTexAdj, texAdjOf, textureOf, textureCost, textureMatch, flavorOf, tasteOf, tasteWeight, ovenPlan, milkDose, INGREDIENT_MATRIX, RHEOLOGY_CLASSES, BAKES, solveFlourBlend, calculateLaboratoryFormulation, validateDefaultBatches, defaultDough, profileOf };
+  const GFEngine = { scaleMarks, hasBinder, binderShareOf, PSY_POWDER, setTexAdj, texAdjOf, textureOf, texOf, texTarget, climbBlend, textureCost, textureMatch, flavorOf, tasteOf, tasteWeight, ovenPlan, milkDose, INGREDIENT_MATRIX, RHEOLOGY_CLASSES, BAKES, solveFlourBlend, calculateLaboratoryFormulation, validateDefaultBatches, defaultDough, profileOf };
   if (typeof module !== "undefined" && module.exports) module.exports = GFEngine;
   global.GFEngine = GFEngine;
 })(typeof window !== "undefined" ? window : globalThis);
