@@ -724,7 +724,7 @@ function calc(){syncTex();setTimeout(renderTabs,0);
  // Co grzać w czasie wyrastania: para i patelnia zamiast piekarnika; olej dopiero pod koniec (nie godzinę bez opieki)
  const riseHeat=/na parze/.test(b.bakeNote)?" W tym czasie zagotuj wodę na parę.":b.device==="air"&&["uni","stove","air"].includes(curDev)?" W tym czasie przygotuj air fryer.":/smaż/i.test(b.bakeNote)?" Pod koniec wyrastania nagrzej olej – nie wcześniej i nie zostawiaj go bez opieki.":/patelni/i.test(b.bakeNote)?" W tym czasie przygotuj patelnię.":"";
  const steps=pour?[...(s0?[s0]:[]),s1,s2,
-  "Od razu przełóż ciasto do naoliwionej formy lub na blachę i rozprowadź mokrymi dłońmi.",
+  b.panStep?b.panStep({pcs,pw}):"Od razu przełóż ciasto do naoliwionej formy lub na blachę i rozprowadź mokrymi dłońmi.",
   cold?"Przykryj formę szczelnie folią i wstaw do lodówki na 8–14 godzin (najlepiej na noc). Rano wyjmij i zostaw w ciepłym miejscu na 30–60 minut, aż wyraźnie urośnie. Po około 30 minutach włącz piekarnik (licząc od wyjęcia z lodówki), żeby zdążył się nagrzać.":`Przykryj ściereczką i zostaw w formie w ciepłym miejscu na ${rise}, aż wyraźnie urośnie. Po około 30 minutach włącz piekarnik, żeby zdążył się nagrzać.`,
   ...(b.preBake?[b.preBake]:[]),
   `Na koniec: ${b.bakeNote.replace(/(kąpiel sodowa|obgotuj)[^,]*, potem /,"")}.`,
@@ -1005,7 +1005,7 @@ function cookView(c){const b=BAKES.find(x=>x.id===c.id);let s=[...c.steps];if(!b
  // smażone w air fryerze i patelniowe w OptiGrillu: krok smażenia zamieniony na pieczenie w urządzeniu
  if(b.family==="pastry"){const A=k==="air"&&AIR_SET[b.id],op=k==="opti"&&f.acc==="plate"&&!b.devSteps&&b.device!=="opti";
   if(A||op){const j=s.findIndex(x=>/^(smaż|piecz na suchej|rozgrzej olej)/i.test(x));if(j>=0)i=j;
-   if(j>=0)s[j]=A?`Posmaruj z wierzchu olejem i piecz partiami w ${A[0]}°C ${A[1]}–${A[2]} minut, w połowie obróć, aż będą złote. ${b.id==="panierka"?"Mięso w środku musi mieć co najmniej 70°C i nie może być różowe.":"Przełam pierwszą sztukę – środek ma być suchy, nie surowy."}`
+   if(j>=0)s[j]=A?`Posmaruj z wierzchu olejem i piecz partiami w ${A[0]}°C ${A[1]}–${A[2]} minut, w połowie obróć, aż będą złote. ${b.id==="panierka"?"Mięso w środku musi mieć co najmniej 70°C (drób 74°C) i nie może być różowe.":"Przełam pierwszą sztukę – środek ma być suchy, nie surowy."}`
     :"Piecz w zamkniętym OptiGrillu 2–4 minuty, bez obracania, aż pojawią się brązowe plamki."}}
  // --- jeden krok przygotowania urządzenia
  let prep=afterRise+`${name} – przygotuj: `+(why.length?why.join(" ")+" ":"")+(whyHasT?"":(fryT?`termostat ${fryT}°C. `:"")+(li.length?(nb>1&&k!=="gorenje"?"tryb ręczny – temperaturę i czas ustawiaj według kolejnych kroków. ":li.map((x,j)=>j?x.charAt(0).toLowerCase()+x.slice(1):x).join(", ")+". "):"")+(facts.length?facts.join(", ")+". ":""))+(nb>1&&k==="gorenje"?"Przepis ma kilka etapów pieczenia – temperaturę zmieniaj według kolejnych kroków. ":"")+tip.join(" ");

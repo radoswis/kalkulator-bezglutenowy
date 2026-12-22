@@ -612,25 +612,27 @@
  },
  "pierogi/naturalne": {
   "lines": [
-   "Mąki razem: 274 g",
-   "Ryżowa biała: 164 g",
-   "Skrobia ziemniaczana: 55 g",
-   "Tapioka: 55 g",
-   "Woda gorąca (ok. 90°C): 211 g",
-   "Masło lub olej: 14 g",
-   "Jajka (bez skorupek): 14 g",
-   "Psyllium: 2.5 g",
-   "Sól: 5 g"
+   "Mąki razem: 261 g",
+   "Ryżowa biała: 157 g",
+   "Skrobia ziemniaczana: 52 g",
+   "Tapioka: 52 g",
+   "Woda gorąca (ok. 90°C): 223 g",
+   "Masło lub olej: 13 g",
+   "Jajka (bez skorupek): 13 g",
+   "Psyllium: 5.5 g",
+   "Sól: 4.5 g"
   ],
   "oven": "gotowanie 2–3 min od wypłynięcia",
   "steps": [
-   "W misce wymieszaj mąki (274 g), sól i psyllium.",
-   "Zagotuj wodę i odmierz 211 g. Dodaj do niej masło lub olej i od razu wlej do mąki, mieszając łyżką. Gorąca woda parzy skrobię, dzięki temu ciasto jest elastyczne i nie pęka przy lepieniu.",
-   "Gdy ciasto przestygnie tak, że można je dotknąć, dodaj jajko (14 g – roztrzep 1 jajko i odważ) i wyrabiaj ręką 3–4 minuty na gładką kulę. Przykryj miską i zostaw na 10 minut.",
+   "W misce wymieszaj mąki (261 g), sól i psyllium.",
+   "Zagotuj wodę i odmierz 223 g. Dodaj do niej masło lub olej i od razu wlej do mąki, mieszając łyżką. Gorąca woda parzy skrobię, dzięki temu ciasto jest elastyczne i nie pęka przy lepieniu.",
+   "Gdy ciasto przestygnie tak, że można je dotknąć, dodaj jajko (13 g – roztrzep 1 jajko i odważ) i wyrabiaj ręką 3–4 minuty na gładką kulę. Przykryj miską i zostaw na 10 minut.",
    "Wałkuj partiami na grubość 1,5–2 mm, podsypując skrobią lub mąką ryżową. Wykrawaj krążki szklanką (ok. 8 cm), nakładaj farsz i mocno sklejaj brzegi. Wyjdzie ok. 40 pierogów.",
    "Gotuj partiami w dużym garnku osolonej wody na małym wrzeniu. Od wypłynięcia gotuj 2–3 minuty i wyjmuj łyżką cedzakową."
   ],
-  "warn": []
+  "warn": [
+   "Mąki bez spoiwa, dlatego daję więcej psyllium. Z mieszanką typu Mix B ciasto będzie mniej się rwać."
+  ]
  },
  "kopytka/schar": {
   "lines": [
@@ -1133,27 +1135,29 @@
  },
  "uszka/naturalne": {
   "lines": [
-   "Mąki razem: 189 g",
-   "Ryżowa biała: 113 g",
-   "Skrobia ziemniaczana: 38 g",
-   "Tapioka: 38 g",
-   "Woda gorąca (ok. 90°C): 147 g",
-   "Masło lub olej: 9.5 g",
-   "Jajka (bez skorupek): 9.5 g",
-   "Psyllium: 2 g",
+   "Mąki razem: 180 g",
+   "Ryżowa biała: 108 g",
+   "Skrobia ziemniaczana: 36 g",
+   "Tapioka: 36 g",
+   "Woda gorąca (ok. 90°C): 155 g",
+   "Masło lub olej: 9 g",
+   "Jajka (bez skorupek): 9 g",
+   "Psyllium: 4 g",
    "Sól: 3.5 g"
   ],
   "oven": "gotowanie 2 min od wypłynięcia",
   "steps": [
    "Najpierw farsz (grzyby muszą się namoczyć): 30 g suszonych grzybów zalej 1 szklanką wrzątku i odstaw na 1 godzinę.",
    "Ugotuj grzyby w tej samej wodzie przez 20 minut. Odcedź i posiekaj drobno. Wymieszaj z 1 cebulą zeszkloną na łyżce oleju, dopraw solą i pieprzem. Możesz dodać 100 g kapusty kiszonej. Wystudź.",
-   "W misce wymieszaj mąki (189 g), sól i psyllium.",
-   "Wlej gorącą wodę (147 g) z tłuszczem, wymieszaj łyżką, a gdy przestygnie, dodaj jajko (9,5 g – roztrzep 1 jajko i odważ) i zagnieć gładkie ciasto. Przykryj i odstaw na 15 minut.",
+   "W misce wymieszaj mąki (180 g), sól i psyllium.",
+   "Wlej gorącą wodę (155 g) z tłuszczem, wymieszaj łyżką, a gdy przestygnie, dodaj jajko (9 g – roztrzep 1 jajko i odważ) i zagnieć gładkie ciasto. Przykryj i odstaw na 15 minut.",
    "Rozwałkuj cienko (ok. 1,5 mm) porcjami, resztę trzymaj pod miską. Wykrawaj kwadraty 4 × 4 cm.",
    "Na każdy kwadrat nałóż odrobinę farszu, złóż w trójkąt, zlep i połącz rogi. Wyjdzie ok. 120 uszek.",
    "Gotuj partiami we wrzątku z solą, 2 minuty od wypłynięcia. Wyjmuj łyżką cedzakową."
   ],
-  "warn": []
+  "warn": [
+   "Mąki bez spoiwa, dlatego daję więcej psyllium. Z mieszanką typu Mix B ciasto będzie mniej się rwać."
+  ]
  },
  "pyzy/schar": {
   "lines": [
@@ -1169,7 +1173,7 @@
    "Ugotuj część ziemniaków, przeciśnij przez praskę i wystudź. Potrzebujesz 240 g.",
    "Surowe ziemniaki zetrzyj na najdrobniejszych oczkach i mocno odciśnij w gazie lub ściereczce. Potrzebujesz 448 g. Odciśnięty sok zostaw na 5 minut, wylej wodę, a białą skrobię z dna dodaj do ciasta.",
    "Połącz oba rodzaje ziemniaków, skrobię (80 g), jajko (24 g – roztrzep 1 jajko i odważ) i sól. Wyrób gładkie ciasto.",
-   "Mokrymi dłońmi formuj kulki wielkości śliwki. W wersji z mięsem spłaszcz kulkę, nałóż łyżeczkę mięsnego farszu i zlep. Wyjdzie ok. 15 pyz.",
+   "Mokrymi dłońmi formuj kulki wielkości dużej śliwki (ok. 50 g). W wersji z mięsem spłaszcz kulkę, nałóż łyżeczkę mięsnego farszu i zlep. Wyjdzie ok. 15 pyz.",
    "Wkładaj do osolonego wrzątku, delikatnie zamieszaj, żeby nie przywarły. Gotuj na małym ogniu 15–20 minut od wypłynięcia. Podawaj ze skwarkami lub sosem."
   ],
   "warn": []
@@ -1188,7 +1192,7 @@
    "Ugotuj część ziemniaków, przeciśnij przez praskę i wystudź. Potrzebujesz 240 g.",
    "Surowe ziemniaki zetrzyj na najdrobniejszych oczkach i mocno odciśnij w gazie lub ściereczce. Potrzebujesz 448 g. Odciśnięty sok zostaw na 5 minut, wylej wodę, a białą skrobię z dna dodaj do ciasta.",
    "Połącz oba rodzaje ziemniaków, skrobię (80 g), jajko (24 g – roztrzep 1 jajko i odważ) i sól. Wyrób gładkie ciasto.",
-   "Mokrymi dłońmi formuj kulki wielkości śliwki. W wersji z mięsem spłaszcz kulkę, nałóż łyżeczkę mięsnego farszu i zlep. Wyjdzie ok. 15 pyz.",
+   "Mokrymi dłońmi formuj kulki wielkości dużej śliwki (ok. 50 g). W wersji z mięsem spłaszcz kulkę, nałóż łyżeczkę mięsnego farszu i zlep. Wyjdzie ok. 15 pyz.",
    "Wkładaj do osolonego wrzątku, delikatnie zamieszaj, żeby nie przywarły. Gotuj na małym ogniu 15–20 minut od wypłynięcia. Podawaj ze skwarkami lub sosem."
   ],
   "warn": []
@@ -1207,7 +1211,7 @@
    "Ugotuj część ziemniaków, przeciśnij przez praskę i wystudź. Potrzebujesz 240 g.",
    "Surowe ziemniaki zetrzyj na najdrobniejszych oczkach i mocno odciśnij w gazie lub ściereczce. Potrzebujesz 448 g. Odciśnięty sok zostaw na 5 minut, wylej wodę, a białą skrobię z dna dodaj do ciasta.",
    "Połącz oba rodzaje ziemniaków, skrobię (80 g), jajko (24 g – roztrzep 1 jajko i odważ) i sól. Wyrób gładkie ciasto.",
-   "Mokrymi dłońmi formuj kulki wielkości śliwki. W wersji z mięsem spłaszcz kulkę, nałóż łyżeczkę mięsnego farszu i zlep. Wyjdzie ok. 15 pyz.",
+   "Mokrymi dłońmi formuj kulki wielkości dużej śliwki (ok. 50 g). W wersji z mięsem spłaszcz kulkę, nałóż łyżeczkę mięsnego farszu i zlep. Wyjdzie ok. 15 pyz.",
    "Wkładaj do osolonego wrzątku, delikatnie zamieszaj, żeby nie przywarły. Gotuj na małym ogniu 15–20 minut od wypłynięcia. Podawaj ze skwarkami lub sosem."
   ],
   "warn": []

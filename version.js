@@ -1,6 +1,10 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.49.0", d: "22.12.2026", t: ["Przegląd wszystkich 141 przepisów pod kątem „czy to się uda”. Doszły wymiary i sposób formowania m.in. langoszy, naanów, pączków, bajgli, precli, chałki, calzone, pasztecików i drożdżówek – za grube zostawały surowe.",
+    "Rzadkie ciasta mają podaną właściwą formę i jej wielkość (tostowy, owsiany, focaccia, pizze), a ciabatta sposób, żeby się nie rozlała. Pizza z blachy i z patelni ma krok z sosem i serem.",
+    "Strucla makowa piecze się dłużej. Ciasto jogurtowe ma ilość właściwą dla blachy 24 × 30 cm. Panierka: 2 jajka na 6–8 kotletów zamiast 6.",
+    "Pierogi, makaron i placki z samych mąk (bez Mix B) dostają więcej psyllium, żeby się nie rwały. Zmiany są policzone, nie wypieczone – oceń je w „Jak wyszło?”."] },
   { v: "2.48.0", d: "22.12.2026", t: ["Dwa przepisy naraz: aplikacja ostrzega, gdy oba potrzebują piekarnika (albo tego samego air fryera, OptiGrilla lub frytkownicy). Podaje temperatury, kolejność i co zrobić między pieczeniami. Ostrzeżenie znika, gdy jeden z przepisów masz już upieczony."] },
   { v: "2.47.0", d: "21.12.2026", t: ["Dwa przepisy naraz: „+ Drugi przepis równolegle” otwiera nową kartę, jak w przeglądarce (najwyżej 4). Każda karta pamięta swój przepis, ilości, urządzenie, krok i licznik smażenia. Minutniki z obu przepisów widać razem, z nazwą przepisu.",
     "„Przygotuj wcześniej”: pierwszy krok każdego gotowania i ramka nad krokami. Pokazuje to, czego nie ma na liście składników: farsz, posypkę, jajko do smarowania, formę, papier, a także długie chłodzenie."] },

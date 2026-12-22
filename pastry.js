@@ -401,11 +401,11 @@
       basis: "flour", components: [["iceWater", 120], ["eggs", 18], ["oil", 8], ["bakingPowder", 2.5], ["salt", 2.2]], prefer: { kuk: 0.15 },
       unitWeight: 550, defaultCount: 1, unit: "porcja na ok. 800 g kurczaka", bakeNote: "smażenie w 175–180°C, 4–5 min",
       steps: c => [
-        "Kurczaka (ok. ⟦800⟧ g) pokrój w kawałki, osusz ręcznikiem, posól i obtocz cienko w samej skrobi.",
+        "Kurczaka (ok. ⟦800⟧ g) pokrój w kawałki grubości 2–3 cm, osusz ręcznikiem, posól i obtocz cienko w samej skrobi.",
         `Wymieszaj mąki (${c.flour}), proszek i sól.`,
         `Jajko (${c.g("eggs")}) roztrzep z lodowatą wodą gazowaną (${c.g("iceWater")}) i olejem. Wlej do suchych składników i wymieszaj pałeczkami bardzo krótko. Grudki mają zostać, dzięki temu panierka będzie lekka.`,
         "Miskę z ciastem postaw w większej misce z lodem. Zimne ciasto w gorącym oleju daje najbardziej chrupiącą skórkę.",
-        "Rozgrzej olej do 175–180°C. Zanurzaj kawałki w cieście i smaż partiami 4–5 minut na złoto.",
+        "Rozgrzej olej do 175–180°C. Zanurzaj kawałki w cieście i smaż partiami 4–5 minut na złoto. Przekrój największy kawałek: ma być biały w środku (co najmniej 74°C).",
         "Odsączaj na kratce, nie na papierze, wtedy spód zostanie chrupiący."
       ] },
     { id: "nalesniki", name: "Naleśniki cienkie", category: "Naleśniki, gofry i panierki", rheologyClass: "RHEO_BATTER_COATING_SUSPENSION",
@@ -493,7 +493,7 @@
         `Ugotuj część ziemniaków, przeciśnij przez praskę i wystudź. Potrzebujesz ${c.g("potatoes")}.`,
         `Surowe ziemniaki zetrzyj na najdrobniejszych oczkach i mocno odciśnij w gazie lub ściereczce. Potrzebujesz ${c.g("rawPotatoes")}. Odciśnięty sok zostaw na 5 minut, wylej wodę, a białą skrobię z dna dodaj do ciasta.`,
         `Połącz oba rodzaje ziemniaków, skrobię (${c.flour}), jajko (${c.g("eggs")}) i sól. Wyrób gładkie ciasto.`,
-        `Mokrymi dłońmi formuj kulki wielkości śliwki. W wersji z mięsem spłaszcz kulkę, nałóż łyżeczkę mięsnego farszu i zlep. Wyjdzie ok. ${Math.round(c.pcs * 200 / 55)} pyz.`,
+        `Mokrymi dłońmi formuj kulki wielkości dużej śliwki (ok. 50 g). W wersji z mięsem spłaszcz kulkę, nałóż łyżeczkę mięsnego farszu i zlep. Wyjdzie ok. ${Math.round(c.pcs * 200 / 55)} pyz.`,
         "Wkładaj do osolonego wrzątku, delikatnie zamieszaj, żeby nie przywarły. Gotuj na małym ogniu 15–20 minut od wypłynięcia. Podawaj ze skwarkami lub sosem."
       ] },
     // Kluski lane do rosołu. Źródło: tradycyjna receptura (2 jajka : 3–4 łyżki mąki).
@@ -731,7 +731,7 @@
       ] },
     { id: "ciasto_jogurtowe", name: "Ciasto jogurtowe ze śliwkami lub owocami", category: "Ciasta, biszkopty i desery", rheologyClass: "RHEO_CHEM_LEAVENED_MUFFIN_CHOUX",
       basis: "flour", components: [["milkOrYogurt", 90], ["oil", 45], ["sugar", 70], ["eggs", 60], ["bakingPowder", 3.0], ["salt", 0.4]],
-      unitWeight: 750, defaultCount: 1, unit: "blacha 24 × 30 cm", bakeNote: "175°C, 40–45 min", sweet: true,
+      unitWeight: 1100, defaultCount: 1, unit: "blacha 24 × 30 cm", bakeNote: "175°C, 40–45 min", sweet: true,
       steps: c => [
         `Jajka (${c.g("eggs")}) ubij z cukrem na puszystą masę, ok. 4 minuty.`,
         `Dodaj jogurt (${c.g("milkOrYogurt")}) i olej, krótko wymieszaj.`,
@@ -913,12 +913,12 @@
       ] },
     { id: "panierka", name: "Panierka do schabowego i kotletów", category: "W kuchni: panierki, sosy, dodatki", rheologyClass: "RHEO_BATTER_COATING_SUSPENSION",
       basis: "flour", components: [["eggs", 120], ["milkOrWater", 15], ["salt", 1.0]],
-      unitWeight: 600, defaultCount: 1, unit: "porcja na 6–8 kotletów (bez bułki tartej)", bakeNote: "smażenie na oleju, 3–4 min z każdej strony",
+      unitWeight: 240, defaultCount: 1, unit: "porcja na 6–8 kotletów (bez bułki tartej)", bakeNote: "smażenie na oleju, 3–4 min z każdej strony",
       steps: c => [
         `Przygotuj trzy talerze: na pierwszym mąki (${c.flour}) z solą i pieprzem, na drugim jajka (${c.g("eggs")}) roztrzepane z mlekiem lub wodą, na trzecim ok. ⟦200⟧ g bezglutenowej bułki tartej (przepis „Chleb na bułkę tartą”) albo pokruszonych płatków kukurydzianych.`,
         "Rozbite i doprawione kotlety obtocz kolejno w mące (strzepnij nadmiar), w jajku i w bułce tartej. Dociśnij dłonią.",
         "Odłóż na 5 minut – panierka lepiej się trzyma.",
-        "Smaż na rozgrzanym oleju (warstwa ok. 1 cm) na średnim ogniu, 3–4 minuty z każdej strony, aż będą złote.",
+        "Smaż na rozgrzanym oleju (warstwa ok. 1 cm) na średnim ogniu, 3–4 minuty z każdej strony, aż będą złote. Mięso w środku nie może być różowe (drób co najmniej 74°C, wieprzowina 70°C).",
         "Odsącz na ręczniku papierowym. Mąka ryżowa i skrobia dają bardziej chrupiącą panierkę niż pszenna."
       ] },
     { id: "beszamel", name: "Sos beszamelowy (i zasmażka do sosów)", category: "W kuchni: panierki, sosy, dodatki", rheologyClass: "RHEO_BATTER_COATING_SUSPENSION",
@@ -1327,6 +1327,16 @@
       comps.push(["xan", xanPct]);
       xanAdded = true;
     }
+    // Ciasta zaparzane i makarony bez mieszanki ze spoiwem: 0,9–1,2% łuski nie utrzyma ciasta przy wałkowaniu i gotowaniu.
+    // Mnożnik 2,2 (do ok. 2–2,6%) i 6 g wody na każdy dodany 1 g łuski – szacunek, bez próby wypieku.
+    const psy0 = comps.find(([k]) => k === "psy");
+    if (psy0 && bake.rheologyClass === "RHEO_SCALDED_BOILED_DOUGH" && G.binderShareOf(blend) < 0.4) {
+      const extra = psy0[1] * 1.2, liqK = comps.filter(([k]) => LIQUIDS.includes(k)).sort((a, z) => z[1] - a[1])[0];
+      comps = comps.map(([k, p]) => (k === "psy" ? [k, p + extra] : liqK && k === liqK[0] ? [k, p + extra * 6] : [k, p]));
+      if (!liqK) comps.push(["coldWater", extra * 6]);
+      warnings.push(`Mąki bez spoiwa, dlatego daję więcej psyllium${liqK ? "" : " i trochę zimnej wody – dolej ją razem z jajkami"}. Z mieszanką typu Mix B ciasto będzie mniej się rwać.`);
+    }
+    if (["kluski_slaskie", "pyzy"].includes(bake.id) && !blend.some(([i]) => i.role === "pure_starch")) warnings.push("Bez skrobi ten przepis się nie uda: kluski rozpadną się w wodzie. Dokup skrobię ziemniaczaną.");
     // Psyllium i sól z ocen „Jak wyszło?” (procent zmiany)
     if (calib.psy) comps = comps.map(([k, p]) => (k === "psy" ? [k, p * (1 + calib.psy / 100)] : [k, p]));
     if (calib.salt) comps = comps.map(([k, p]) => (k === "salt" ? [k, p * (1 + calib.salt / 100)] : [k, p]));

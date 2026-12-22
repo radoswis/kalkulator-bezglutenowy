@@ -28,4 +28,11 @@ const PP=require(path.join(R,"prep.js"));
 for(const [id,l] of Object.entries(PP.PREP)){const b=B(id);if(!b){err.push(`PREP: nieznany przepis ${id}`);continue}
  const src=b.family==="pastry"?b.steps.toString():[b.shapeStep,b.preBake,b.afterBake,b.prepStep].map(String).join(" ");
  for(const m of l.join(" ").matchAll(/⟦([\d,–]+)/g))E(src.includes("⟦"+m[1]),`${id}: „Przygotuj wcześniej” podaje ${m[1]}, a kroki nie`)}
+// 5. Formowanie: rzadkie ciasto ma podaną formę, a kawałki – wymiary; smażone i cienkie nie mogą zostać „kulką”
+const PLAIN=["chleb_jasny","chleb_gryczany","bagietka","kajzerki","zapiekanki","buleczki_maslane","brioche","bulki_ziarniste","bulka_tarta"];
+for(const b of G.BAKES){const x={pcs:b.defaultCount,pw:b.unitWeight,dev:"uni"};
+ if(b.rheologyClass.includes("POURABLE"))E(b.panStep&&/\d+ (× \d+ )?cm/.test(b.panStep(x)),`${b.id}: brak formy`);
+ else E(b.shapeStep||PLAIN.includes(b.id)||b.laminate,`${b.id}: brak kroku formowania`);
+ for(const f of [b.panStep,b.shapeStep])if(f)E(!/undefined|NaN/.test(f(x)),`${b.id}: błąd w kroku formowania`)}
+{const p=calc("pierogi",{pantryIds:["ryz","szi","psy"]}),m=calc("pierogi",{pantryIds:["mixb","psy"]});E(ln(p,"psy")>1.8*ln(m,"psy"),"pierogi bez mieszanki: za mało psyllium")}
 console.log(`Logika: błędy ${err.length}`);err.forEach(x=>console.log(" -",x));process.exit(err.length?1:0);
