@@ -1,6 +1,9 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.50.3", d: "22.12.2026", t: ["Stuknij w minutnik, a otworzy się krok, w którym trwa odliczanie, także gdy masz otwarty inny przepis.",
+    "Lista składników w gotowaniu nie spycha już kroku z ekranu, a przewijanie jej palcem nie przeskakuje kroków.",
+    "Naprawiony ukryty błąd: włączenie minutnika przeliczało przepis na mąki ze spiżarni i mogło zatrzymać zapisywanie ocen i spiżarni na wspólne konto domu."] },
   { v: "2.50.2", d: "22.12.2026", t: ["Gotowanie krok po kroku pamięta miejsce. Gdy wyjdziesz zobaczyć składniki i wrócisz, otworzy się ten sam krok. Przycisk pokazuje „Wróć do kroku 5 z 12”, a obok jest „Zacznij od początku”."] },
   { v: "2.50.1", d: "22.12.2026", t: ["Informacja, czy przepis był już wypróbowany, jest teraz nad listą składników, a nie na samym dole."] },
   { v: "2.50.0", d: "22.12.2026", t: ["Przy każdym przepisie widać, czy był już u Was pieczony i jak ostatnio wyszedł. Dane pochodzą z ocen „Jak wyszło?”, znaczek „✓ wypróbowane” jest też w wyszukiwarce i na listach.",

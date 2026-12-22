@@ -4,7 +4,7 @@
    ani zmiany zrobione bez internetu, ani zmiany drugiej osoby. Działa w przeglądarce i w Node (testy). */
 (function (global) {
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-  const norm = s => ({ pantry: (s && s.pantry) || [], custom: (s && s.custom) || [], calib: (s && s.calib) || {}, prefs: (s && s.prefs) || {} });
+  const norm = s => ({ pantry: ((s && s.pantry) || []).filter(x => typeof x === "string"), custom: (s && s.custom) || [], calib: (s && s.calib) || {}, prefs: (s && s.prefs) || {} });
 
   /** @returns {{pantry:string[], custom:object[], calib:object, prefs:object}} */
   function mergeState(base, local, server) {

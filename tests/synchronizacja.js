@@ -7,6 +7,10 @@ const base = { pantry: ["ryz", "szi", "psy"], custom: [{ id: "own1", name: "Moja
 const clone = o => JSON.parse(JSON.stringify(o));
 
 (async () => {
+  await t("śmieci w spiżarni (dawny błąd minutnika) nie blokują zapisu", () => {
+    const local = clone(base); local.pantry.push(null); const m = mergeState(base, local, base);
+    assert.deepStrictEqual(m.pantry, base.pantry); assert(validState(m));
+  });
   await t("offline: dodana mąka nie ginie, gdy serwer bez zmian", () => {
     const local = clone(base); local.pantry.push("tap");
     assert.deepStrictEqual(mergeState(base, local, base).pantry.sort(), ["psy", "ryz", "szi", "tap"]);

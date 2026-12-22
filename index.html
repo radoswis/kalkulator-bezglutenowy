@@ -72,7 +72,7 @@ details .inner{display:grid;gap:10px;margin-top:12px}
 .wrap .rtabs{margin-bottom:10px}.wrap .rtabs.onrec{margin-bottom:34px}.rtabs[hidden]{display:none!important}
 .rtab{display:flex;align-items:stretch;border:1px solid var(--line);border-bottom:3px solid var(--line);border-radius:12px 12px 4px 4px;background:var(--surface);flex:0 1 auto;min-width:0}
 .rtab.on{background:var(--accent-soft);border-color:var(--accent)}
-.rtsel{font:inherit;font-size:.95rem;font-weight:600;color:var(--fg);background:none;border:0;padding:6px 4px 6px 12px;min-height:44px;text-align:left;cursor:pointer;white-space:nowrap;display:flex;flex-direction:column;justify-content:center}
+.rtsel{min-width:0;overflow:hidden;font:inherit;font-size:.95rem;font-weight:600;color:var(--fg);background:none;border:0;padding:6px 4px 6px 12px;min-height:44px;text-align:left;cursor:pointer;white-space:nowrap;display:flex;flex-direction:column;justify-content:center}
 .rtsel small{font-weight:400;font-size:.8rem;color:var(--muted)}
 .rtx{font:inherit;font-size:1.25rem;line-height:1;color:var(--muted);background:none;border:0;min-width:40px;cursor:pointer}
 .rtadd{font:inherit;font-size:.92rem;font-weight:600;color:var(--accent);background:none;border:1px dashed var(--accent);border-radius:12px;padding:6px 14px;min-height:44px;cursor:pointer;white-space:nowrap;flex:none}
@@ -91,9 +91,10 @@ details .inner{display:grid;gap:10px;margin-top:12px}
 .cooknav{display:flex;gap:12px;max-width:760px;margin:0 auto;width:100%}
 .cooknav .btn{flex:1;padding:16px;font-size:1.1rem}
 .cooknav .btn:disabled{opacity:.4}
-.cooking{max-width:760px;margin:0 auto;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.cooking{max-width:760px;margin:0 auto;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-sizing:border-box;flex:none;max-height:42vh;overflow-y:auto;overscroll-behavior:contain}
 .cooktimers,.timerbadge{display:grid;gap:8px;max-width:760px;margin:0 auto;width:100%}
 .timer{display:flex;align-items:center;gap:12px;justify-content:space-between;background:var(--accent-soft);border-radius:10px;padding:10px 14px}
+.timer,.fry{cursor:pointer}.timergo{flex:1;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:32px}.timergo small{display:block;font-size:.8rem;text-decoration:underline;opacity:.8}
 .timer b{font-family:var(--mono);font-size:1.4rem;color:var(--accent)}
 .timer.done{background:var(--warn-soft)}.timer.done b{color:var(--warn)}
 .pushst{font-size:.85rem;opacity:.85;padding:2px 4px}.pushst.bad{color:var(--warn);opacity:1}
@@ -489,8 +490,8 @@ li.mumli{color:var(--accent)}
  <div class="rtabs" data-rtabs role="group" aria-label="Otwarte przepisy"></div><div class="rtwarn" data-rtwarn role="status" hidden></div>
  <div class="cookbar"><button type="button" class="btn ghost" data-cookclose="1">Zamknij</button><b id="cookTitle"></b><button type="button" class="btn ghost" data-cooking="1">Składniki</button></div>
  <div id="cookTimers" class="cooktimers"></div>
- <div id="cookIng" class="cooking" hidden></div>
  <div class="cookstep"><div id="cookNum" class="cooknum"></div><p id="cookText"></p><div id="cookTimerBtns" class="chips"></div></div>
+ <div id="cookIng" class="cooking" hidden></div>
  <div class="cooknav"><button type="button" class="btn ghost" data-cookprev="1">← Wstecz</button><button type="button" class="btn" data-cooknext="1">Dalej →</button></div>
 </div>
 <div id="timerBadge" class="timerbadge" hidden></div>
@@ -513,8 +514,8 @@ const $=id=>document.getElementById(id);
 // Stan domu: spiżarnia, własne mąki, kalibracje. Lokalnie od razu, potem wspólnie przez serwer (/api/state).
 let custom=[],sel=new Set(["ryz","szi","tap","mixb","psy"]),calib={},prefs={taste:"wheat",proof:"warm",psyForm:"husk",rise2:false},syncMode="local";
 try{const st=JSON.parse(localStorage.getItem("gf_state_v2")||"null");
- if(st){custom=st.custom||[];sel=new Set(st.pantry||[]);calib=st.calib||{};prefs=Object.assign(prefs,st.prefs||{})}
- else{custom=JSON.parse(localStorage.getItem("gf_custom_v1")||"[]");const s=JSON.parse(localStorage.getItem("gf_pantry_v1")||"null");if(s)sel=new Set(s)}}catch(e){}
+ if(st){custom=st.custom||[];sel=new Set((st.pantry||[]).filter(x=>typeof x==="string"));calib=st.calib||{};prefs=Object.assign(prefs,st.prefs||{})}
+ else{custom=JSON.parse(localStorage.getItem("gf_custom_v1")||"[]");const s=JSON.parse(localStorage.getItem("gf_pantry_v1")||"null");if(s)sel=new Set(s.filter(x=>typeof x==="string"))}}catch(e){}
 let mode="pcs";
 const all=()=>ING.concat(custom);
 const stateObj=()=>({pantry:[...sel],custom,calib,prefs});
@@ -527,7 +528,7 @@ const apiHeaders=(h={})=>homeCode?Object.assign(h,{"x-home-code":homeCode}):h;
 let saveTimer=null,pushing=false;
 const OFFLINE_MSG="Brak połączenia: zmiany są na tym urządzeniu, wyślę je, gdy wróci internet.";
 function setSync(t){const el=$("syncMsg");if(el)el.textContent=t}
-function applyState(st){const before=JSON.stringify(stateObj());custom=st.custom||[];sel=new Set(st.pantry||[]);calib=st.calib||{};prefs=Object.assign(prefs,st.prefs||{});
+function applyState(st){const before=JSON.stringify(stateObj());custom=st.custom||[];sel=new Set((st.pantry||[]).filter(x=>typeof x==="string"));calib=st.calib||{};prefs=Object.assign(prefs,st.prefs||{});
  try{localStorage.setItem("gf_state_v2",JSON.stringify(stateObj()))}catch(e){}
  if(JSON.stringify(stateObj())!==before&&typeof renderPantry==="function"){renderPantry();calc()}}
 function save(){try{localStorage.setItem("gf_state_v2",JSON.stringify(stateObj()))}catch(e){}
@@ -627,7 +628,7 @@ document.addEventListener("click",e=>{const fq=e.target.closest("[data-fbq]");
  const pf=e.target.closest("[data-psyform]");if(pf){prefs.psyForm=pf.dataset.psyform;save();calc();return}
  const gs=e.target.closest("[data-gsteam]");if(gs){prefs.gorSteam=gs.dataset.gsteam;save();calc();return}
  const r2=e.target.closest("[data-rise2]");if(r2){prefs.rise2=r2.dataset.rise2==="1";save();calc();return}
- const a=e.target.closest("[data-add]");if(a){a.dataset.add.split(",").forEach(id=>sel.add(id));save();renderPantry();calc();return}const c=e.target.closest(".chip");if(!c)return;src="pantry";const id=c.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);c.setAttribute("aria-pressed",sel.has(id));save();calc()});
+ const a=e.target.closest("[data-add]");if(a){a.dataset.add.split(",").forEach(id=>sel.add(id));save();renderPantry();calc();return}const c=e.target.closest(".chip[data-id]");if(!c)return;src="pantry";const id=c.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);c.setAttribute("aria-pressed",sel.has(id));save();calc()});
 
 function setDefaults(){const b=BAKES.find(x=>x.id===$("bake").value);if(b.anchor){const a=b.anchor;$("count").value=a.def;$("portion").value=a.per;$("grams").value=a.def*a.per;return}$("count").value=b.defaultCount;$("portion").value=b.unitWeight;$("grams").value=defaultDough(b)}
 // Przepisy liczone od składnika, który masz (beza: od białek) – etykiety pól ilości
@@ -1034,8 +1035,23 @@ function openCook(){if(!cur)return;cur.view=stepsOf(cur);ci=cookPos();$("cookTit
 function closeCook(){$("cook").hidden=true;document.body.style.overflow="";try{wake&&wake.release()}catch(e){}wake=null;renderCookBtn()}
 function beep(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<3;i++){const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;o.connect(g);g.connect(audio.destination);const t=audio.currentTime+i*0.45;g.gain.setValueAtTime(0.3,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.35);o.start(t);o.stop(t+0.36)}}catch(e){}
  try{navigator.vibrate&&navigator.vibrate([400,200,400,200,400])}catch(e){}}
+// Minutnik pamięta przepis, ilości, urządzenie i krok, z którego go włączono; stuknięcie w niego otwiera ten krok
+const timerAt=()=>({bake:$("bake").value,mode,src,count:$("count").value,portion:$("portion").value,grams:$("grams").value,dev:curDev,mum:useMum,ci});
+function goTimer(t){if(!t)return;
+ const old=t.at?null:BAKES.filter(b=>t.label.startsWith(b.name+":")).sort((a,b)=>b.name.length-a.name.length)[0],id=t.at?t.at.bake:old&&old.id; // minutniki sprzed tej wersji: przepis z nazwy
+ if(!BAKES.some(b=>b.id===id))return;
+ const has=i=>!tabs[i].fresh&&(i===act?$("bake").value:tabs[i].s.bake)===id,i=has(act)?act:tabs.findIndex((x,j)=>has(j));
+ if(i>=0)switchTab(i);
+ else{if(ci>0&&!cookEnd||fry||!$("cook").hidden){if(tabs.length>=MAX_TABS){alert("Masz otwarte 4 przepisy. Zamknij jeden, żeby otworzyć ten z minutnika.");return}addTab()}
+  tabs[act].fresh=false;if(t.at)applyTab(t.at);else pickBake(id)}
+ go("recipe");const v=cur.view=stepsOf(cur),dur=t.sec?fmtDur(t.sec):t.label.replace(/^.*(: | – )/,"");
+ let j=t.at?v.findIndex(x=>stepKey(x)===t.at.key):v.findIndex(x=>!x.startsWith(PREP_T)&&findTimes(x).some(s=>fmtDur(s)===dur));
+ if(t.at&&stepKey(v[t.at.ci]||"")===t.at.key)j=t.at.ci;if(j<0)j=t.at?t.at.ci:0;
+ showAt(j)}
+function goFry(i){if(i!==act)switchTab(i);go("recipe");const v=cur.view=stepsOf(cur);showAt(Math.max(0,v.findIndex(x=>!x.startsWith(PREP_T)&&fryStepOk(x))))}
+function showAt(j){ci=Math.min(j,cur.view.length-1);cookAt=stepKey(cur.view[ci]);cookEnd=false;openCook();$("cook").scrollTop=0;renderTimers();saveUI()}
 function startTimer(sec,what){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
- timers.push({id:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),label:`${cur?cur.title+": ":""}${what?what+" – ":""}${fmtDur(sec)}`,end:Date.now()+sec*1000,done:false});renderTimers();timersChanged()}
+ timers.push({id:"t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),label:`${cur?cur.title+": ":""}${what?what+" – ":""}${fmtDur(sec)}`,end:Date.now()+sec*1000,done:false,sec,at:cur?Object.assign(timerAt(),{key:cookAt}):null});renderTimers();timersChanged()}
 
 // ===== Licznik smażenia / gotowania partiami: strona 1 → sygnał „odwróć” → strona 2 → sygnał „zdejmij” → następna partia =====
 // [strona 1 (s), strona 2 (s, 0 = bez odwracania), sztuk w partii, nazwa, od wypłynięcia]
@@ -1079,9 +1095,11 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-fry],[data
  renderTimers();timersChanged()});
 function renderTimers(){const now=Date.now();fryTick(now);bgTabs().forEach(x=>withTab(x.i,()=>fryTick(now)));
  for(const t of timers)if(!t.done&&t.end<=now){t.done=true;beep()}
- const html=timers.map((t,i)=>`<div class="timer${t.done?" done":""}"><span>${t.label}</span><b>${t.done?(now-t.end>90000?"Gotowe o "+new Date(t.end).toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"}):"Gotowe!"):fmtT(Math.ceil((t.end-now)/1000))}</b><button type="button" class="linkbtn" data-timerdel="${i}">${t.done?"OK":"Anuluj"}</button></div>`).join("");
+ const html=timers.map((t,i)=>`<div class="timer${t.done?" done":""}" data-timergo="${i}"><button type="button" class="timergo">${t.label}<small>Pokaż krok</small></button><b>${t.done?(now-t.end>90000?"Gotowe o "+new Date(t.end).toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"}):"Gotowe!"):fmtT(Math.ceil((t.end-now)/1000))}</b><button type="button" class="linkbtn" data-timerdel="${i}">${t.done?"OK":"Anuluj"}</button></div>`).join("");
  const fh=fryHtml(now)+bgTabs().map(x=>`<div data-frytab="${x.i}">${withTab(x.i,()=>fryHtml(now))}</div>`).join(""),all=fh+html+(fh+html?pushHtml():"");$("cookTimers").innerHTML=all;$("timerBadge").innerHTML=all;$("timerBadge").hidden=!all||!$("cook").hidden}
-setInterval(()=>{if(timers.length||fry||bgTabs().length)renderTimers()},1000);
+// Odświeżanie nie może podmienić minutnika pod palcem, bo stuknięcie by przepadło
+let timerDown=0;document.addEventListener("pointerdown",e=>{timerDown=e.target.closest("#cookTimers,#timerBadge")?Date.now():0});
+setInterval(()=>{if(Date.now()-timerDown<700)return;if(timers.length||fry||bgTabs().length)renderTimers()},1000);
 // ===== Minutniki przy zamkniętej aplikacji (v2.26) =====
 // 1) Minutnik to godzina końca, zapisana od razu w osobnym kluczu – po zamknięciu i ponownym otwarciu liczy się dalej.
 // 2) Powiadomienie: serwer (worker.js, co minutę) wysyła push o czasie końca, service worker pokazuje je nawet przy zamkniętej aplikacji.
@@ -1125,13 +1143,16 @@ document.addEventListener("click",e=>{const t=e.target;
  else if(t.closest("[data-cookclose]")){closeCook();renderTimers()}
  else if(t.closest("[data-cooknext]")){if(!cur.view)cur.view=stepsOf(cur);if(ci>=cur.view.length-1){cookEnd=true;closeCook()}else{ci++;showStep()}}
  else if(t.closest("[data-cookprev]")){ci--;showStep()}
- else if(t.closest("[data-cooking]")){$("cookIng").hidden=!$("cookIng").hidden}
+ else if(t.closest("[data-cooking]")){const h=$("cookIng").hidden=!$("cookIng").hidden;if(h)$("cook").scrollTop=0;else $("cookNum").scrollIntoView({block:"start"})}
  else if(t.closest("[data-rise]")){startRise(t.closest("[data-rise]").dataset.rise)}
  else if(t.closest("[data-timer]")){startTimer(+t.closest("[data-timer]").dataset.timer)}
- else if(t.closest("[data-timerdel]")){timers.splice(+t.closest("[data-timerdel]").dataset.timerdel,1);renderTimers();timersChanged()}});
+ else if(t.closest("[data-timerdel]")){timers.splice(+t.closest("[data-timerdel]").dataset.timerdel,1);renderTimers();timersChanged()}
+ else if(t.closest("[data-timergo]"))goTimer(timers[+t.closest("[data-timergo]").dataset.timergo]);
+ else if(t.closest("#cookTimers .fry,#timerBadge .fry")&&!t.closest("button")){const x=t.closest("[data-frytab]");goFry(x?+x.dataset.frytab:act)}});
 document.addEventListener("keydown",e=>{if($("cook").hidden)return;if(e.key==="ArrowRight"){ci++;showStep()}if(e.key==="ArrowLeft"){ci--;showStep()}if(e.key==="Escape")closeCook()});
-let tx=null;$("cook").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
-$("cook").addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60){ci+=dx<0?1:-1;showStep()}},{passive:true});
+// Przesunięcie palcem w bok zmienia krok. Tylko wyraźnie poziome i nie na liście składników ani minutnikach (przewijanie na skos przeskakiwało kroki)
+let tx=null,ty=0;$("cook").addEventListener("touchstart",e=>{const o=e.touches[0];tx=e.touches.length>1||e.target.closest("#cookIng,#cookTimers,.rtabs,.rtwarn")?null:o.clientX;ty=o.clientY},{passive:true});
+$("cook").addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy)){ci+=dx<0?1:-1;showStep()}},{passive:true});
 
 // ===== Aplikacja na telefonie: instalacja i praca bez internetu =====
 let installEv=null;
