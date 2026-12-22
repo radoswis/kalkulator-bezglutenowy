@@ -674,9 +674,8 @@ function calc(){syncTex();setTimeout(renderTabs,0);
  const cb=calFor(b.id);const mk=sel.has("milkpow")&&GFEngine.milkDose?GFEngine.milkDose(b,cb):0;const op=GFEngine.ovenPlan&&b.family==="yeast"?GFEngine.ovenPlan(b,mk?Object.assign({},cb,{milkSugar:mk*0.5}):cb,mode==="pcs"?+$("portion").value||0:(g=>g/Math.max(1,Math.round(g/b.unitWeight)))(+$("grams").value||0)):null;if(op){b.bakeNote=gorNote(op.note,b);if(b.doneness)b.doneness=op.doneness}
  $("simInfo").innerHTML=simHtml(b.id,b.family);
  $("bakeInfo").textContent=`Rodzaj: ${CLS[b.rheologyClass].label} · Domyślnie ${b.defaultCount} × ${b.unitWeight} g (${b.unit}) · ${b.bakeNote}`;
- $("bakeInfo").insertAdjacentHTML("beforeend",`<br>${triedHtml(b)}`);
  const AW=b.anchor?(mode==="pcs"?(+$("count").value||0)*b.anchor.per:(+$("grams").value||0)):0;
- if(b.anchor){$("bakeInfo").textContent=`Rodzaj: beza (piana z cukrem) · Liczona od białek: 1 białko ≈ ${b.anchor.per} g (jajko M–L) · Domyślnie ${b.anchor.def} białka`;$("bakeInfo").insertAdjacentHTML("beforeend",`<br>${triedHtml(b)}`);
+ if(b.anchor){$("bakeInfo").textContent=`Rodzaj: beza (piana z cukrem) · Liczona od białek: 1 białko ≈ ${b.anchor.per} g (jajko M–L) · Domyślnie ${b.anchor.def} białka`;
   if(AW<20){$("out").innerHTML=`<h3>${b.name}</h3><div class="warn">Podaj, ile masz białek (min. 1 białko, ok. 20 g).</div>`;return}}
  const D=b.anchor?AW*100/GFEngine.anchorPct(b):mode==="pcs"?(+$("count").value||0)*(+$("portion").value||0):(+$("grams").value||0);
  if(D<50){$("out").innerHTML=`<h3>${b.name}</h3><div class="warn">Podaj ilość ciasta (min. 50 g).</div>`;return}
@@ -878,7 +877,7 @@ function prefBar(){const b=BAKES.find(x=>x.id===$("bake").value),y=b&&b.family==
  ${y?`<div class="seg" role="group" aria-label="Wyrastanie"><button type="button" data-proof="warm" aria-pressed="${prefs.proof==="warm"}">Wyrastanie w cieple, ok. 1 h</button><button type="button" data-proof="cold" aria-pressed="${prefs.proof==="cold"}">W lodówce przez noc, lepszy smak</button></div>`:""}
  ${sel.has("psy")?`<div class="seg" role="group" aria-label="Psyllium"><button type="button" data-psyform="husk" aria-pressed="${(prefs.psyForm||"husk")==="husk"}">Psyllium: cała łuska</button><button type="button" data-psyform="powder" aria-pressed="${prefs.psyForm==="powder"}">Psyllium w proszku (−15%)</button></div>`:""}
  ${y&&b.rheologyClass!=="RHEO_POURABLE_HIGH_HYDRATION"&&prefs.proof!=="cold"?`<div class="seg" role="group" aria-label="Liczba wyrastań"><button type="button" data-rise2="0" aria-pressed="${!prefs.rise2}">Jedno wyrastanie</button><button type="button" data-rise2="1" aria-pressed="${!!prefs.rise2}">Dwa wyrastania (test, tylko z samych mąk)</button></div>`:""}`}
-function srcBar(){return `<div class="seg srcbar" role="group" aria-label="Z jakich mąk liczyć"><button type="button" data-src="ideal" aria-pressed="${src==="ideal"}">Najlepszy zestaw mąk</button><button type="button" data-src="pantry" aria-pressed="${src==="pantry"}">Z mojej spiżarni</button></div>
+function srcBar(){const tb=BAKES.find(x=>x.id===$("bake").value);return `${tb?`<div class="note" id="tried">${triedHtml(tb)}</div>`:""}<div class="seg srcbar" role="group" aria-label="Z jakich mąk liczyć"><button type="button" data-src="ideal" aria-pressed="${src==="ideal"}">Najlepszy zestaw mąk</button><button type="button" data-src="pantry" aria-pressed="${src==="pantry"}">Z mojej spiżarni</button></div>
  ${prefBar()}
  <div class="note">${src==="ideal"?"Podgląd przepisu na najlepszych mąkach. Zaznacz w spiżarni, co masz, a przeliczę przepis na Twoje mąki.":"Przepis przeliczony na mąki z Twojej spiżarni."}</div>`}
 const whyTxt=()=>src==="ideal"?"To najlepszy zestaw z całej bazy mąk dla tego przepisu.":"Z tego, co masz w domu, ta mieszanka da wynik najbardziej podobny do tradycyjnego, pszennego.";
