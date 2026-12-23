@@ -1,6 +1,7 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.50.5", d: "23.12.2026", t: ["Uszka: ciasto nie powinno się już tak kleić. Odpoczywa 30 minut zamiast 15, a w krokach jest podsypywanie, wałkowanie między arkuszami folii i ratunek, gdy ciasto zostaje na palcach. Proporcje są bez zmian. Poprawka jest niesprawdzona w kuchni – oceń ją w „Jak wyszło?”."] },
   { v: "2.50.4", d: "22.12.2026", t: ["Składniki w gotowaniu to teraz szybki podgląd: cała lista widoczna naraz, drobniej i w dwóch kolumnach, bez przewijania."] },
   { v: "2.50.3", d: "22.12.2026", t: ["Stuknij w minutnik, a otworzy się krok, w którym trwa odliczanie, także gdy masz otwarty inny przepis.",
     "Lista składników w gotowaniu nie spycha już kroku z ekranu, a przewijanie jej palcem nie przeskakuje kroków.",

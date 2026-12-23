@@ -557,9 +557,10 @@
         "Najpierw farsz (grzyby muszą się namoczyć): ⟦30⟧ g suszonych grzybów zalej ⟦1|szklanką|szklankami|szklankami⟧ wrzątku i odstaw na 1 godzinę.",
         "Ugotuj grzyby w tej samej wodzie przez 20 minut. Odcedź i posiekaj drobno. Wymieszaj z ⟦1|cebulą zeszkloną|cebulami zeszklonymi|cebulami zeszklonymi⟧ na łyżce oleju, dopraw solą i pieprzem. Możesz dodać ⟦100⟧ g kapusty kiszonej. Wystudź.",
         `W misce wymieszaj mąki (${c.flour}), sól i psyllium.`,
-        `Wlej gorącą wodę (${c.g("hotWater")}) z tłuszczem, wymieszaj łyżką, a gdy przestygnie, dodaj jajko (${c.g("eggs")}) i zagnieć gładkie ciasto. Przykryj i odstaw na 15 minut.`,
-        "Rozwałkuj cienko (ok. 1,5 mm) porcjami, resztę trzymaj pod miską. Wykrawaj kwadraty 4 × 4 cm.",
-        `Na każdy kwadrat nałóż odrobinę farszu, złóż w trójkąt, zlep i połącz rogi. Wyjdzie ok. ${c.pcs} uszek.`,
+        `Wlej gorącą wodę (${c.g("hotWater")}) z tłuszczem, wymieszaj łyżką, a gdy przestygnie, dodaj jajko (${c.g("eggs")}) i zagnieć gładkie ciasto. Przykryj i odstaw na 30 minut – psyllium i skrobia wciągną wodę, a ciasto przestanie się tak kleić.`,
+        "Sprawdź ciasto: ma być miękkie i lekko klejące, ale nie zostawać na palcach. Jeśli zostaje, wgnieć ⟦1|łyżkę|łyżki|łyżek⟧ mąki ryżowej lub skrobi, najwyżej dwa razy. Zbyt suche popęka przy zlepianiu.",
+        "Bierz małe porcje, resztę trzymaj pod miską. Oprósz ciasto z obu stron skrobią lub mąką ryżową i rozwałkuj cienko (ok. 1,5 mm) między dwoma arkuszami folii spożywczej. Co chwilę odklej folię i obróć placek. Zdejmij górny arkusz i wykrawaj kwadraty 4 × 4 cm.",
+        `Na każdy kwadrat nałóż odrobinę farszu, zmieć mąkę z brzegów i zwilż je palcem. Złóż w trójkąt, od razu mocno zlep i połącz rogi. Wyjdzie ok. ${c.pcs} uszek.`,
         "Gotuj partiami we wrzątku z solą, 2 minuty od wypłynięcia. Wyjmuj łyżką cedzakową."
       ] },
     // Placki ziemniaczane – receptura dopracowana (v2.39). Źródła i założenia:
