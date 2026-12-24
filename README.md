@@ -6,7 +6,7 @@ Co jeszcze potrafi:
 - wartości odżywcze ciasta (100 g, 1 sztuka, całość),
 - tryb „Gotuj krok po kroku” z minutnikami,
 - ustawienia dla urządzeń: piekarnik Gorenje, air fryer, OptiGrill, frytkownica, kuchenka, robot Bosch MUM5,
-- spiżarnia wspólna dla domu, wyszukiwanie mąk w Open Food Facts, skaner kodu kreskowego i zdjęcie etykiety,
+- własna spiżarnia każdego użytkownika (w domu można ją dzielić kodem), wyszukiwanie mąk w Open Food Facts, skaner kodu kreskowego i zdjęcie etykiety,
 - ocena „Jak wyszło?”, która poprawia przepis przy następnym razie.
 
 Pliki: `index.html` (interfejs), `engine.js` (silnik drożdżowy), `pastry.js` (wyroby bezdrożdżowe).

@@ -5,7 +5,7 @@ Odpowiadaj po polsku. Szczegóły każdego modułu: `docs/SZCZEGOLY.md` — czyt
 ## Cel i warunki
 Kalkulator ciast bezglutenowych (drożdżowe + bezdrożdżowe): z mąk w spiżarni dobiera mieszankę i liczy gramy, by ciasto było jak najbliższe pszennemu.
 - Tylko darmowe usługi (GitHub, Cloudflare Workers/KV w darmowych limitach, Open Food Facts).
-- Bez logowania, dwie osoby w domu, wspólne dane. Telefon (Samsung S21 Ultra) i laptop.
+- Bez logowania. Każdy użytkownik ma osobną spiżarnię (kod `x-home-id`), domownicy dzielą jedną; oceny „Jak wyszło?” wspólne dla wszystkich. Telefon (Samsung S21 Ultra) i laptop.
 - Bez frameworków i builda. Współczynniki są szacunkowe.
 
 ## Mapa plików
@@ -16,7 +16,7 @@ Kalkulator ciast bezglutenowych (drożdżowe + bezdrożdżowe): z mąk w spiżar
 | nutrition.js | `nutritionOf` — wartości odżywcze |
 | prep.js | „Przygotuj wcześniej”: `PREP` (farsze i dodatki przepisu, ilości jak w krokach) + `prepList` (papier, forma, posypka z treści kroków) |
 | sync.js | `GFSync.mergeState` — scalanie stanu domu |
-| worker.js | API: `/api/state` (KV), `/api/off`, `/api/label` (Workers AI), `/api/timers` + cron push |
+| worker.js | API: `/api/state` (KV, osobne spiżarnie), `/api/off`, `/api/label` (Workers AI), `/api/timers` + cron push |
 | index.html | cały interfejs: widoki, spiżarnia, urządzenia (`DEVS`, `devFit`, `gorCard`), MUM5, tryb gotowania, „Jak wyszło?” (`FBI`, `calFor`) |
 | version.js / sw.js | wersja + `APP_CHANGELOG`; PWA i cache |
 
@@ -37,6 +37,6 @@ Kalkulator ciast bezglutenowych (drożdżowe + bezdrożdżowe): z mąk w spiżar
 - Po większych zmianach zaktualizuj `docs/SZCZEGOLY.md`.
 
 ## Testy (przed wdrożeniem zmian w przepisach/krokach/urządzeniach)
-`node tests/proporcje.js`, `node tests/logika.js`, `node tests/wzorce.js`, `node tests/obciazenie.js`, `node tests/synchronizacja.js`, `node tests/minutniki.js`, `node tests/kroki.js` (Playwright), `node tests/karty.js` (Playwright), `node tests/pisownia.js` (nspell + dictionary-pl@2). Kod 1 = błąd. Uruchamiają się też same w GitHub Actions (`.github/workflows/testy.yml`).
+`node tests/proporcje.js`, `node tests/logika.js`, `node tests/wzorce.js`, `node tests/obciazenie.js`, `node tests/synchronizacja.js`, `node tests/spizarnie.js` (Playwright), `node tests/minutniki.js`, `node tests/kroki.js` (Playwright), `node tests/karty.js` (Playwright), `node tests/pisownia.js` (nspell + dictionary-pl@2). Kod 1 = błąd. Uruchamiają się też same w GitHub Actions (`.github/workflows/testy.yml`).
 - `wzorce.js`: 21 przepisów × 3 spiżarnie zapisane w `tests/wzorce.json`. Zmiana zamierzona → `node tests/wzorce.js --update` i commit pliku. `pisownia.js`: słowo poprawne, a nieznane → `tests/slownik.txt`.
 - Zgłoszenia błędów od użytkownika: `GET /api/report` (lista), przycisk „Zgłoszone błędy” pod numerem wersji → „Kopiuj wszystkie”.

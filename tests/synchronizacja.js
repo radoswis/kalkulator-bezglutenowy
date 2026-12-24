@@ -92,5 +92,36 @@ const clone = o => JSON.parse(JSON.stringify(o));
     assert.strictEqual((await call("POST", "/api/label", { image: "x" })).status, 401);
     delete env.HOME_CODE;
   });
+  // ---- osobne spiżarnie (v2.53) ----
+  const A = { "x-home-id": "ABCDE23456" }, B = { "x-home-id": "ZZZZZ99999" }, get = async h => (await call("GET", "/api/state", null, h)).json();
+  const save = async (h, st, body) => call("PUT", "/api/state", body, { ...h, "x-base-version": st.ownAt, "x-calib-version": st.calibAt });
+  await t("nowa spiżarnia jest pusta, widzi oceny i nie rusza pierwszej", async () => {
+    const main = await get({}), a = await get(A); assert.strictEqual(a.pantry, undefined); assert.deepStrictEqual(a.calib, main.calib);
+    assert.strictEqual((await save(A, a, { pantry: ["gryczana"], calib: a.calib })).status, 200);
+    assert.deepStrictEqual((await get(A)).pantry, ["gryczana"]); assert.deepStrictEqual((await get({})).pantry, main.pantry); assert.strictEqual((await get(B)).pantry, undefined);
+  });
+  await t("ocena znajomego trafia do wszystkich, spiżarnie zostają osobne", async () => {
+    const main = await get({}), a = await get(A);
+    const r = await save(A, a, { pantry: a.pantry, calib: { ...a.calib, babka: { water: 3 } } }); assert.strictEqual(r.status, 200);
+    const m2 = await get({}); assert.strictEqual(m2.calib.babka.water, 3); assert.deepStrictEqual(m2.pantry, main.pantry);
+    const c = await save({}, main, { pantry: ["ryz"], calib: main.calib }); assert.strictEqual(c.status, 409); // stara wersja ocen → scalanie, nie nadpisanie
+    assert.strictEqual((await c.json()).state.calib.babka.water, 3);
+  });
+  await t("aplikacja sprzed v2.53 (sama x-base-version) nadal zapisuje", async () => {
+    const m = await get({}); assert.strictEqual((await call("PUT", "/api/state", { pantry: m.pantry, calib: m.calib }, { "x-base-version": m.updatedAt })).status, 200);
+  });
+  await t("kod pierwszej spiżarni prowadzi do niej, zły kod odrzucony", async () => {
+    const { code } = await (await call("GET", "/api/state/code")).json(); assert.match(code, /^[A-HJKMNP-Z2-9]{10}$/);
+    assert.strictEqual((await (await call("GET", "/api/state/code")).json()).code, code);
+    assert.deepStrictEqual((await get({ "x-home-id": code })).pantry, (await get({})).pantry);
+    assert.strictEqual((await call("GET", "/api/state", null, { "x-home-id": "main" })).status, 400);
+  });
+  await t("kopie zapasowe osobne; przywrócenie u znajomego nie cofa ocen", async () => {
+    let a = await get(A); await save(A, a, { pantry: ["owsiana"], calib: a.calib }); a = await get(A);
+    const l = (await (await call("GET", "/api/state/backups", null, A)).json()).backups; assert.strictEqual(l.length, 1);
+    assert.strictEqual((await (await call("GET", "/api/state/backups", null, B)).json()).backups.length, 0);
+    const r = await (await call("POST", "/api/state/restore", { at: l[0] }, A)).json(); assert.deepStrictEqual(r.state.pantry, ["gryczana"]); assert.strictEqual(r.state.calib.babka.water, 3);
+    assert.strictEqual((await get({})).calib.babka.water, 3);
+  });
   console.log(`Synchronizacja: ${ok} testów zaliczonych${process.exitCode ? ", są błędy" : ""}`);
 })();

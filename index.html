@@ -249,6 +249,8 @@ body{padding-block:16px 120px}
 :root[data-theme="dark"] .pill{color:var(--fg)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill{color:var(--fg)}}
 details.all{background:transparent}
+#homeBox .inner{display:grid;gap:12px;margin-top:10px}
+.homecode{font-size:1.6rem;font-weight:700;letter-spacing:.08em;text-align:center;user-select:all}
 details.all select{margin-top:10px}
 /* Spiżarnia */
 #vPantry .group{margin-top:14px}
@@ -545,9 +547,20 @@ html[data-text] td.g{padding-left:8px}
 <div class="themepick" id="setAwake"><span>Ekran podczas gotowania krok po kroku</span><div class="seg" role="group" aria-label="Ekran podczas gotowania"><button type="button" data-opt="awake" data-val="">Nie gaśnie</button><button type="button" data-opt="awake" data-val="off">Gaśnie jak zwykle</button></div></div>
 <div class="themepick"><span>Powiadomienie, gdy aplikacja jest zamknięta</span><span class="layoutmsg" id="notifMsg" role="status"></span><button type="button" class="btn ghost small" id="notifBtn" hidden>Włącz powiadomienia</button></div>
 </section>
-<section class="setbox"><h2>Wspólne dane domu</h2>
-<p class="layoutmsg">Spiżarnia i oceny przepisów są wspólne dla wszystkich telefonów w domu.</p>
-<details class="all" id="bakBox"><summary>Kopie zapasowe wspólnych danych</summary><div id="bakList" class="msg">Wczytuję…</div></details>
+<section class="setbox"><h2>Moja spiżarnia</h2>
+<p class="layoutmsg">Każdy ma swoją spiżarnię i inni jej nie widzą. Oceny przepisów są wspólne dla wszystkich.</p>
+<details class="all" id="homeBox"><summary>Własna spiżarnia i drugi telefon</summary><div class="inner">
+<div class="msg">Jeśli chcesz mieć tę samą spiżarnię na dwóch telefonach, przepisz kod z jednego na drugi.</div>
+<button type="button" class="btn ghost" id="homeShow">Pokaż mój kod</button>
+<div id="homeCodeOut" class="homecode" role="status" hidden></div>
+<label for="homeIn">Mam kod z innego telefonu</label>
+<div class="row"><input id="homeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="np. ABCDE-23456"><button type="button" class="btn ghost" id="homeJoin">Połącz</button></div>
+<div id="homeSplitBox"><div class="msg">Widzisz w spiżarni cudze mąki? Załóż własną spiżarnię. Tamta zostanie bez zmian.</div>
+<button type="button" class="btn ghost" id="homeNew">Załóż własną spiżarnię</button></div>
+<button type="button" class="linkbtn" id="homeBack" hidden>Wróć do poprzedniej spiżarni</button>
+<div class="msg" id="homeMsg" role="status"></div>
+</div></details>
+<details class="all" id="bakBox"><summary>Kopie zapasowe</summary><div id="bakList" class="msg">Wczytuję…</div></details>
 </section>
 <section class="setbox appfoot"><h2>Aplikacja</h2>
 <span id="appVer"></span>
@@ -603,7 +616,13 @@ const {INGREDIENT_MATRIX:ING,RHEOLOGY_CLASSES:CLS,ALL_BAKES,CATEGORIES,calculate
 const BAKES=ALL_BAKES,defaultDough=b=>b.unitWeight*b.defaultCount;
 const $=id=>document.getElementById(id);
 // Stan domu: spiżarnia, własne mąki, kalibracje. Lokalnie od razu, potem wspólnie przez serwer (/api/state).
-let custom=[],sel=new Set(["ryz","szi","tap","mixb","psy"]),calib={},prefs={taste:"wheat",proof:"warm",psyForm:"husk",rise2:false},syncMode="local";
+// Osobne spiżarnie (v2.53): homeId = kod spiżarni wysyłany w x-home-id. "" = pierwsza spiżarnia (telefony używane przed v2.53).
+// Nowy telefon (bez żadnych zapisanych danych) dostaje własny kod i pustą spiżarnię. Oceny „Jak wyszło?” są wspólne dla wszystkich.
+const newHomeId=()=>{const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789";let s="";while(s.length<10)for(const b of crypto.getRandomValues(new Uint8Array(16)))if(b<248&&s.length<10)s+=A[b%31];return s};
+let homeId="",homePrev=null;
+try{homeId=localStorage.getItem("gf_home_id");homePrev=localStorage.getItem("gf_home_prev");
+ if(homeId===null){homeId=["gf_state_v2","gf_sync_v1","gf_pantry_v1","gf_custom_v1"].some(k=>localStorage.getItem(k)!==null)?"":newHomeId();localStorage.setItem("gf_home_id",homeId)}}catch(e){homeId=homeId||newHomeId()}
+let custom=[],sel=new Set(homeId?[]:["ryz","szi","tap","mixb","psy"]),calib={},prefs={taste:"wheat",proof:"warm",psyForm:"husk",rise2:false},syncMode="local";
 try{const st=JSON.parse(localStorage.getItem("gf_state_v2")||"null");
  if(st){custom=st.custom||[];sel=new Set((st.pantry||[]).filter(x=>typeof x==="string"));calib=st.calib||{};prefs=Object.assign(prefs,st.prefs||{})}
  else{custom=JSON.parse(localStorage.getItem("gf_custom_v1")||"[]");const s=JSON.parse(localStorage.getItem("gf_pantry_v1")||"null");if(s)sel=new Set(s.filter(x=>typeof x==="string"))}}catch(e){}
@@ -617,7 +636,10 @@ const keepSync=()=>{try{localStorage.setItem("gf_sync_v1",JSON.stringify(sync))}
 // Ustawienia tego urządzenia (ekran „Ustawienia”): localStorage gf_<nazwa>, brak wpisu = wartość domyślna ("")
 const opt=k=>{try{return localStorage.getItem("gf_"+k)||""}catch(e){return ""}};
 let homeCode="";try{homeCode=localStorage.getItem("gf_home_code")||""}catch(e){}
-const apiHeaders=(h={})=>homeCode?Object.assign(h,{"x-home-code":homeCode}):h;
+const apiHeaders=(h={})=>{if(homeCode)h["x-home-code"]=homeCode;if(homeId)h["x-home-id"]=homeId;return h};
+// Wersje obu części stanu: spiżarnia (ver) i wspólne oceny (cver)
+const setVer=s=>{sync.ver=s.ownAt??s.updatedAt??"";sync.cver=s.calibAt};
+const mine=()=>homeId?"Twoja spiżarnia":"Wspólne dla domu";
 let saveTimer=null,pushing=false;
 const OFFLINE_MSG="Brak połączenia: zmiany są na tym urządzeniu, wyślę je, gdy wróci internet.";
 function setSync(t){const el=$("syncMsg");if(el)el.textContent=t}
@@ -629,25 +651,25 @@ function save(){try{localStorage.setItem("gf_state_v2",JSON.stringify(stateObj()
  if(syncMode!=="cloud"){setSync(syncMode==="code"?"Zapisane na tym urządzeniu. Podaj kod domowy, żeby wysłać.":"Zapisane na tym urządzeniu. Wyślę, gdy będzie internet.");return}
  setSync("Zapisuję…");clearTimeout(saveTimer);saveTimer=setTimeout(push,1500)}
 async function push(tries=0){if(pushing){clearTimeout(saveTimer);saveTimer=setTimeout(push,800);return}
- pushing=true;let again=false;
+ pushing=true;let again=false;const home=homeId;
  try{const body=stateObj();
-  const r=await fetch("/api/state",{method:"PUT",headers:apiHeaders({"content-type":"application/json","x-base-version":sync.ver||""}),body:JSON.stringify(body)});
-  const j=await r.json().catch(()=>({}));
-  if(r.status===409&&j.state&&tries<3){applyState(GFSync.mergeState(sync.base,stateObj(),j.state));sync.base=j.state;sync.ver=j.state.updatedAt||"";keepSync();again=true;return}
+  const r=await fetch("/api/state",{method:"PUT",headers:apiHeaders(Object.assign({"content-type":"application/json","x-base-version":sync.ver||""},sync.cver!==undefined?{"x-calib-version":sync.cver}:{})),body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));if(home!==homeId)return; // w międzyczasie zmieniono spiżarnię
+  if(r.status===409&&j.state&&tries<3){applyState(GFSync.mergeState(sync.base,stateObj(),j.state));sync.base=j.state;setVer(j.state);keepSync();again=true;return}
   if(r.status===401){askCode();return}
-  if(!r.ok){setSync("Nie zapisano wspólnie: "+(j.error||r.status)+". Zmiany są na tym urządzeniu, wyślę je przy następnej okazji.");return}
+  if(!r.ok){setSync("Nie zapisano na serwerze: "+(j.error||r.status)+". Zmiany są na tym urządzeniu, wyślę je przy następnej okazji.");return}
   if(JSON.stringify(stateObj())===JSON.stringify(body))sync.dirty=false; // zmiany w trakcie wysyłania: kolejny zapis już zaplanowany
-  sync.base=body;sync.ver=j.updatedAt||"";keepSync();setSync(sync.dirty?"Zapisuję…":"Wspólne dla domu · zapisano")}
+  sync.base=body;setVer(j);keepSync();setSync(sync.dirty?"Zapisuję…":mine()+" · zapisano")}
  catch(e){syncMode="local";setSync(OFFLINE_MSG)}
  finally{pushing=false;if(again)push(tries+1)}}
-async function loadShared(){try{const r=await fetch("/api/state",{cache:"no-store",headers:apiHeaders()});
+async function loadShared(){const home=homeId;try{const r=await fetch("/api/state",{cache:"no-store",headers:apiHeaders()});if(home!==homeId)return;
   if(r.status===401){askCode();return}
-  if(!r.ok)throw 0;const st=await r.json();syncMode="cloud";
+  if(!r.ok)throw 0;const st=await r.json();if(home!==homeId)return;syncMode="cloud";
   const has=st&&Array.isArray(st.pantry);
-  if(sync.dirty){if(has){applyState(GFSync.mergeState(sync.base,stateObj(),st));sync.base=st;sync.ver=st.updatedAt||"";keepSync()}
+  if(sync.dirty){if(has){applyState(GFSync.mergeState(sync.base,stateObj(),st));sync.base=st;setVer(st);keepSync()}
    setSync("Wysyłam zmiany z tego urządzenia…");clearTimeout(saveTimer);push()}
-  else if(has){applyState(st);sync.base=st;sync.ver=st.updatedAt||"";keepSync();setSync("Wspólne dla domu · wczytano")}
-  else{setSync("Wspólne dla domu");save()}}
+  else if(has){applyState(st);sync.base=st;setVer(st);keepSync();setSync(mine()+" · wczytano")}
+  else{if(st)applyState(GFSync.mergeState(null,stateObj(),{calib:st.calib}));sync.base={pantry:[],calib:(st&&st.calib)||{}};setVer(st||{});setSync(mine());save()}}
  catch(e){syncMode="local";setSync(sync.dirty?OFFLINE_MSG:"Spiżarnia zapisana tylko na tym urządzeniu.")}}
 // Kod domowy: pytamy tylko, gdy serwer go wymaga (sekret HOME_CODE)
 function askCode(){syncMode="code";const el=$("syncMsg");if(!el)return;
@@ -656,6 +678,41 @@ function askCode(){syncMode="code";const el=$("syncMsg");if(!el)return;
 // Odśwież wspólne dane po powrocie do aplikacji i po odzyskaniu internetu
 window.addEventListener("online",()=>loadShared());
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")loadShared()});
+// Zmiana spiżarni: kod z drugiego telefonu, nowa własna albo powrót do poprzedniej
+const homeMsg=t=>{$("homeMsg").textContent=t};
+const showCode=c=>c.slice(0,5)+"-"+c.slice(5);
+function renderHome(){$("homeSplitBox").hidden=!!homeId;$("homeBack").hidden=homePrev===null;$("homeCodeOut").hidden=true}
+/** Czy wszystko z tego telefonu jest już na serwerze (inaczej zmiana spiżarni zgubiłaby niewysłane zmiany). */
+async function flushed(){clearTimeout(saveTimer);for(let i=0;i<40&&pushing;i++)await new Promise(r=>setTimeout(r,250));if(sync.dirty)await push();for(let i=0;i<40&&pushing;i++)await new Promise(r=>setTimeout(r,250));clearTimeout(saveTimer);return !sync.dirty&&!pushing}
+function switchHome(id,st){homePrev=homeId;homeId=id;try{localStorage.setItem("gf_home_prev",homePrev);localStorage.setItem("gf_home_id",homeId)}catch(e){}
+ sync={dirty:false,base:null,ver:""};keepSync();applyState(st||{pantry:[],custom:[],calib});renderHome();loadShared()}
+async function toHome(id,okText){homeMsg("Łączę…");
+ const r=await fetch("/api/state",{cache:"no-store",headers:Object.assign(apiHeaders(),{"x-home-id":id})}).catch(()=>null);
+ const st=r&&r.ok?await r.json().catch(()=>null):null;
+ if(!st){homeMsg("Nie udało się połączyć. Sprawdź internet i spróbuj ponownie.");return}
+ if(!Array.isArray(st.pantry)){homeMsg("Nie ma spiżarni z takim kodem. Sprawdź kod. Jeśli jest nowy, spróbuj za minutę.");return}
+ if(!await flushed()){homeMsg("Najpierw muszę wysłać zmiany z tego telefonu. Sprawdź internet i spróbuj ponownie.");return}
+ switchHome(id,st);homeMsg(okText)}
+$("homeShow").onclick=async()=>{homeMsg("");let c=homeId;
+ if(!await flushed()){homeMsg("Do pokazania kodu potrzebny jest internet.");return}
+ if(!c){const r=await fetch("/api/state/code",{cache:"no-store",headers:apiHeaders()}).catch(()=>null);c=r&&r.ok?(await r.json().catch(()=>({}))).code:""}
+ if(!c){homeMsg("Do pokazania kodu potrzebny jest internet.");return}
+ $("homeCodeOut").textContent=showCode(c);$("homeCodeOut").hidden=false;homeMsg("Kto zna ten kod, widzi i zmienia Twoją spiżarnię. Podaj go tylko domownikom.")};
+$("homeJoin").onclick=()=>{const id=$("homeIn").value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+ if(!/^[A-HJKMNP-Z2-9]{10}$/.test(id)){homeMsg("Kod ma 10 liter i cyfr. Sprawdź, czy jest cały.");return}
+ if(id===homeId){homeMsg("To jest kod tej spiżarni.");return}
+ toHome(id,"Połączono. Oba telefony mają teraz tę samą spiżarnię.").then(()=>{$("homeIn").value=""})};
+$("homeNew").onclick=async()=>{if(!confirm("Założyć własną, pustą spiżarnię na tym telefonie? Dotychczasowa zostanie bez zmian."))return;
+ homeMsg("Zakładam…");if(!await flushed()){homeMsg("Do założenia spiżarni potrzebny jest internet.");return}
+ switchHome(newHomeId());homeMsg("Gotowe. To Twoja spiżarnia – zaznacz mąki, które masz w domu.")};
+$("homeBack").onclick=async()=>{if(homePrev===null)return;
+ if(homePrev){toHome(homePrev,"Wróciła poprzednia spiżarnia.");return}
+ homeMsg("Łączę…");if(!await flushed()){homeMsg("Potrzebny jest internet. Spróbuj ponownie.");return}
+ const r=await fetch("/api/state",{cache:"no-store",headers:homeCode?{"x-home-code":homeCode}:{}}).catch(()=>null),st=r&&r.ok?await r.json().catch(()=>null):null;
+ if(!st||!Array.isArray(st.pantry)){homeMsg("Nie udało się połączyć. Spróbuj ponownie.");return}
+ switchHome("",st);homeMsg("Wróciła poprzednia spiżarnia.")};
+window.addEventListener("storage",e=>{if(e.key==="gf_home_id"&&e.newValue!==homeId)location.reload()}); // druga karta przeglądarki
+renderHome();
 // Kopie zapasowe (serwer robi najwyżej jedną na godzinę, trzyma 60 dni)
 let bakPick="";
 async function renderBackups(){const box=$("bakList");if(!box)return;
@@ -668,7 +725,7 @@ $("bakList").addEventListener("click",async e=>{const b=e.target.closest("[data-
  if(bakPick!==at){bakPick=at;renderBackups();return}
  bakPick="";const r=await fetch("/api/state/restore",{method:"POST",headers:apiHeaders({"content-type":"application/json"}),body:JSON.stringify({at})}).catch(()=>null);
  const j=r?await r.json().catch(()=>({})):{};
- if(r&&r.ok&&j.state){sync.dirty=false;clearTimeout(saveTimer);applyState(j.state);sync.base=j.state;sync.ver=j.state.updatedAt||"";keepSync();setSync("Przywrócono kopię zapasową.");renderBackups()}
+ if(r&&r.ok&&j.state){sync.dirty=false;clearTimeout(saveTimer);applyState(j.state);sync.base=j.state;setVer(j.state);keepSync();setSync("Przywrócono kopię zapasową.");renderBackups()}
  else $("bakList").textContent="Nie udało się przywrócić: "+(j.error||"brak połączenia")+"."});
 const fmt=g=>(Number.isInteger(g)?g:g.toFixed(1).replace(".",","));
 
@@ -929,7 +986,8 @@ function triedOf(b){const l=(calib[b.id]&&calib[b.id].log)||[],st=l.filter(x=>x.
  if(!l.length)return b.homeTested?{k:"ok",n:1}:{k:"no",n:0};
  return{k:(e.s?e.s>=4:e.v==="Wyszło idealnie"||e.v==="idealne")?"ok":"fix",n:l.length,avg:st.length?st.reduce((a,x)=>a+x.s,0)/st.length:0}}
 function triedHtml(b){const t=triedOf(b),x=t.n>1?` ${t.n}×`:"",a=t.avg?`, średnia ${t.avg.toFixed(1).replace(".",",")} ★`:"";
- return t.k==="ok"?`<b>✓ Wypróbowane u Was${x}</b> – ostatnio wyszło dobrze${a}`:t.k==="fix"?`<b>Wypróbowane u Was${x}</b> – ostatnio były uwagi${a}; przepis jest już poprawiony`:"Niesprawdzone u Was – pierwszy raz zrób małą porcję i oceń w „Jak wyszło?”"}
+ const who=homeId?"przez użytkowników":"u Was";
+ return t.k==="ok"?`<b>✓ Wypróbowane ${who}${x}</b> – ostatnio wyszło dobrze${a}`:t.k==="fix"?`<b>Wypróbowane ${who}${x}</b> – ostatnio były uwagi${a}; przepis jest już poprawiony`:`Niesprawdzone ${who} – pierwszy raz zrób małą porcję i oceń w „Jak wyszło?”`}
 const triedMark=b=>{const k=triedOf(b).k;return k==="no"?"":` <small title="${k==="ok"?"wypróbowane, wyszło dobrze":"wypróbowane, były uwagi"}">${k==="ok"?"✓ wypróbowane":"· były uwagi"}</small>`};
 function refreshFb(){const box=document.querySelector("#out .fb"),b=BAKES.find(x=>x.id===$("bake").value);if(box&&b)box.outerHTML=fbHtml(b)}
 function syncTex(){const m={};for(const id in calib)if(calib[id].tex)m[id]=calib[id].tex;GFEngine.setTexAdj(m)}

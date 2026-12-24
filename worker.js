@@ -1,7 +1,9 @@
 /**
  * Worker kalkulatora: serwuje aplikację i małe API.
- *  GET  /api/state       – wspólne dane domu (spiżarnia, własne mąki, kalibracje)
- *  PUT  /api/state       – zapis wspólnych danych (JSON, do 100 KB); nagłówek x-base-version → 409 przy nowszej wersji
+ *  GET  /api/state       – stan spiżarni (mąki, własne mąki, preferencje) + wspólne dla wszystkich oceny (calib)
+ *    Nagłówek x-home-id = kod spiżarni (10 znaków) → osobna spiżarnia. Bez nagłówka → pierwsza spiżarnia (dom Radka, "state:v1").
+ *  GET  /api/state/code  – kod pierwszej spiżarni (do podłączenia drugiego telefonu)
+ *  PUT  /api/state       – zapis wspólnych danych (JSON, do 100 KB); nagłówki x-base-version i x-calib-version → 409 przy nowszej wersji
  *  GET  /api/state/backups, POST /api/state/restore {at} – kopie zapasowe (najwyżej 1 na godzinę, 60 dni)
  *  Opcjonalny sekret HOME_CODE → wymagany nagłówek x-home-code (stan i etykiety)
  *  GET  /api/off?q=…     – wyszukiwanie mąki w Open Food Facts (nazwa lub kod kreskowy)
@@ -27,55 +29,100 @@ const validState = s => !!s && typeof s === "object" && !Array.isArray(s) && Arr
   && (s.prefs === undefined || (typeof s.prefs === "object" && !Array.isArray(s.prefs)));
 
 /** Kopia poprzedniego stanu: najwyżej jedna na godzinę (oszczędza darmowy limit 1000 zapisów KV na dzień). */
-async function backup(env, currentText) {
-  if (!currentText) return;
-  const key = BACKUP_PREFIX + new Date().toISOString().slice(0, 13); // np. state:bak:2026-11-20T14
+async function backup(env, home, state) {
+  const key = home.bak + new Date().toISOString().slice(0, 13); // np. state:bak:2026-11-20T14
   if (await env.DATA.get(key)) return;
-  await env.DATA.put(key, currentText, { expirationTtl: BACKUP_TTL });
+  const { ownAt, calibAt, calib, ...rest } = state;
+  await env.DATA.put(key, JSON.stringify(home.main ? { ...rest, calib } : rest), { expirationTtl: BACKUP_TTL });
 }
+
+// ===== Osobne spiżarnie (v2.53) =====
+// Klucze KV: pierwsza spiżarnia "state:v1" + kopie "state:bak:<godz>"; pozostałe "home:<kod>" + kopie "homebak:<kod>:<godz>".
+// "home:main" = kod pierwszej spiżarni (losowany, gdy ktoś z domu o niego poprosi). Oceny są wspólne dla wszystkich: "calib:v1".
+const CALIB_KEY = "calib:v1", MAIN_CODE_KEY = "home:main";
+const HOME_ID_RE = /^[A-HJKMNP-Z2-9]{10}$/, ID_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // bez mylących znaków: I L O 0 1
+const newHomeId = () => { let s = ""; while (s.length < 10) for (const b of crypto.getRandomValues(new Uint8Array(16))) if (b < 248 && s.length < 10) s += ID_CHARS[b % 31]; return s; };
+const MAIN_HOME = { main: true, key: STATE_KEY, bak: BACKUP_PREFIX };
+/** @returns spiżarnia z nagłówka albo null, gdy kod ma zły format */
+async function homeOf(req, env) {
+  const id = req.headers.get("x-home-id");
+  if (!id) return MAIN_HOME;
+  if (!HOME_ID_RE.test(id)) return null;
+  return id === await env.DATA.get(MAIN_CODE_KEY) ? MAIN_HOME : { main: false, key: "home:" + id, bak: "homebak:" + id + ":" };
+}
+/** Spiżarnia + wspólne oceny. ownAt / calibAt = wersje obu części, updatedAt = nowsza z nich (dla starszych wersji aplikacji). */
+async function readState(env, home) {
+  const [ownText, calibText] = await Promise.all([env.DATA.get(home.key), env.DATA.get(CALIB_KEY)]);
+  const own = ownText ? JSON.parse(ownText) : null;
+  let cal = calibText ? JSON.parse(calibText) : null;
+  const calSaved = !!cal;
+  if (!cal) { // przed pierwszym zapisem ocen osobno: oceny są jeszcze w pierwszej spiżarni
+    const m = home.main ? own : JSON.parse((await env.DATA.get(STATE_KEY)) || "null");
+    cal = { calib: (m && m.calib) || {}, updatedAt: (m && m.updatedAt) || "" };
+  }
+  const ownAt = (own && own.updatedAt) || "", calibAt = cal.updatedAt || "";
+  return { own, calSaved, state: { ...(own || {}), calib: cal.calib, ownAt, calibAt, updatedAt: ownAt > calibAt ? ownAt : calibAt } };
+}
+const later = (now, prev) => prev && now <= prev ? new Date(Date.parse(prev) + 1).toISOString() : now;
 
 async function handleState(req, env, url) {
   if (!codeOk(req, env)) return needCode();
   const sub = url.pathname.slice("/api/state".length);
+  const home = await homeOf(req, env);
+  if (!home) return json({ error: "Nieprawidłowy kod spiżarni." }, 400);
+  if (sub === "/code" && req.method === "GET") {
+    if (req.headers.get("x-home-id")) return json({ code: req.headers.get("x-home-id") });
+    let code = await env.DATA.get(MAIN_CODE_KEY);
+    if (!code) { code = newHomeId(); await env.DATA.put(MAIN_CODE_KEY, code); }
+    return json({ code });
+  }
   if (sub === "/backups" && req.method === "GET") {
-    const list = await env.DATA.list({ prefix: BACKUP_PREFIX });
-    return json({ backups: list.keys.map(k => k.name.slice(BACKUP_PREFIX.length)).sort().reverse() });
+    const list = await env.DATA.list({ prefix: home.bak });
+    return json({ backups: list.keys.map(k => k.name.slice(home.bak.length)).sort().reverse() });
   }
   if (sub === "/restore" && req.method === "POST") {
     let at;
     try { at = (await req.json()).at; } catch { return json({ error: "Nieprawidłowe dane." }, 400); }
-    const text = typeof at === "string" ? await env.DATA.get(BACKUP_PREFIX + at) : null;
+    const text = typeof at === "string" ? await env.DATA.get(home.bak + at) : null;
     if (!text) return json({ error: "Nie ma takiej kopii zapasowej." }, 404);
-    const data = JSON.parse(text);
-    await backup(env, await env.DATA.get(STATE_KEY));
-    data.updatedAt = new Date().toISOString();
+    const data = JSON.parse(text), cur = await readState(env, home);
+    if (cur.own) await backup(env, home, cur.state);
+    data.updatedAt = later(new Date().toISOString(), cur.state.updatedAt);
     data.restoredFrom = at;
-    await env.DATA.put(STATE_KEY, JSON.stringify(data));
-    return json({ ok: true, state: data });
+    // Oceny wracają z kopii tylko w pierwszej spiżarni; pozostali przywracają same mąki i preferencje.
+    if (home.main && data.calib) await env.DATA.put(CALIB_KEY, JSON.stringify({ calib: data.calib, updatedAt: data.updatedAt }));
+    else delete data.calib;
+    await env.DATA.put(home.key, JSON.stringify(data));
+    const calib = data.calib || cur.state.calib, calibAt = data.calib ? data.updatedAt : cur.state.calibAt;
+    return json({ ok: true, state: { ...data, calib, ownAt: data.updatedAt, calibAt } });
   }
   if (sub) return json({ error: "Nie ma takiego adresu." }, 404);
-  if (req.method === "GET") {
-    const v = await env.DATA.get(STATE_KEY);
-    return json(v ? JSON.parse(v) : {});
-  }
+  if (req.method === "GET") return json((await readState(env, home)).state);
   if (req.method === "PUT") {
     const body = await req.text();
     if (body.length > MAX_BODY) return json({ error: "Za dużo danych do zapisania (limit 100 KB)." }, 413);
     let data;
     try { data = JSON.parse(body); } catch { return json({ error: "Nieprawidłowe dane (to nie jest JSON)." }, 400); }
     if (!validState(data)) return json({ error: "Nieprawidłowy format danych." }, 400);
-    const currentText = await env.DATA.get(STATE_KEY);
-    const current = currentText ? JSON.parse(currentText) : null;
+    const { own, calSaved, state } = await readState(env, home);
     // Kontrola wersji: telefon podaje, na której wersji pracował. Jeśli na serwerze jest NOWSZA – zwracamy ją do scalenia.
-    // (Starsza wersja z odczytu oznacza tylko opóźnienie KV, wtedy zapisujemy.) Stare wersje aplikacji nie wysyłają nagłówka.
-    const base = req.headers.get("x-base-version");
-    if (base !== null && current && current.updatedAt && current.updatedAt > base) return json({ conflict: true, state: current }, 409);
-    await backup(env, currentText);
-    delete data.restoredFrom;
-    data.updatedAt = new Date().toISOString();
-    if (current && current.updatedAt && data.updatedAt <= current.updatedAt) data.updatedAt = new Date(Date.parse(current.updatedAt) + 1).toISOString();
-    await env.DATA.put(STATE_KEY, JSON.stringify(data));
-    return json({ ok: true, updatedAt: data.updatedAt });
+    // (Starsza wersja z odczytu oznacza tylko opóźnienie KV, wtedy zapisujemy.) Aplikacja sprzed v2.53 wysyła samą x-base-version.
+    const base = req.headers.get("x-base-version"), calBase = req.headers.get("x-calib-version") ?? base;
+    if (base !== null && (state.ownAt > base || state.calibAt > calBase)) return json({ conflict: true, state }, 409);
+    const at = later(new Date().toISOString(), state.updatedAt);
+    let calibAt = state.calibAt;
+    const calib = data.calib || state.calib;
+    if (own) await backup(env, home, state);
+    const changed = JSON.stringify(calib) !== JSON.stringify(state.calib);
+    if (changed || !calSaved) { // pierwszy zapis po v2.53 zakłada osobny klucz ocen
+      if (changed && !home.main) { const m = await readState(env, MAIN_HOME); if (m.own) await backup(env, MAIN_HOME, m.state); } // ocena od znajomych: najpierw kopia ocen
+      calibAt = at;
+      await env.DATA.put(CALIB_KEY, JSON.stringify({ calib, updatedAt: at }));
+    }
+    const rec = { pantry: data.pantry, custom: data.custom || [], prefs: data.prefs || {}, updatedAt: at };
+    if (home.main) rec.calib = calib; // odpis ocen – dla kopii zapasowych
+    await env.DATA.put(home.key, JSON.stringify(rec));
+    return json({ ok: true, updatedAt: at, ownAt: at, calibAt });
   }
   return json({ error: "Metoda niedozwolona." }, 405);
 }

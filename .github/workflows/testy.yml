@@ -28,6 +28,8 @@ jobs:
         run: node tests/obciazenie.js
       - name: Synchronizacja
         run: node tests/synchronizacja.js
+      - name: Osobne spiżarnie (przeglądarka)
+        run: node tests/spizarnie.js
       - name: Minutniki
         run: node tests/minutniki.js
       - name: Kroki (przeglądarka)
