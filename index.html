@@ -7,7 +7,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1F4D3A">
 <meta name="color-scheme" content="light dark">
-<script>/* motyw zapisany na tym urządzeniu: auto / jasny / ciemny – ustawiany przed wyświetleniem, bez mignięcia */try{const t=localStorage.getItem("gf_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>/* motyw zapisany na tym urządzeniu: auto / jasny / ciemny – ustawiany przed wyświetleniem, bez mignięcia */try{const t=localStorage.getItem("gf_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);
+/* układ ekranu: brak = telefon, "tablet" albo "pc" */const l=localStorage.getItem("gf_layout");if(l==="tablet"||l==="pc")document.documentElement.setAttribute("data-layout",l)}catch(e){}</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Poppins:wght@600;700&display=swap">
@@ -386,6 +387,53 @@ li.mumli{color:var(--accent)}
  .cook,.scan,.insthelp{padding-top:max(44px,calc(env(safe-area-inset-top,0px) + 16px))!important}
  .hero{margin-top:-24px}
 }
+/* ===== Układ ekranu (v2.51): html[data-layout="tablet"|"pc"], bez atrybutu = telefon (układ 3.0 bez zmian).
+   Progi 700/1000 px: na za wąskim ekranie zostaje układ prostszy; te same progi w UI_MIN w skrypcie. ===== */
+.layoutmsg{font-size:.9rem;line-height:1.45}
+@media (min-width:700px){
+ html[data-layout] .wrap{max-width:1000px}
+ html[data-layout] :is(.daydevs,.devseg,.themes){flex-wrap:wrap;overflow:visible}
+ /* Start: tytuł obok ostatniego przepisu, mieszanie obok wyszukiwarki */
+ html[data-layout] #vStart:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px}
+ html[data-layout] #vStart>*{grid-column:1/-1}
+ html[data-layout] #vStart>:is(.hello,.vt,.mumrow){grid-column:1}
+ html[data-layout] #vStart>.combo{grid-column:2;align-self:center}
+ html[data-layout] #vStart>.lastcard{grid-column:2;grid-row:2/4}
+ html[data-layout] .cats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ /* Spiżarnia: mieszanki obok siebie */
+ html[data-layout] .chips.mixes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ /* Przepis: składniki po lewej, przygotowanie po prawej */
+ html[data-layout] .hero{height:130px}
+ html[data-layout] .sheet{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}
+ html[data-layout] .sheet>*{grid-column:1/-1}
+ html[data-layout] .sheet>:is(.devlabel,.devseg,.mumrow){grid-column:1}
+ html[data-layout] .sheet>.qty{grid-column:2;grid-row:2/5}
+ html[data-layout] #out.card{display:block;columns:2;column-gap:28px}
+ html[data-layout] #out>*{break-inside:avoid;margin-bottom:16px}
+ html[data-layout] #out>.cookbtn:not([hidden]){display:block;width:100%;break-before:column}
+ html[data-layout] :is(.cookstep,.cooknav,.cooking,.cooktimers){max-width:900px}
+}
+@media (min-width:1000px){
+ /* Komputer: menu z lewej strony, wybory w lewej kolumnie, cała szerokość ekranu */
+ html[data-layout="pc"] body{padding-left:128px;padding-bottom:40px}
+ html[data-layout="pc"] .wrap{max-width:1320px}
+ html[data-layout="pc"] .tabbar{left:16px;top:50%;bottom:auto;transform:translateY(-50%);width:92px;height:auto;flex-direction:column;gap:10px;padding:14px 0;border-radius:30px}
+ html[data-layout="pc"] .tabbar button{min-width:80px;min-height:64px}
+ html[data-layout="pc"] :is(.timerbadge,.newver){left:128px;bottom:16px}
+ html[data-layout="pc"] .ctabar{bottom:12px}
+ html[data-layout="pc"] :is(button,summary,.devitem):hover{filter:brightness(.96)}
+ html[data-layout="pc"] .chips.mixes{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html[data-layout="pc"] .hero{height:96px}
+ html[data-layout="pc"] .sheet{grid-template-columns:300px minmax(0,1fr);grid-template-rows:repeat(5,auto) 1fr}
+ html[data-layout="pc"] .sheet>*{grid-column:1}
+ html[data-layout="pc"] .sheet>.rtitle{grid-column:1/-1;grid-row:1}
+ html[data-layout="pc"] .sheet>.devlabel{grid-row:2}
+ html[data-layout="pc"] .sheet>.devseg{grid-row:3}
+ html[data-layout="pc"] .sheet>.mumrow{grid-row:4}
+ html[data-layout="pc"] .sheet>.qty{grid-column:1;grid-row:5}
+ html[data-layout="pc"] .sheet>.about{grid-row:6}
+ html[data-layout="pc"] .sheet>#out{grid-column:2;grid-row:2/7}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -474,6 +522,7 @@ li.mumli{color:var(--accent)}
 </nav>
 <footer class="appfoot">
 <div class="themepick"><span>Wygląd:</span><div class="seg" role="group" aria-label="Wygląd aplikacji"><button type="button" data-look="auto">Jak w telefonie</button><button type="button" data-look="light">Jasny</button><button type="button" data-look="dark">Ciemny</button></div></div>
+<div class="themepick"><span>Układ ekranu:</span><div class="seg" role="group" aria-label="Układ ekranu"><button type="button" data-ui="phone">Telefon</button><button type="button" data-ui="tablet">Tablet</button><button type="button" data-ui="pc">Komputer</button></div><span class="layoutmsg" id="layoutMsg" role="status" hidden></span></div>
 <span id="appVer"></span>
 <button type="button" class="linkbtn" id="chgBtn">Co nowego</button>
 <button type="button" class="btn" id="updBtn">Sprawdź aktualizację</button>
@@ -1436,6 +1485,17 @@ function setLook(v){try{v==="auto"?localStorage.removeItem("gf_theme"):localStor
  const dark=cur==="dark"||(cur==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.querySelector('meta[name="theme-color"]').content=dark?"#141714":"#1F4D3A"}
 document.addEventListener("click",e=>{const l=e.target.closest("[data-look]");if(l)setLook(l.dataset.look)});
 setLook(document.documentElement.getAttribute("data-theme")||"auto");
+
+// Układ ekranu: telefon / tablet / komputer – zapamiętany na tym urządzeniu. Sam układ jest w CSS (html[data-layout]).
+const UI_MIN={tablet:700,pc:1000}; // najmniejsza szerokość ekranu, te same progi co w CSS
+function renderLayout(){const ui=document.documentElement.getAttribute("data-layout")||"phone",w=innerWidth,m=$("layoutMsg");
+ document.querySelectorAll("[data-ui]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ui===ui));
+ const small=w<(UI_MIN[ui]||0);m.hidden=!small;
+ m.textContent=!small?"":w<UI_MIN.tablet?"Ten ekran jest teraz za wąski na ten układ, więc widzisz układ telefonu. Obróć urządzenie poziomo.":"Ten ekran jest za wąski na układ komputera, więc widzisz układ tabletu."}
+function setLayout(ui){try{ui==="phone"?localStorage.removeItem("gf_layout"):localStorage.setItem("gf_layout",ui)}catch(e){}
+ if(ui==="phone")document.documentElement.removeAttribute("data-layout");else document.documentElement.setAttribute("data-layout",ui);renderLayout()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ui]");if(b){setLayout(b.dataset.ui);b.scrollIntoView({block:"center"})}});
+addEventListener("resize",renderLayout);renderLayout();
 
 // ===== Mój piekarnik: Gorenje MEKS5141X (instrukcja: systemy przyrządzania str. 14–15). „Uniwersalny” = przepisy bez zmian. =====
 // Ikony wycięte z instrukcji (gorenje/*.png). Para: zimna płytka blacha z max 2 dl wody na 1. poziomie, potrawa na 2. poziomie.
