@@ -1,6 +1,7 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.53.2", d: "24.12.2026", t: ["Zoom dwoma palcami jest zablokowany zawsze, także gdy aplikacja jest otwarta w przeglądarce albo jako skrót. Pociągnięcie w dół nie odświeża już strony."] },
   { v: "2.53.1", d: "24.12.2026", t: ["Przy kilku otwartych przepisach ekran się już nie rozjeżdża. Karty mają pełne nazwy i przesuwasz je palcem w lewo i prawo, a otwarta karta sama ustawia się na widoku.",
     "Przy bardzo dużych literach nazwa przepisu w gotowaniu nie nachodzi już na przyciski.",
     "W zainstalowanej aplikacji nie da się już przypadkiem powiększyć ekranu dwoma palcami. Większe litery włączysz w Ustawieniach."] },

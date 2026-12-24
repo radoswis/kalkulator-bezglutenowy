@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Kalkulator ciast bezglutenowych</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1F4D3A">
@@ -10,9 +10,11 @@
 <script>/* motyw zapisany na tym urządzeniu: auto / jasny / ciemny – ustawiany przed wyświetleniem, bez mignięcia */try{const t=localStorage.getItem("gf_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);
 /* układ ekranu: brak = telefon, "tablet" albo "pc" */const l=localStorage.getItem("gf_layout");if(l==="tablet"||l==="pc")document.documentElement.setAttribute("data-layout",l);
 /* rozmiar tekstu: brak = zwykły, "l" = duży, "xl" = bardzo duży */const x=localStorage.getItem("gf_text");if(x==="l"||x==="xl")document.documentElement.setAttribute("data-text",x)}catch(e){}
-/* zainstalowana aplikacja: bez powiększania dwoma palcami (reszta w CSS: touch-action); w przeglądarce zoom zostaje */
-if(matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches||navigator.standalone===true){document.querySelector('meta[name="viewport"]').content+=", maximum-scale=1, user-scalable=no";
-document.addEventListener("gesturestart",e=>e.preventDefault())}</script>
+/* bez powiększania dwoma palcami, zawsze (też jako skrót z przeglądarki). Meta viewport i touch-action telefon może pominąć
+   (Ułatwienia dostępu → „wymuszaj powiększanie”), dlatego drugi palec blokujemy też tutaj */
+addEventListener("touchstart",e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+addEventListener("touchmove",e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+addEventListener("gesturestart",e=>e.preventDefault());</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Poppins:wght@600;700&display=swap">
@@ -389,11 +391,14 @@ li.mumli{color:var(--accent)}
 .ovsvg .sn{font-size:9px;fill:var(--muted)}.ovsvg .wt{fill:#85B7EB}
 /* v2.21.1: w zainstalowanej aplikacji (PWA) treść zaczyna się pod paskiem stanu Androida */
 @media (display-mode: standalone), (display-mode: fullscreen){
- *{touch-action:pan-x pan-y} /* przewijanie tak, zoom dwoma palcami nie (v2.53.1) */
  body{padding-top:max(40px,calc(env(safe-area-inset-top,0px) + 16px))!important}
  .cook,.scan,.insthelp{padding-top:max(44px,calc(env(safe-area-inset-top,0px) + 16px))!important}
  .hero{margin-top:-24px}
 }
+/* v2.53.2: zachowanie jak w aplikacji – przewijanie tak, zoom nie; bez odświeżania strony pociągnięciem w dół, bez zaznaczania przycisków */
+*{touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior-y:none}
+button,summary,label,nav,h1,h2,img,svg{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* v2.52.1: karty przepisów przesuwa się palcem w lewo i prawo; pasek kart nie poszerza strony */
 .wrap,.wrap>main{grid-template-columns:minmax(0,1fr);min-width:0}
 .rtabs{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.rtabs::-webkit-scrollbar{display:none}
