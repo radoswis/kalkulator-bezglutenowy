@@ -1,7 +1,9 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
-  { v: "2.51.0", d: "24.12.2026", t: ["Nowe na dole ekranu, pod „Wygląd”: „Układ ekranu” – Telefon, Tablet albo Komputer. Na tablecie składniki i przygotowanie są obok siebie, na komputerze menu jest z lewej strony, a przepis ma trzy kolumny. Każde urządzenie pamięta swój wybór. Układ telefonu jest bez zmian."] },
+  { v: "2.52.0", d: "24.12.2026", t: ["Nowy ekran „Ustawienia” w dolnym menu. Są tam kolory, układ ekranu, kopie zapasowe, wersja aplikacji, lista zmian, zgłoszone błędy i instalacja na telefonie. Zniknęły za to z innych ekranów.",
+    "Nowe ustawienia: wielkość liter, głośność sygnału minutnika z próbą, wibracje, gaśnięcie ekranu podczas gotowania i zgoda na powiadomienia. Każde urządzenie pamięta swoje."] },
+  { v: "2.51.0", d: "24.12.2026", t: ["Nowe ustawienie „Układ ekranu” – Telefon, Tablet albo Komputer. Na tablecie składniki i przygotowanie są obok siebie, na komputerze menu jest z lewej strony, a przepis ma trzy kolumny. Każde urządzenie pamięta swój wybór. Układ telefonu jest bez zmian."] },
   { v: "2.50.5", d: "23.12.2026", t: ["Uszka: ciasto nie powinno się już tak kleić. Odpoczywa 30 minut zamiast 15, a w krokach jest podsypywanie, wałkowanie między arkuszami folii i ratunek, gdy ciasto zostaje na palcach. Proporcje są bez zmian. Poprawka jest niesprawdzona w kuchni – oceń ją w „Jak wyszło?”."] },
   { v: "2.50.4", d: "22.12.2026", t: ["Składniki w gotowaniu to teraz szybki podgląd: cała lista widoczna naraz, drobniej i w dwóch kolumnach, bez przewijania."] },
   { v: "2.50.3", d: "22.12.2026", t: ["Stuknij w minutnik, a otworzy się krok, w którym trwa odliczanie, także gdy masz otwarty inny przepis.",

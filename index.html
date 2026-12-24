@@ -8,7 +8,8 @@
 <meta name="theme-color" content="#1F4D3A">
 <meta name="color-scheme" content="light dark">
 <script>/* motyw zapisany na tym urządzeniu: auto / jasny / ciemny – ustawiany przed wyświetleniem, bez mignięcia */try{const t=localStorage.getItem("gf_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);
-/* układ ekranu: brak = telefon, "tablet" albo "pc" */const l=localStorage.getItem("gf_layout");if(l==="tablet"||l==="pc")document.documentElement.setAttribute("data-layout",l)}catch(e){}</script>
+/* układ ekranu: brak = telefon, "tablet" albo "pc" */const l=localStorage.getItem("gf_layout");if(l==="tablet"||l==="pc")document.documentElement.setAttribute("data-layout",l);
+/* rozmiar tekstu: brak = zwykły, "l" = duży, "xl" = bardzo duży */const x=localStorage.getItem("gf_text");if(x==="l"||x==="xl")document.documentElement.setAttribute("data-text",x)}catch(e){}</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Poppins:wght@600;700&display=swap">
@@ -387,6 +388,20 @@ li.mumli{color:var(--accent)}
  .cook,.scan,.insthelp{padding-top:max(44px,calc(env(safe-area-inset-top,0px) + 16px))!important}
  .hero{margin-top:-24px}
 }
+/* ===== Ustawienia (v2.52): osobny ekran, karty z przełącznikami; wielkość liter = html[data-text] ===== */
+html[data-text="l"]{font-size:112.5%}html[data-text="l"] body{font-size:19px}
+html[data-text="xl"]{font-size:125%}html[data-text="xl"] body{font-size:21px}
+.setgrid,.setbox{display:grid;gap:16px}
+.setbox{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px 16px;color:var(--fg);align-content:start}
+.setbox h2{font-size:1.2rem}.setbox p{margin:0}.setbox .layoutmsg,#appVer,#updMsg{color:var(--muted)}
+.setbox .themepick{gap:8px}.setbox .themepick>span:first-child{font-weight:600}.setbox .themepick .seg{max-width:none}
+.setbox .seg button{padding:8px 6px;line-height:1.25}
+.setbox .btn{justify-self:start;margin:0}.setbox .linkbtn{justify-self:start;min-height:44px;text-align:left}
+.setbox.appfoot{margin:0;font-size:1rem}#updMsg:empty{display:none}
+.setbox [hidden]{display:none!important}
+.tabbar{padding:0 10px;box-sizing:border-box}.tabbar button{font-size:13px;min-width:0;flex:1 1 auto}
+.setbox .seg button[aria-pressed="true"]::before{content:"✓\00a0"}
+html[data-text] td.g{padding-left:8px}
 /* ===== Układ ekranu (v2.51): html[data-layout="tablet"|"pc"], bez atrybutu = telefon (układ 3.0 bez zmian).
    Progi 700/1000 px: na za wąskim ekranie zostaje układ prostszy; te same progi w UI_MIN w skrypcie. ===== */
 .layoutmsg{font-size:.9rem;line-height:1.45}
@@ -402,6 +417,8 @@ li.mumli{color:var(--accent)}
  html[data-layout] .cats{grid-template-columns:repeat(4,minmax(0,1fr))}
  /* Spiżarnia: mieszanki obok siebie */
  html[data-layout] .chips.mixes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ /* Ustawienia: karty w dwóch kolumnach */
+ html[data-layout] .setgrid{display:block;columns:2;column-gap:20px}html[data-layout] .setbox{break-inside:avoid;margin-bottom:20px}
  /* Przepis: składniki po lewej, przygotowanie po prawej */
  html[data-layout] .hero{height:130px}
  html[data-layout] .sheet{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}
@@ -417,8 +434,8 @@ li.mumli{color:var(--accent)}
  /* Komputer: menu z lewej strony, wybory w lewej kolumnie, cała szerokość ekranu */
  html[data-layout="pc"] body{padding-left:128px;padding-bottom:40px}
  html[data-layout="pc"] .wrap{max-width:1320px}
- html[data-layout="pc"] .tabbar{left:16px;top:50%;bottom:auto;transform:translateY(-50%);width:92px;height:auto;flex-direction:column;gap:10px;padding:14px 0;border-radius:30px}
- html[data-layout="pc"] .tabbar button{min-width:80px;min-height:64px}
+ html[data-layout="pc"] .tabbar{left:16px;top:50%;bottom:auto;transform:translateY(-50%);width:92px;height:auto;flex-direction:column;gap:10px;padding:14px 4px;border-radius:30px}
+ html[data-layout="pc"] .tabbar button{flex:none;min-width:84px;min-height:64px}
  html[data-layout="pc"] :is(.timerbadge,.newver){left:128px;bottom:16px}
  html[data-layout="pc"] .ctabar{bottom:12px}
  html[data-layout="pc"] :is(button,summary,.devitem):hover{filter:brightness(.96)}
@@ -445,7 +462,6 @@ li.mumli{color:var(--accent)}
 <div class="view" id="vStart">
 <header class="top">
 <div class="brand"><span class="brandmark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FBF7F1" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M12 7c-2-2-5-2-5-2s0 3 2 5M12 7c2-2 5-2 5-2s0 3-2 5M12 12c-2-2-5-2-5-2s0 3 2 5M12 12c2-2 5-2 5-2s0 3-2 5"/><path d="M4 20L20 4" stroke="#E8A33D"/></svg></span><span>Bez glutenu</span></div>
-<button type="button" class="btn ghost small" id="installBtn">Zainstaluj na telefonie</button>
 </header>
 <p class="hello" id="hello">Dzień dobry</p>
 <h1 class="vt">Co dziś<br>pieczemy?</h1>
@@ -468,7 +484,6 @@ li.mumli{color:var(--accent)}
 <h1 class="vt">Moja spiżarnia</h1>
 <p class="lead">Zaznacz mąki, które masz w domu. Aplikacja sama dobierze z nich najlepszą mieszankę.</p>
 <div class="msg" id="syncMsg">Wczytuję…</div>
-<details class="all" id="bakBox"><summary>Kopie zapasowe wspólnych danych</summary><div id="bakList" class="msg">Wczytuję…</div></details>
 <div id="flours"></div>
 <div class="group">Dodatki wiążące</div>
 <div class="chips" id="addons"></div>
@@ -514,21 +529,43 @@ li.mumli{color:var(--accent)}
 <div class="about"><div class="note" id="bakeInfo"></div><div class="sim" id="simInfo"></div></div>
 </div>
 </div>
+<div class="view" id="vSettings" hidden>
+<h1 class="vt">Ustawienia</h1>
+<p class="lead">Wygląd i sygnały ustawiasz osobno na każdym telefonie i komputerze.</p>
+<div class="setgrid">
+<section class="setbox"><h2>Wygląd</h2>
+<div class="themepick"><span>Kolory</span><div class="seg" role="group" aria-label="Kolory"><button type="button" data-look="auto">Jak w telefonie</button><button type="button" data-look="light">Jasny</button><button type="button" data-look="dark">Ciemny</button></div></div>
+<div class="themepick"><span>Wielkość liter</span><div class="seg" role="group" aria-label="Wielkość liter"><button type="button" data-opt="text" data-val="">Zwykłe</button><button type="button" data-opt="text" data-val="l">Duże</button><button type="button" data-opt="text" data-val="xl">Bardzo duże</button></div></div>
+<div class="themepick"><span>Układ ekranu</span><div class="seg" role="group" aria-label="Układ ekranu"><button type="button" data-ui="phone">Telefon</button><button type="button" data-ui="tablet">Tablet</button><button type="button" data-ui="pc">Komputer</button></div><span class="layoutmsg" id="layoutMsg" role="status" hidden></span></div>
+</section>
+<section class="setbox"><h2>Gotowanie i minutniki</h2>
+<div class="themepick"><span>Dźwięk minutnika</span><div class="seg" role="group" aria-label="Dźwięk minutnika"><button type="button" data-opt="sound" data-val="loud">Głośny</button><button type="button" data-opt="sound" data-val="">Zwykły</button><button type="button" data-opt="sound" data-val="off">Bez dźwięku</button></div></div>
+<div class="themepick" id="setVib"><span>Wibracje</span><div class="seg" role="group" aria-label="Wibracje"><button type="button" data-opt="vib" data-val="">Włączone</button><button type="button" data-opt="vib" data-val="off">Wyłączone</button></div></div>
+<button type="button" class="btn ghost small" id="beepTest">Wypróbuj sygnał</button>
+<div class="themepick" id="setAwake"><span>Ekran podczas gotowania krok po kroku</span><div class="seg" role="group" aria-label="Ekran podczas gotowania"><button type="button" data-opt="awake" data-val="">Nie gaśnie</button><button type="button" data-opt="awake" data-val="off">Gaśnie jak zwykle</button></div></div>
+<div class="themepick"><span>Powiadomienie, gdy aplikacja jest zamknięta</span><span class="layoutmsg" id="notifMsg" role="status"></span><button type="button" class="btn ghost small" id="notifBtn" hidden>Włącz powiadomienia</button></div>
+</section>
+<section class="setbox"><h2>Wspólne dane domu</h2>
+<p class="layoutmsg">Spiżarnia i oceny przepisów są wspólne dla wszystkich telefonów w domu.</p>
+<details class="all" id="bakBox"><summary>Kopie zapasowe wspólnych danych</summary><div id="bakList" class="msg">Wczytuję…</div></details>
+</section>
+<section class="setbox appfoot"><h2>Aplikacja</h2>
+<span id="appVer"></span>
+<button type="button" class="btn" id="updBtn">Sprawdź aktualizację</button>
+<span id="updMsg" role="status"></span>
+<button type="button" class="btn ghost small" id="installBtn">Zainstaluj na telefonie</button>
+<button type="button" class="linkbtn" id="chgBtn">Co nowego</button>
+<details id="chgList" hidden><summary>Lista zmian</summary><div id="chgBody"></div></details>
+</section>
+</div>
+</div>
 </main>
 <nav class="tabbar" aria-label="Główne">
 <button type="button" data-go="start"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg>Start</button>
 <button type="button" data-go="pantry"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6zM6 9h12M6 15h12"/></svg>Spiżarnia</button>
 <button type="button" data-go="recipe"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 8h6M9 12h6"/></svg>Przepis</button>
+<button type="button" data-go="settings"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Ustawienia</button>
 </nav>
-<footer class="appfoot">
-<div class="themepick"><span>Wygląd:</span><div class="seg" role="group" aria-label="Wygląd aplikacji"><button type="button" data-look="auto">Jak w telefonie</button><button type="button" data-look="light">Jasny</button><button type="button" data-look="dark">Ciemny</button></div></div>
-<div class="themepick"><span>Układ ekranu:</span><div class="seg" role="group" aria-label="Układ ekranu"><button type="button" data-ui="phone">Telefon</button><button type="button" data-ui="tablet">Tablet</button><button type="button" data-ui="pc">Komputer</button></div><span class="layoutmsg" id="layoutMsg" role="status" hidden></span></div>
-<span id="appVer"></span>
-<button type="button" class="linkbtn" id="chgBtn">Co nowego</button>
-<button type="button" class="btn" id="updBtn">Sprawdź aktualizację</button>
-<span id="updMsg" role="status"></span>
-<details id="chgList" hidden><summary>Lista zmian</summary><div id="chgBody"></div></details>
-</footer>
 </div>
 <div id="newVer" class="newver" hidden role="status">Jest nowa wersja aplikacji. <button type="button" class="btn" id="newVerBtn">Odśwież teraz</button></div>
 <div id="instHelp" class="cook insthelp" hidden role="dialog" aria-modal="true" aria-labelledby="instTitle"><div class="instbox">
@@ -577,6 +614,8 @@ const stateObj=()=>({pantry:[...sel],custom,calib,prefs});
 // Gdy na serwerze jest nowsza wersja (409) albo telefon był bez internetu – scalamy (sync.js), więc nic nie ginie.
 let sync={dirty:false,base:null,ver:""};try{const s=JSON.parse(localStorage.getItem("gf_sync_v1")||"null");if(s)sync=Object.assign(sync,s)}catch(e){}
 const keepSync=()=>{try{localStorage.setItem("gf_sync_v1",JSON.stringify(sync))}catch(e){}};
+// Ustawienia tego urządzenia (ekran „Ustawienia”): localStorage gf_<nazwa>, brak wpisu = wartość domyślna ("")
+const opt=k=>{try{return localStorage.getItem("gf_"+k)||""}catch(e){return ""}};
 let homeCode="";try{homeCode=localStorage.getItem("gf_home_code")||""}catch(e){}
 const apiHeaders=(h={})=>homeCode?Object.assign(h,{"x-home-code":homeCode}):h;
 let saveTimer=null,pushing=false;
@@ -1013,7 +1052,7 @@ function findTimes(t){const out=[];let m;
   if(/całkowicie wystudź|\bwystudź/i.test(t))out.push(1800);else if(/przestudź|ostudź/i.test(t))out.push(600)}
  return [...new Set(out)].filter(x=>x>=5&&x<=54000)}
 const fmtDur=s=>s<60?s+" s":s<7200?(s%60?fmtT(s)+" min":s/60+" min"):String(Math.round(s/360)/10).replace(".",",")+" godz.";
-async function keepAwake(){try{if("wakeLock" in navigator&&!$("cook").hidden)wake=await navigator.wakeLock.request("screen")}catch(e){}}
+async function keepAwake(){try{if("wakeLock" in navigator&&opt("awake")!=="off"&&!$("cook").hidden)wake=await navigator.wakeLock.request("screen")}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")keepAwake()});
 // Krok wyrastania: jeden przycisk włącza dwa minutniki – „włącz piekarnik” i „koniec wyrastania”
 function riseBtn(t){const r=/(urosn|urośnie|napusz)/i.test(t)&&!/nie jest wyrastanie/i.test(t)&&t.match(/na (\d+)–(\d+) minut/);if(!r)return"";
@@ -1087,8 +1126,9 @@ function openCook(){if(!cur)return;cur.view=stepsOf(cur);ci=cookPos();$("cookTit
  $("cookIng").innerHTML="<table>"+cur.lines.map(l=>`<tr data-ing="${l.label}"${l.sub?' class="sub"':""}><td>${l.label}</td><td class="g">${fmt(l.grams)} g</td></tr>`).join("")+"</table>";
  $("cookIng").hidden=true;$("cook").hidden=false;document.body.style.overflow="hidden";showStep();keepAwake()}
 function closeCook(){$("cook").hidden=true;document.body.style.overflow="";try{wake&&wake.release()}catch(e){}wake=null;renderCookBtn()}
-function beep(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<3;i++){const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;o.connect(g);g.connect(audio.destination);const t=audio.currentTime+i*0.45;g.gain.setValueAtTime(0.3,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.35);o.start(t);o.stop(t+0.36)}}catch(e){}
- try{navigator.vibrate&&navigator.vibrate([400,200,400,200,400])}catch(e){}}
+function beep(){const snd=opt("sound"),loud=snd==="loud"; // głośny: dwa razy dłużej, mocniej i ostrzejszym tonem
+ if(snd!=="off")try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<(loud?6:3);i++){const o=audio.createOscillator(),g=audio.createGain();o.type=loud?"square":"sine";o.frequency.value=880;o.connect(g);g.connect(audio.destination);const t=audio.currentTime+i*0.45;g.gain.setValueAtTime(loud?0.8:0.3,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.35);o.start(t);o.stop(t+0.36)}}catch(e){}
+ if(opt("vib")!=="off")try{navigator.vibrate&&navigator.vibrate([400,200,400,200,400])}catch(e){}}
 // Minutnik pamięta przepis, ilości, urządzenie i krok, z którego go włączono; stuknięcie w niego otwiera ten krok
 const timerAt=()=>({bake:$("bake").value,mode,src,count:$("count").value,portion:$("portion").value,grams:$("grams").value,dev:curDev,mum:useMum,ci});
 function goTimer(t){if(!t)return;
@@ -1328,7 +1368,7 @@ function applyTab(u){$("bake").value=u.bake;lastBake=u.bake;src=u.src||"ideal";
  doneIng=new Set(u.done||[]);doneSig=u.doneSig||"";fry=u.fry||null;ci=0;cookAt="";cookEnd=false;calc();
  if(u.cook&&cur){openCook();ci=u.ci||0;showStep();$("cookIng").hidden=!u.ing}else{if(!$("cook").hidden)closeCook();ci=u.ci||0;cookEnd=!!u.end;renderCookBtn()}}
 function switchTab(i){if(i===act||!tabs[i])return;tabs[act].s=capture();act=i;const u=tabs[i].s;tabs[i].s=null;applyTab(u);
- renderDayDevs();renderCats();renderMum();go(tabs[i].fresh?"start":u.view==="pantry"?"recipe":u.view||"recipe");renderTabs();renderTimers();timersChanged();saveUI()}
+ renderDayDevs();renderCats();renderMum();go(tabs[i].fresh?"start":u.view==="pantry"||u.view==="settings"?"recipe":u.view||"recipe");renderTabs();renderTimers();timersChanged();saveUI()}
 function addTab(){if(tabs.length>=MAX_TABS)return;const u=capture();tabs[act].s=u;tabs.push({fresh:true,s:null});act=tabs.length-1;
  fry=null;ci=0;cookEnd=false;doneIng=new Set();doneSig="";if(!$("cook").hidden)closeCook();go("start");renderTabs();renderTimers();timersChanged();saveUI()}
 function closeTab(i){const on=i===act,t=tabs[i],f=on?fry:t.s&&t.s.fry,busy=!t.fresh&&((on?ci:t.s.ci)>0||f);
@@ -1407,11 +1447,12 @@ $("labelFile").onchange=async e=>{const file=e.target.files&&e.target.files[0];e
    +(j.composition?`<br><small>Skład: ${String(j.composition).replace(/</g,"&lt;")}</small>`:"")}
  catch(err){m.textContent=(err.message||"Błąd")+" Możesz wpisać dane z etykiety ręcznie."}};
 
-// ===== Układ 3.0: zakładki Start / Spiżarnia / Przepis (jak w makiecie). Logika obliczeń bez zmian – tylko przełączanie widoków. =====
-const VIEWS={start:"vStart",pantry:"vPantry",recipe:"vRecipe"};let view="start";
+// ===== Układ 3.0: zakładki Start / Spiżarnia / Przepis / Ustawienia (jak w makiecie). Logika obliczeń bez zmian – tylko przełączanie widoków. =====
+const VIEWS={start:"vStart",pantry:"vPantry",recipe:"vRecipe",settings:"vSettings"};let view="start";
 function go(v,keepScroll){if(!VIEWS[v])v="start";view=v;if(v==="recipe"&&tabs[act].fresh)tabs[act].fresh=false;renderTabs();for(const k in VIEWS)$(VIEWS[k]).hidden=k!==v;
  document.querySelectorAll(".tabbar [data-go]").forEach(b=>b.setAttribute("aria-current",b.dataset.go===v?"page":"false"));
- try{localStorage.setItem("gf_view",v)}catch(e){}if(!keepScroll)window.scrollTo(0,0);if(v==="start")renderStart()}
+ if(v!=="settings")try{localStorage.setItem("gf_view",v)}catch(e){} // po ponownym otwarciu aplikacja nie zaczyna od ustawień
+ if(!keepScroll)window.scrollTo(0,0);if(v==="start")renderStart();if(v==="settings")renderNotif()}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(g.dataset.go)});
 // wybór przepisu (wyszukiwarka, kategorie, lista) → od razu ekran przepisu
 {const _pick=pickBake;pickBake=id=>{_pick(id);go("recipe")};
@@ -1496,6 +1537,17 @@ function setLayout(ui){try{ui==="phone"?localStorage.removeItem("gf_layout"):loc
  if(ui==="phone")document.documentElement.removeAttribute("data-layout");else document.documentElement.setAttribute("data-layout",ui);renderLayout()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ui]");if(b){setLayout(b.dataset.ui);b.scrollIntoView({block:"center"})}});
 addEventListener("resize",renderLayout);renderLayout();
+
+// Pozostałe ustawienia: przyciski data-opt (nazwa) + data-val (wartość, "" = domyślna); odczyt przez opt(nazwa)
+function renderOpts(){document.querySelectorAll("[data-opt]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.val===opt(b.dataset.opt)));
+ const x=opt("text");if(x)document.documentElement.setAttribute("data-text",x);else document.documentElement.removeAttribute("data-text")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-opt]");if(!b)return;const k="gf_"+b.dataset.opt,v=b.dataset.val;
+ try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(x){}renderOpts();if(b.dataset.opt==="text")b.scrollIntoView({block:"center"})});
+$("setVib").hidden=!navigator.vibrate;$("setAwake").hidden=!("wakeLock" in navigator);$("beepTest").onclick=beep;renderOpts();
+// Zgoda na powiadomienia: „Włącz” tylko, gdy telefon jeszcze o nią nie pytał; cofniętą zgodę zmienia się w telefonie
+function renderNotif(){const ok="Notification" in window&&"PushManager" in window,p=ok?Notification.permission:"";$("notifBtn").hidden=p!=="default";
+ $("notifMsg").textContent=!ok?"Ta przeglądarka nie obsługuje powiadomień. Przy minutniku zostaw aplikację otwartą.":p==="granted"?"Włączone. Dźwięk tego powiadomienia ustawia się w telefonie.":p==="denied"?"Zablokowane. Zezwól na powiadomienia w ustawieniach telefonu lub przeglądarki.":"Wyłączone. Bez zgody minutnik nie zadzwoni przy zamkniętej aplikacji."}
+$("notifBtn").onclick=async()=>{pushOff=false;await pushEnsure();pushSent=null;timersChanged();renderNotif()};
 
 // ===== Mój piekarnik: Gorenje MEKS5141X (instrukcja: systemy przyrządzania str. 14–15). „Uniwersalny” = przepisy bez zmian. =====
 // Ikony wycięte z instrukcji (gorenje/*.png). Para: zimna płytka blacha z max 2 dl wody na 1. poziomie, potrawa na 2. poziomie.
