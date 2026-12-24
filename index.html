@@ -9,7 +9,10 @@
 <meta name="color-scheme" content="light dark">
 <script>/* motyw zapisany na tym urządzeniu: auto / jasny / ciemny – ustawiany przed wyświetleniem, bez mignięcia */try{const t=localStorage.getItem("gf_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);
 /* układ ekranu: brak = telefon, "tablet" albo "pc" */const l=localStorage.getItem("gf_layout");if(l==="tablet"||l==="pc")document.documentElement.setAttribute("data-layout",l);
-/* rozmiar tekstu: brak = zwykły, "l" = duży, "xl" = bardzo duży */const x=localStorage.getItem("gf_text");if(x==="l"||x==="xl")document.documentElement.setAttribute("data-text",x)}catch(e){}</script>
+/* rozmiar tekstu: brak = zwykły, "l" = duży, "xl" = bardzo duży */const x=localStorage.getItem("gf_text");if(x==="l"||x==="xl")document.documentElement.setAttribute("data-text",x)}catch(e){}
+/* zainstalowana aplikacja: bez powiększania dwoma palcami (reszta w CSS: touch-action); w przeglądarce zoom zostaje */
+if(matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches||navigator.standalone===true){document.querySelector('meta[name="viewport"]').content+=", maximum-scale=1, user-scalable=no";
+document.addEventListener("gesturestart",e=>e.preventDefault())}</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Poppins:wght@600;700&display=swap">
@@ -72,7 +75,7 @@ details .inner{display:grid;gap:10px;margin-top:12px}
 .cook{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;gap:14px;padding-block:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow:auto}
 .rtabs{display:flex;gap:6px;overflow-x:auto;align-items:stretch;scrollbar-width:none;min-height:44px;flex:none}
 .wrap .rtabs{margin-bottom:10px}.wrap .rtabs.onrec{margin-bottom:34px}.rtabs[hidden]{display:none!important}
-.rtab{display:flex;align-items:stretch;border:1px solid var(--line);border-bottom:3px solid var(--line);border-radius:12px 12px 4px 4px;background:var(--surface);flex:0 1 auto;min-width:0}
+.rtab{display:flex;align-items:stretch;border:1px solid var(--line);border-bottom:3px solid var(--line);border-radius:12px 12px 4px 4px;background:var(--surface);flex:none}
 .rtab.on{background:var(--accent-soft);border-color:var(--accent)}
 .rtsel{min-width:0;overflow:hidden;font:inherit;font-size:.95rem;font-weight:600;color:var(--fg);background:none;border:0;padding:6px 4px 6px 12px;min-height:44px;text-align:left;cursor:pointer;white-space:nowrap;display:flex;flex-direction:column;justify-content:center}
 .rtsel small{font-weight:400;font-size:.8rem;color:var(--muted)}
@@ -386,10 +389,16 @@ li.mumli{color:var(--accent)}
 .ovsvg .sn{font-size:9px;fill:var(--muted)}.ovsvg .wt{fill:#85B7EB}
 /* v2.21.1: w zainstalowanej aplikacji (PWA) treść zaczyna się pod paskiem stanu Androida */
 @media (display-mode: standalone), (display-mode: fullscreen){
+ *{touch-action:pan-x pan-y} /* przewijanie tak, zoom dwoma palcami nie (v2.53.1) */
  body{padding-top:max(40px,calc(env(safe-area-inset-top,0px) + 16px))!important}
  .cook,.scan,.insthelp{padding-top:max(44px,calc(env(safe-area-inset-top,0px) + 16px))!important}
  .hero{margin-top:-24px}
 }
+/* v2.52.1: karty przepisów przesuwa się palcem w lewo i prawo; pasek kart nie poszerza strony */
+.wrap,.wrap>main{grid-template-columns:minmax(0,1fr);min-width:0}
+.rtabs{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.rtabs::-webkit-scrollbar{display:none}
+.wrap .rtabs{margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+html[data-text="xl"] .cookbar{flex-wrap:wrap}html[data-text="xl"] .cookbar b{order:-1;flex:1 1 100%}
 /* ===== Ustawienia (v2.52): osobny ekran, karty z przełącznikami; wielkość liter = html[data-text] ===== */
 html[data-text="l"]{font-size:112.5%}html[data-text="l"] body{font-size:19px}
 html[data-text="xl"]{font-size:125%}html[data-text="xl"] body{font-size:21px}
@@ -1417,7 +1426,10 @@ const bgTabs=()=>tabs.map((t,i)=>({t,i})).filter(x=>x.i!==act&&x.t.s&&x.t.s.fry)
 function withTab(i,fn){if(i===act)return fn();const keep=fry;fry=tabs[i].s.fry;try{return fn()}finally{tabs[i].s.fry=fry;fry=keep}}
 function renderTabs(){renderCookBtn();const html=tabs.length<2?`<button type="button" class="rtadd" data-tabadd>+ Drugi przepis równolegle</button>`:tabs.map((t,i)=>{const on=i===act,s=on?null:t.s,id=on?$("bake").value:s.bake,k=on?ci:s.ci,ck=on?!$("cook").hidden||k>0:s.cook||k>0,n=!ck?0:on?viewLen():s.n;
   return `<span class="rtab${on?" on":""}"><button type="button" class="rtsel" data-tab="${i}" aria-pressed="${on}">${t.fresh?"Wybierz przepis":shortName(bakeName(id))}${!t.fresh&&ck&&n?`<small>krok ${Math.min(k+1,n)} z ${n}</small>`:""}</button><button type="button" class="rtx" data-tabx="${i}" aria-label="Zamknij kartę ${t.fresh?"nową":bakeName(id)}">×</button></span>`}).join("")+(tabs.length<MAX_TABS?`<button type="button" class="rtadd one" data-tabadd aria-label="Dodaj kartę z przepisem">+</button>`:"");
- document.querySelectorAll(".wrap .rtabs").forEach(x=>{x.hidden=tabs.length<2&&view!=="recipe";x.classList.toggle("onrec",view==="recipe")});document.querySelectorAll("[data-rtabs]").forEach(x=>{if(x.innerHTML!==html)x.innerHTML=html});renderClash()}
+ document.querySelectorAll(".wrap .rtabs").forEach(x=>{x.hidden=tabs.length<2&&view!=="recipe";x.classList.toggle("onrec",view==="recipe")});document.querySelectorAll("[data-rtabs]").forEach(x=>{if(x.innerHTML!==html)x.innerHTML=html;showTab(x)});renderClash()}
+// Otwarta karta ma być widoczna na pasku; przesuwamy tylko po zmianie karty, żeby nie cofać ruchu palca
+function showTab(x){const w=x.clientWidth,k=w?act+"/"+tabs.length:"";if(x._tab===k)return;x._tab=k;const on=x.querySelector(".rtab.on");if(!w||!on)return;
+ const a=x.getBoundingClientRect(),b=on.getBoundingClientRect();x.scrollLeft+=b.left-a.left-(w-b.width)/2}
 function applyTab(u){$("bake").value=u.bake;lastBake=u.bake;src=u.src||"ideal";
  if(u.dev&&u.dev!==curDev)setDev(u.dev);if(u.mum!==undefined&&u.mum!==useMum){useMum=u.mum;try{localStorage.setItem("gf_mum",useMum?"1":"0")}catch(e){}}
  $("count").value=u.count;$("portion").value=u.portion;$("grams").value=u.grams;
