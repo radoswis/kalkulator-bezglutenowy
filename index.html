@@ -1184,7 +1184,7 @@ function cookView(c){const b=BAKES.find(x=>x.id===c.id);let s=[...c.steps];if(!b
  // --- jeden krok przygotowania urządzenia
  let prep=afterRise+`${name} – przygotuj: `+(why.length?why.join(" ")+" ":"")+(whyHasT?"":(fryT?`termostat ${fryT}°C. `:"")+(li.length?(nb>1&&!isOven(k)?"tryb ręczny – temperaturę i czas ustawiaj według kolejnych kroków. ":li.map((x,j)=>j?x.charAt(0).toLowerCase()+x.slice(1):x).join(", ")+". "):"")+(facts.length?facts.join(", ")+". ":""))+(nb>1&&isOven(k)?"Przepis ma kilka etapów pieczenia – temperaturę zmieniaj według kolejnych kroków. ":"")+tip.join(" ");
  if(nb>1&&isOven(k)&&F>=0){const t1=(s[F].match(/(\d{3})\s*°C/)||[])[1];if(t1)prep=prep.replace(/temperatura: \d{3}°C/,`temperatura na start: ${t1}°C`)}
- s.splice(i,0,prep.trim());return cap(s.map(capT))}
+ s.splice(i,0,prep.trim());if(k==="haier")s=s.map(x=>x.replace("na środkowy poziom","na 2. poziom"));return cap(s.map(capT))}
 // „Przygotuj wcześniej” (prep.js): pierwszy krok gotowania i ramka nad krokami przepisu
 const PREP_T="Przygotuj wcześniej";
 function prepOf(){try{const b=BAKES.find(x=>x.id===cur.id);return GFPrep.prepList({id:cur.id,unit:b.unit,lines:cur.lines,view:cookView(cur),k:cur.k,dev:curDev})}catch(e){return[]}}
@@ -1660,7 +1660,7 @@ const HAI_HOT_T="Blachę lub kamień rozgrzewaj razem z piekarnikiem co najmniej
 const HAI_HOT={pizza_neapol:HAI_HOT_T,pita:HAI_HOT_T,pinsa:HAI_HOT_T};
 // Wskazówki do pojedynczych przepisów
 const HAI_PALE="Górna grzałka w tym trybie nie grzeje. Jeśli wierzch jest blady, na ostatnie minuty przełącz na „Konwencjonalny”.",HAI_DOOR="Drzwi domykają się same – żeby zostały uchylone, włóż w szparę drewnianą łyżkę.";
-const HAI_TIP={tarta:HAI_PALE,szarlotka:HAI_PALE,crostata:HAI_PALE,quiche:HAI_PALE,pavlova:HAI_DOOR,sernik:HAI_DOOR,lasagne:"Gdy wierzch się zrumieni, przykryj formę folią – inaczej wentylator wysuszy brzegi."};
+const HAI_TIP={tarta:HAI_PALE,szarlotka:HAI_PALE,crostata:HAI_PALE,quiche:HAI_PALE,sernik:HAI_DOOR,lasagne:"Gdy wierzch się zrumieni, przykryj formę folią – inaczej wentylator wysuszy brzegi."};
 // Przy wentylatorze temperatura z przepisu zostaje (instrukcja zaleca nawet wyższą), ale pieczenie idzie szybciej – sprawdzać wcześniej (słownie, żeby nie powstał minutnik)
 const haiFan=(b,note)=>{const m=[...String(note||"").matchAll(/(\d+)(?:–\d+)? min/g)].map(x=>+x[1]);return `Wentylator przyspiesza pieczenie: zacznij sprawdzać ${Math.max(0,...m)>=20?"pięć minut":"trzy minuty"} przed czasem.`};
 // Piekarniki użytkownika: wspólny opis dla gorMode/gorNote/gorCard. Nowy piekarnik = wpis tutaj + DEVS, DEV_ORDER, DEV_SVG.
