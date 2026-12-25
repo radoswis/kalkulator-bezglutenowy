@@ -1,6 +1,9 @@
 /* Wersja aplikacji i lista zmian – JEDNO źródło. Ładowane przez stronę i przez sw.js (nazwa pamięci offline).
    Przy każdym wdrożeniu: dopisz wpis NA GÓRZE i podbij numer. */
 self.APP_CHANGELOG = [
+  { v: "2.55.0", d: "25.12.2026", t: ["Haier: więcej trybów piekarnika. Ciasta pieczone dłużej, np. babka i chlebek bananowy, mają tryb „Soft+”, a ciastka „Wielopoziomowo” z temperaturą niższą o 20°C. Na karcie możesz wrócić do trybu „Konwencjonalny”.",
+    "Ciasta drożdżowe mogą wyrastać w piekarniku, w programie „Wyrastanie”.",
+    "Do 6 chlebów doszedł na próbę automatyczny program „Chleb”. Nowe ustawienia nie były jeszcze sprawdzone w pieczeniu – oceń je w „Jak wyszło?”."] },
   { v: "2.54.0", d: "25.12.2026", t: ["Nowe urządzenie w „Na czym dziś?”: piekarnik Haier HWO60SM5B9BH. Każdy pieczony przepis pokazuje tryb z nazwą i symbolem z instrukcji, temperaturę i poziom blachy. Pieczywo można piec z parą.",
     "Oceny „Jak wyszło?” dla Haiera osobno poprawiają temperaturę i czas, więc nie zmieniają ustawień Gorenje.",
     "Pizza neapolitańska, pinsa i pita mają na Haierze 240°C i dłuższy czas. To szacunek, więc patrz na kolor brzegów."] },

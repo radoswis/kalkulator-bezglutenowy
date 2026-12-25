@@ -63,6 +63,14 @@ const OVEN = ["gorenje", "haier"];
         const h = calFor("babka"); setDev("gorenje"); const g = calFor("babka");
         if (!(h.temp || h.time) || g.temp || g.time) res.push({ d: "uni", id: "oceny Haiera zmieniają Gorenje", fit: "yes", view: [""], tried: 1 });
         if (c0) calib.babka = c0; else delete calib.babka; }
+      // Haier: program „Chleb” (bez nagrzewania i temperatur w kroku), „Wielopoziomowo” −20°C, powrót do trybu „Konwencjonalny”
+      { setDev("haier"); useMum = false;
+        const view = async (id, v) => { prefs["hv_" + id] = v; const s = document.getElementById("bake"); s.value = id; s.dispatchEvent(new Event("change")); await new Promise(r => setTimeout(r, 0)); const t = cookView(cur).join(" "), o = cur.steps.join(" "); delete prefs["hv_" + id]; return [t, o]; };
+        const bad = m => res.push({ d: "uni", id: m, fit: "yes", view: [""], tried: 1 });
+        for (const id of HAI_PROG) { const [t] = await view(id, "prog"); if (/włącz piekarnik|nagrzanego|Na koniec: [^.]*°C/i.test(t) || !/programie „Chleb”/.test(t) || !/100 ml wody/.test(t)) bad("program Chleb: " + id); }
+        const T = x => [...x.matchAll(/(?:piecz|susz)\S*[^.]*?(\d{3})\s*°C/gi)].map(m => +m[1]);
+        for (const id of HAI_MULTI) { const [, a] = await view(id, "konw"), [t, o] = await view(id, ""); const x = T(a), y = T(o); if (!x.length || x.length !== y.length || x.some((v, i) => v - 20 !== y[i]) || !/Wielopoziomowo/.test(t)) bad("Wielopoziomowo: " + id + " " + x + " → " + y); }
+        for (const id of HAI_SOFT) { const [t] = await view(id, ""), [k] = await view(id, "konw"); if (!/Soft\+/.test(t) || /Soft\+/.test(k)) bad("Soft+: " + id); } }
       setDev("uni"); useMum = false;
       if (BAKES.some(b => b.ovenVer && !b.device)) res.push({ d: "uni", id: "ovenVer nie wrócił do air fryera", fit: "yes", view: [""], tried: 1 });
       return res;

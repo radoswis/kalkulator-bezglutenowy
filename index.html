@@ -386,7 +386,7 @@ li.mumli{color:var(--accent)}
 .tube u{position:absolute;left:0;right:0;border-top:2px dashed var(--warn)}.tube .mx{bottom:82%}.tube .mn{bottom:70%}
 .batch{display:inline-flex;gap:3px}.batch i{width:12px;height:12px;border-radius:50%;border:2px solid var(--gold)}
 .itile{flex:none;width:64px;height:64px;border-radius:16px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
-.itile img{width:44px;height:auto}.inl2[src^="haier"]{width:30px}.inl2{width:24px;height:auto;vertical-align:middle;border-radius:5px;background:#fff;padding:2px}
+.itile img{width:44px;height:auto}.inl2[src^="haier"]{width:30px}.ovencard .seg.hv{flex-wrap:wrap}.ovencard .seg.hv button{flex:1 1 auto;min-width:min-content}.inl2{width:24px;height:auto;vertical-align:middle;border-radius:5px;background:#fff;padding:2px}
 .ovsvg{flex:none;width:104px;height:72px}.ovsvg .ob{fill:var(--surface);stroke:var(--muted);stroke-width:2}.ovsvg .sh{fill:var(--line)}.ovsvg .sh.on{fill:var(--accent)}
 .ovsvg .sn{font-size:9px;fill:var(--muted)}.ovsvg .wt{fill:#85B7EB}
 /* v2.21.1: w zainstalowanej aplikacji (PWA) treść zaczyna się pod paskiem stanu Androida */
@@ -790,7 +790,8 @@ document.addEventListener("click",e=>{const fq=e.target.closest("[data-fbq]");
  const tb=e.target.closest("[data-taste]");if(tb){prefs.taste=tb.dataset.taste;save();calc();return}
  const pb=e.target.closest("[data-proof]");if(pb){prefs.proof=pb.dataset.proof;save();calc();return}
  const pf=e.target.closest("[data-psyform]");if(pf){prefs.psyForm=pf.dataset.psyform;save();calc();return}
- const gs=e.target.closest("[data-gsteam]");if(gs){prefs[OV().steam]=gs.dataset.gsteam;save();calc();return}
+ const hv=e.target.closest("[data-hv]");if(hv){prefs["hv_"+$("bake").value]=hv.dataset.hv;save();calc();return}
+ const gs=e.target.closest("[data-gsteam]");if(gs){prefs[OV().steam]=gs.dataset.gsteam;prefs["hv_"+$("bake").value]="";save();calc();return}
  const r2=e.target.closest("[data-rise2]");if(r2){prefs.rise2=r2.dataset.rise2==="1";save();calc();return}
  const a=e.target.closest("[data-add]");if(a){a.dataset.add.split(",").forEach(id=>sel.add(id));save();renderPantry();calc();return}const c=e.target.closest(".chip[data-id]");if(!c)return;src="pantry";const id=c.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);c.setAttribute("aria-pressed",sel.has(id));save();calc()});
 
@@ -839,7 +840,7 @@ function calc(){syncTex();setTimeout(renderTabs,0);
  const bakeId=$("bake").value,b=BAKES.find(x=>x.id===bakeId);qtyLabels(b);
  const cb=calFor(b.id);const mk=sel.has("milkpow")&&GFEngine.milkDose?GFEngine.milkDose(b,cb):0;const op=GFEngine.ovenPlan&&b.family==="yeast"?GFEngine.ovenPlan(b,mk?Object.assign({},cb,{milkSugar:mk*0.5}):cb,mode==="pcs"?+$("portion").value||0:(g=>g/Math.max(1,Math.round(g/b.unitWeight)))(+$("grams").value||0)):null;if(op){b.bakeNote=gorNote(op.note,b);if(b.doneness)b.doneness=op.doneness}
  $("simInfo").innerHTML=simHtml(b.id,b.family);
- $("bakeInfo").textContent=`Rodzaj: ${CLS[b.rheologyClass].label} · Domyślnie ${b.defaultCount} × ${b.unitWeight} g (${b.unit}) · ${b.bakeNote}`;
+ $("bakeInfo").textContent=`Rodzaj: ${CLS[b.rheologyClass].label} · Domyślnie ${b.defaultCount} × ${b.unitWeight} g (${b.unit}) · ${haiT(b,b.bakeNote)}`;
  const AW=b.anchor?(mode==="pcs"?(+$("count").value||0)*b.anchor.per:(+$("grams").value||0)):0;
  if(b.anchor){$("bakeInfo").textContent=`Rodzaj: beza (piana z cukrem) · Liczona od białek: 1 białko ≈ ${b.anchor.per} g (jajko M–L) · Domyślnie ${b.anchor.def} białka`;
   if(AW<20){$("out").innerHTML=`<h3>${b.name}</h3><div class="warn">Podaj, ile masz białek (min. 1 białko, ok. 20 g).</div>`;return}}
@@ -904,6 +905,9 @@ function calc(){syncTex();setTimeout(renderTabs,0);
  {const uni=(()=>{try{return curDev==="uni"||curDev==="stove"}catch(e){return true}})();
   if(uni&&/z parą/.test(b.bakeNote)){const j=steps.findIndex(x=>/włącz piekarnik/.test(x));if(j>=0)steps[j]+=" Na dno piekarnika od razu wstaw pustą METALOWĄ blaszkę – tuż po włożeniu ciasta wlejesz do niej szklankę wrzątku (uważaj na parę). Nie używaj szkła ani ceramiki: rozgrzane mogą pęknąć od wody."}}
  if(b.hotStone&&!["air","opti","fry"].includes(curDev)){const j=steps.findIndex(x=>/Po około 30 minutach włącz piekarnik/.test(x));if(j>=0)steps[j]=steps[j].replace(/Po około 30 minutach włącz piekarnik[^.]*\./,(cold?"Zaraz po wyjęciu z lodówki":"Już teraz")+" włącz piekarnik na "+(curDev==="haier"?HAI_MAX+"°C":"najwyższą temperaturę")+", z kamieniem lub odwróconą blachą w środku – muszą się grzać co najmniej 45 minut.")}
+ // Haier: program „Chleb” startuje z zimnego piekarnika; wyrastanie w programie „Wyrastanie”
+ if(curDev==="haier"){if((gorModeV(b)||{}).auto)steps.forEach((x,i)=>{steps[i]=x.replace(/ (Po około \d+ minutach|Już teraz) włącz piekarnik[^.]*\./," Piekarnika nie nagrzewaj.").replace("do nagrzanego piekarnika","do piekarnika")});
+  if(haiRise(b)){const j=steps.findIndex(x=>/wyraźnie (urośnie|urosną)/.test(x));if(j>=0)steps[j]+=" Ciasto może wyrastać w piekarniku, w programie „Wyrastanie” (40°C, 2. poziom) – wyjmij je, zanim włączysz grzanie."}}
  const loaf=cl==="RHEO_FREE_STANDING_LOAF"||["chleb_tostowy","babka","chalka"].includes(b.id)||/chleb/.test(b.id);
  if(loaf)steps.push((pour||b.id==="babka"?"Wyjmij z formy i studź na kratce ":"Przełóż na kratkę (z formy najpierw wyjmij) i studź ")+"co najmniej 2 godziny przed krojeniem. Miąższ bezglutenowy ścina się dopiero podczas studzenia; pokrojony na ciepło będzie kleisty.");
  if(b.afterBake)steps.push(...[].concat(b.afterBake({pcs,pw,dev:(()=>{try{return curDev}catch(e){return "uni"}})()})));
@@ -1064,7 +1068,7 @@ function withMilk(st,r){const l=(r.lines||[]).find(x=>x.key==="milkpow");if(!l)r
 function renderPastry(r,b,D){
  // przepis z wersjami na urządzenia (np. nuggetsy): od b.devFrom kroki dla wybranego urządzenia
  {const k=(()=>{try{return isOven(curDev)?"oven":curDev}catch(e){return "uni"}})(),alt=b.devSteps&&b.devSteps(k);if(alt)r=Object.assign({},r,{steps:[...r.steps.slice(0,b.devFrom),...alt]})}
- r=Object.assign({},r,{steps:withMilk(withPreheat(r.steps),r)});
+ r=Object.assign({},r,{steps:withMilk(withPreheat(r.steps),r).map(x=>/piecz|piekarnik|susz/i.test(x)?haiT(b,x):x)});
  cur={id:b.id,title:b.name,steps:r.steps,lines:r.lines,pcs:pcsOf(b,D),k:D/defaultDough(b)};
  const p=r.profile,t=p.target;
  const rows=r.lines.map(l=>`<tr data-ing="${l.label}"${l.sub?' class="sub"':""}><td>${l.label}</td><td class="p">${l.pct.toFixed(1)}%</td><td class="g">${fmt(l.grams)} g</td></tr>`).join("");
@@ -1409,6 +1413,7 @@ function needOf(){if(!cur)return null;if(cur.need!==undefined)return cur.need;co
  cur.view.forEach((x,i)=>{if(/^(Czy już|Przygotuj wcześniej|Włącz piekarnik)/.test(x)||/– przygotuj:/.test(x))return;
   x.split(/(?<=[.!?])\s+/).forEach(z=>{if(k==="oven"&&/olej|smaż/i.test(z)||!/piecz|na koniec|susz|smaż|frytkownic|optigrill/i.test(z))return;
    if(k!=="oven"&&/na koniec|optigrill|smaż/i.test(z))last=i;const m=[...z.matchAll(/(\d{3})(?:–\d{3})?°C/g)].map(a=>+a[1]).filter(v=>v>=100);if(m.length){t.push(...m);last=i}})});
+ if(!t.length&&k==="oven"&&curDev==="haier"&&(gorModeV(b)||{}).auto)t.push(220); // program „Chleb” kończy w 220°C
  if(!t.length)t.push(...[...b.bakeNote.matchAll(/(\d{3})(?:–\d{3})?°C/g)].map(a=>+a[1]));
  if(last<0){cur.view.forEach((x,i)=>{if(!/^(Czy już|Przygotuj wcześniej|Włącz piekarnik)/.test(x)&&/(?<![a-ząćęłńóśźż])(piecz|wstaw|włóż do piek|zamknij)/i.test(x))last=i});if(last<0)last=cur.view.length-1}
  if(k==="oven"&&!t.length)return cur.need=null;const plus=b.bakeNote.match(/(\d+) min[^+]*\+ \d+–(\d+) min/);return cur.need={k,t,last,min:plus?+plus[1]+ +plus[2]:(minOf(b.bakeNote)||[0,0])[1],yeast:b.family==="yeast"}}
@@ -1652,7 +1657,21 @@ const HAI={
  gd:{img:"gd",name:"Konwencjonalny",opis:"górna i dolna grzałka",lvl:"2. poziom"},
  gdp:{img:"gd",name:"Konwencjonalny",opis:"górna i dolna grzałka",lvl:"2. poziom",steam:1},
  pizza:{img:"pizza",name:"Konwekcja + termoobieg",opis:"obie grzałki i wentylator",lvl:"1. poziom",fan:1},
- dw:{img:"dw",name:"Grzanie dolne + termoobieg",opis:"dolna grzałka i wentylator",lvl:"1. poziom",fan:1}};
+ dw:{img:"dw",name:"Grzanie dolne + termoobieg",opis:"dolna grzałka i wentylator",lvl:"1. poziom",fan:1},
+ // Programy z wyborem na karcie (prefs["hv_"+id]: "konw" = Konwencjonalny, "prog" = program „Chleb”, brak = domyślny)
+ soft:{img:"soft",name:"Soft+",opis:"najpierw grzałki, po 20 minutach dołącza wentylator",lvl:"2. poziom",fan:1},
+ multi:{img:"multi",name:"Wielopoziomowo",opis:"gorące powietrze",lvl:"2. poziom",dT:-20},
+ prog:{img:"chleb",name:"Chleb",opis:"program automatyczny",lvl:"2. poziom",auto:1}};
+// Soft+: tylko ciasta pieczone dłużej niż ok. 38 min (przy krótszych wentylator prawie nie zdąży zadziałać); bez biszkoptów, sernika i mas jajecznych, bo nawiew im szkodzi
+const HAI_SOFT=new Set("babka paska strucla_makowa placek_kruszonka babka_piaskowa banana_bread marchewkowe murzynek piernik ciasto_jogurtowe baranek".split(" "));
+// Wielopoziomowo: zwarte ciastka, temperatura −20°C (reguła dla termoobiegu, szacunek); bez lekkich i lejących ciast
+const HAI_MULTI=new Set("pierniczki kruche_ciastka cookies biscoff krakersy taralli cantucci rogaliki_serowe paluszki_serowe tartaletki".split(" "));
+// Program „Chleb” (65/100/220°C, 100 g wody na dno, zimny piekarnik) – tylko do wyboru; w instrukcji przepis z mąki pszennej, dla bezglutenowych NIESPRAWDZONY
+const HAI_PROG=new Set("chleb_tostowy chleb_jasny chleb_gryczany chleb_ziarnisty chleb_owsiany chleb_proteinowy".split(" "));
+function haiVar(b,m){if(curDev!=="haier"||!m)return m;const v=prefs["hv_"+b.id];if(v==="prog"&&HAI_PROG.has(b.id))return HAI.prog;
+ return v==="konw"?m:HAI_SOFT.has(b.id)?HAI.soft:HAI_MULTI.has(b.id)?HAI.multi:m}
+// Obniżenie temperatury pieczenia o dT wybranego trybu (tekst noty i kroków)
+const haiT=(b,x)=>{const m=curDev==="haier"&&gorModeV(b);return m&&m.dT?String(x).replace(/(\d{3})(?=\s*°C)/g,(_,t)=>+t+m.dT):x};
 const HAI_ID=Object.assign({},GOR_ID,{pinsa:"pizza",focaccia:"pizza",lasagne:"pizza",quiche:"dw",tarta:"dw",szarlotka:"dw",crostata:"dw",mazurek:"gd",placek_kruszonka:"gd"});
 // Przepisy z temperaturą ponad HAI_MAX: mnożnik czasu przy 240°C (szacunek)
 const HAI_SLOW={pizza_neapol:1.5,pita:1.35,pinsa:1.1};
@@ -1675,32 +1694,36 @@ const NO_OVEN=/smaż|patelni|^gotowanie|na parze|gofrownic|rondel|^olej/i;
 const isGor=()=>isOven(curDev);
 function gorMode(b){const O=OV(),M=O.modes();if(b.ovenAlt)return M[b.ovenAlt.mode];return NO_OVEN.test(b.bakeNote||"")?null:M[O.ids[b.id]||"gd"]}
 // Tryb z wybranym wariantem pary (prefs[OV().steam]): „para” = woda w głębokiej blasze na poziomie pan, wypiek na top; „bez” = bez pary
-function gorModeV(b){const m=gorMode(b);if(!m||!m.steam)return m;return prefs[OV().steam]==="bez"?Object.assign({},m,{name:m.name.replace(" + para",""),steam:0}):Object.assign({},m,{lvl:OV().top+". poziom"})}
+function gorModeV(b){const m0=gorMode(b),m=haiVar(b,m0);if(m!==m0||!m||!m.steam)return m;return prefs[OV().steam]==="bez"?Object.assign({},m,{name:m.name.replace(" + para",""),steam:0}):Object.assign({},m,{lvl:OV().top+". poziom"})}
 // Temperatury ponad możliwości piekarnika (np. po ocenach „Jak wyszło?”) przycięte do OVENS[..].max
 const capT=x=>{const M=isOven(curDev)&&OV().max;return M?x.replace(/(?<![–\d])(\d{3})(?=\s*°C)/g,(z,t)=>+t>M?String(M):z):x};
 // Tekst kroków drożdżowych (ovenPlan) w wersji pod Gorenje
 function gorNote(note,b){if(curDev==="air"&&!b.device&&devFit(b,"air").ok!=="no"){const A=AIR_SET[b.id];if(A)return `frytkownica beztłuszczowa Xiaomi, tryb ręczny ${A[0]}°C, ok. ${A[1]}–${A[2]} min, w połowie obróć (sprawdzaj wcześniej)`;const T=tOf(note),mm=minOf(note);return `frytkownica beztłuszczowa Xiaomi, tryb ręczny ${Math.min(200,T?T-20:180)}°C${mm?`, ok. ${Math.round(mm[0]*.7)}–${Math.round(mm[1]*.7)} min`:""} (sprawdzaj wcześniej)`}
  if(!isGor())return note;const m=gorModeV(b);if(!m)return note;
+ if(m.auto)return "piecz w programie „Chleb” – piekarnik sam zmienia temperaturę i pilnuje czasu";
  const where=`blacha na ${m.lvl.replace(/poziom$/,"poziomie")}${m.steam?` (woda w głębokiej blasze pod spodem, na ${OV().pan}. poziomie)`:""}`;
  let n=note.replace(/, góra–dół bez termoobiegu/,"").replace(/środkowa półka/,where).replace(/, z parą przez [^(]*\(metalowa blaszka z wrzątkiem na dnie piekarnika\)( – skórka zostaje cienka i miękka)?/,"").replace(/, z parą na początku/,"");
  if(curDev==="haier"){const f=HAI_SLOW[b.id];if(f)n=n.replace(/jak najwyższa temperatura piekarnika \([^)]*\)/,`${HAI_MAX}°C`).replace(/(\d+)–(\d+) min/,(_,a,c)=>`${Math.round(a*f)}–${Math.round(c*f)} min`);n=capT(n)}
  return `piecz w trybie „${m.name}”, ${n}`}
 function gorCard(b){if(!isGor())return "";let m=gorMode(b);
  // Pieczywo z parą: dwa warianty do wyboru (wspólne dla domu): „para” = głęboka blacha-szuflada z wodą na 2. poziomie, bułki na 3.; „bez” = bez pary, 2. poziom
- const canSteam=m&&m.steam,noSteam=canSteam&&prefs[OV().steam]==="bez";m=gorModeV(b);const O=OV(),hai=curDev==="haier";
- const seg=canSteam?`<div class="seg" role="group" aria-label="Para"><button type="button" data-gsteam="para" aria-pressed="${!noSteam}">Pieczenie z parą</button><button type="button" data-gsteam="bez" aria-pressed="${noSteam}">Pieczenie bez pary</button></div>`:"";
+ const canSteam=m&&m.steam,noSteam=canSteam&&prefs[OV().steam]==="bez";m=gorModeV(b);const prog=!!(m&&m.auto),two=curDev==="haier"&&(HAI_SOFT.has(b.id)||HAI_MULTI.has(b.id)),konw=two&&m===HAI.gd;const O=OV(),hai=curDev==="haier";
+ const seg=canSteam?`<div class="seg${hai&&HAI_PROG.has(b.id)?" hv":""}" role="group" aria-label="Para"><button type="button" data-gsteam="para" aria-pressed="${!noSteam&&!prog}">Pieczenie z parą</button><button type="button" data-gsteam="bez" aria-pressed="${noSteam&&!prog}">Pieczenie bez pary</button>${hai&&HAI_PROG.has(b.id)?`<button type="button" data-hv="prog" aria-pressed="${prog}">Program „Chleb” (próba)</button>`:""}</div>`:two?`<div class="seg hv" role="group" aria-label="Tryb pieczenia"><button type="button" data-hv="" aria-pressed="${!konw}">${HAI_SOFT.has(b.id)?"Soft+":"Wielopoziomowo"}</button><button type="button" data-hv="konw" aria-pressed="${konw}">Konwencjonalny</button></div>`:"";
  if(!m)return `<div class="ovencard"><div><b>${DEVS[curDev].short}</b><span>Ten przepis nie używa piekarnika (patelnia, garnek, gofrownica lub para).</span></div></div>`;
- const stages=[...new Set(capT(String(b.ovenAlt?b.ovenAlt.note:b.bakeNote)).match(/\d{3}°C/g)||[])];const hot=O.hot()[b.id],T=Math.min(O.max||999,tOf(b.ovenAlt?b.ovenAlt.note:b.bakeNote)),lv=parseInt(m.lvl)||2;
+ const stages=[...new Set(haiT(b,capT(String(b.ovenAlt?b.ovenAlt.note:b.bakeNote))).match(/\d{3}°C/g)||[])];const hot=O.hot()[b.id],T=Math.min(O.max||999,tOf(haiT(b,b.ovenAlt?b.ovenAlt.note:b.bakeNote))),lv=parseInt(m.lvl)||2;
  const gap=O.n===4?14:12,yOf=n=>8+(O.n-n)*gap,shelves=Array.from({length:O.n},(_,i)=>O.n-i).map(n=>`<rect x="14" y="${yOf(n)}" width="72" height="3" rx="1.5" class="${n===lv?"sh on":"sh"}"/><text x="92" y="${yOf(n)+3}" class="sn">${n}</text>`).join("")+(m.steam?`<rect x="18" y="${yOf(O.pan)-5}" width="64" height="5" rx="2" class="wt"/>`:"");
  const oven=`<svg viewBox="0 0 104 72" class="ovsvg" role="img" aria-label="Poziom ${lv}${m.steam?`, blacha z wodą na poziomie ${O.pan}`:""}"><rect x="4" y="2" width="86" height="66" rx="8" class="ob"/>${shelves}</svg>`;
  const st=[`${hai?"Tryb":"Pokrętło trybu"}: ${O.ico(m.img,"inl2")} <b>${m.name}</b>${hai?` (${m.opis})`:""}`,`Temperatura: <b>${hot?hot.match(/\d{3}°C/)[0]:hai&&stages.length>1?stages.join(", potem "):T?T+"°C":"jak w przepisie"}</b>`,`Blacha: <b>${m.lvl}</b>`];
- if(m.steam){st.splice(0,0,hai?"Do zimnego piekarnika wsuń głęboką blachę na 1. poziom i wlej do niej 200–300 ml wody (więcej obniża temperaturę)":"Głęboką blachę (wysuwaną szufladę) wsuń na 2. poziom i wlej do niej 200–300 ml wody (więcej obniża temperaturę)");st[st.length-1]=hai?"Ciasto wstawisz na płytkiej blasze lub ruszcie na <b>3. poziom</b>, nad wodę":"Ciasto wstawisz na płytkiej blasze na <b>3. poziom</b>, nad wodę (nie na 4. – za blisko górnej grzałki)"}
- return `<div class="ovencard"><span class="itile">${O.ico(m.img,"big")}</span><div><b>Ustaw: ${m.name}${hai&&m.steam?" + woda w blasze":""}</b>
+ if(prog)st.splice(0,3,"Nie nagrzewaj piekarnika – program zaczyna od chłodnego","Wstaw blachę z chlebem na <b>2. poziom</b>","Wlej dokładnie 100 ml wody prosto na dno piekarnika",`Zamknij drzwi i wybierz program ${O.ico(m.img,"inl2")} <b>Chleb</b>`);
+ if(m.steam){st.splice(0,0,hai?"Zanim włączysz grzanie, wsuń głęboką blachę na 1. poziom i wlej do niej 200–300 ml wody (więcej obniża temperaturę)":"Głęboką blachę (wysuwaną szufladę) wsuń na 2. poziom i wlej do niej 200–300 ml wody (więcej obniża temperaturę)");st[st.length-1]=hai?"Ciasto wstawisz na płytkiej blasze lub ruszcie na <b>3. poziom</b>, nad wodę":"Ciasto wstawisz na płytkiej blasze na <b>3. poziom</b>, nad wodę (nie na 4. – za blisko górnej grzałki)"}
+ return `<div class="ovencard"><span class="itile">${O.ico(m.img,"big")}</span><div><b>Ustaw: ${prog?"program „Chleb”":m.name}${hai&&m.steam?" + woda w blasze":""}</b>
  ${seg}<div class="drow">${oven}${STEPS(st)}</div>
  ${hot?`<small>${hot}</small>`:""}
- ${m.steam?`<small>Nagrzewaj od razu w tym trybie${hai?"":" (bez „Szybkiego podgrzewania”)"}. W trakcie pieczenia nie otwieraj drzwi i nie dolewaj wody.</small>`:noSteam?`<small>Bez pary skórka wyjdzie trochę twardsza i grubsza – dlatego zwilżenie wodą przed pieczeniem i ściereczka po upieczeniu są tu szczególnie ważne.</small>`:hai?(hot?"":`<small>Nagrzewaj od razu w tym trybie, ok. 15 minut.</small>`):`<small>Rozgrzewanie: możesz użyć „Szybkiego podgrzewania”, ale przed włożeniem ciasta przełącz na tryb powyżej.</small>`}
- ${GOR_MULTI.has(b.id)?`<small>Dwie blachy naraz: ${hai?O.ico("multi","inl2")+" „Wielopoziomowo”":O.ico("gp","inl2")+" „Gorące powietrze”"}, temperatura o 20°C niższa, poziomy 1 i 3.</small>`:""}
- ${b.id==="lasagne"||b.id==="quiche"?`<small>Na koniec 3–5 min ${O.ico("grill","inl2")} „${hai?"Grill":"Duży grill"}” do zrumienienia sera${hai?" (moc L3, forma na 4. poziomie, drzwi zamknięte)":""}.</small>`:""}${hai&&m.fan&&!hot?`<small>${haiFan(b,b.ovenAlt?b.ovenAlt.note:b.bakeNote)}</small>`:""}${hai&&HAI_TIP[b.id]?`<small>${HAI_TIP[b.id]}</small>`:""}</div></div>`}
+ ${m.steam?`<small>Nagrzewaj od razu w tym trybie${hai?"":" (bez „Szybkiego podgrzewania”)"}. W trakcie pieczenia nie otwieraj drzwi i nie dolewaj wody.</small>`:prog?`<small>To próba: przepis producenta na ten program jest z mąki pszennej, z naszym ciastem nikt go nie sprawdził. Jeśli po programie chleb nie jest gotowy, dopiecz go w trybie „Konwencjonalny”. Nie dolewaj wody do gorącego piekarnika.</small>`:noSteam?`<small>Bez pary skórka wyjdzie trochę twardsza i grubsza – dlatego zwilżenie wodą przed pieczeniem i ściereczka po upieczeniu są tu szczególnie ważne.</small>`:hai?(hot?"":m===HAI.soft?`<small>Nagrzej piekarnik w trybie „Konwencjonalny”, ok. 15 minut. Po włożeniu ciasta przełącz na „Soft+”.</small>`:`<small>Nagrzewaj od razu w tym trybie, ok. 15 minut.</small>`):`<small>Rozgrzewanie: możesz użyć „Szybkiego podgrzewania”, ale przed włożeniem ciasta przełącz na tryb powyżej.</small>`}
+ ${m.dT?`<small>Temperatura jest o 20°C niższa niż w przepisie, bo nawiew piecze mocniej. Dwie blachy naraz: ten sam tryb i temperatura, poziomy 1 i 3.</small>`:GOR_MULTI.has(b.id)?`<small>Dwie blachy naraz: ${hai?O.ico("multi","inl2")+" „Wielopoziomowo”":O.ico("gp","inl2")+" „Gorące powietrze”"}, temperatura o 20°C niższa, poziomy 1 i 3.</small>`:""}
+ ${b.id==="lasagne"||b.id==="quiche"?`<small>Na koniec 3–5 min ${O.ico("grill","inl2")} „${hai?"Grill":"Duży grill"}” do zrumienienia sera${hai?" (moc L3, forma na 4. poziomie, drzwi zamknięte)":""}.</small>`:""}${hai&&m.fan&&!hot?`<small>${haiFan(b,b.ovenAlt?b.ovenAlt.note:b.bakeNote)}</small>`:""}${hai&&HAI_TIP[b.id]?`<small>${HAI_TIP[b.id]}</small>`:""}${hai&&haiRise(b)?`<div><small>Wyrastanie: ${O.ico("wyrastanie","inl2")} program „Wyrastanie” (40°C, 2. poziom), ciasto przykryte. Wyjmij je, zanim włączysz grzanie.</small></div>`:""}</div></div>`}
+// Program „Wyrastanie” 40°C: ciasta drożdżowe poza listkowanymi (masło by się roztopiło), pieczonymi na kamieniu (piekarnik grzeje się od początku) i wyrastaniem w lodówce
+const haiRise=b=>curDev==="haier"&&b.family==="yeast"&&!b.riseRoom&&!b.laminate&&!b.hotStone&&prefs.proof!=="cold"&&!!gorMode(b);
 // Urządzenie „na czym dziś?” – zapamiętane na tym telefonie (znajomi bez ustawień = Uniwersalnie, przepisy bez zmian)
 let curDev="uni";try{curDev=localStorage.getItem("gf_dev")||"uni"}catch(e){}
 // Przepisy pod air fryer mają też wersję do piekarnika (ovenVer) – włącza się po wybraniu Gorenje albo Haiera
