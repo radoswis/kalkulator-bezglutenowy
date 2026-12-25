@@ -160,7 +160,7 @@
    * @property {boolean} [sweet]  filtr smaku: tylko mąki neutralne i łagodne
    */
   // Papier do pieczenia zwykle wytrzymuje 220–250°C – powyżej kładziemy ciasto bez papieru
-  const NO_PAPER = c => c.dev === "air" || c.dev === "opti" ? "Formuj na papierze do pieczenia – łatwo je potem przełożysz." : "Formuj na cienkiej metalowej blaszce posmarowanej olejem i oprószonej mąką ryżową, bez papieru do pieczenia – zwykle wytrzymuje tylko 220–250°C, a tu jest goręcej.";
+  const NO_PAPER = c => c.dev === "air" || c.dev === "opti" ? "Formuj na papierze do pieczenia – łatwo je potem przełożysz." : "Formuj na cienkiej metalowej blaszce posmarowanej olejem i oprószonej mąką ryżową, bez papieru do pieczenia – zwykle wytrzymuje tylko 220–250°C, a " + (c.dev === "haier" ? "blacha grzeje się tu długo w 240°C." : "tu jest goręcej.");
   /** @type {Bake[]} */
   const BAKES = [
     // RHEO_POURABLE_HIGH_HYDRATION
@@ -211,7 +211,7 @@
       afterBake: c => {
         const n = c.dev === "air" ? Math.max(1, Math.round(c.pcs * c.pw / 100)) : c.pcs, k = c.dev === "air" ? (c.pcs * c.pw) / (n * 150) : c.pw / 150;
         const mush = Math.round(n * 100 * k / 5) * 5, onion = Math.round(n * 25 * k / 5) * 5, cheese = Math.round(n * 50 * k / 5) * 5;
-        const bake = c.dev === "gorenje" ? "Zapiekaj w trybie „Górna i dolna grzałka”, 220°C, 2. poziom, ok. 8 minut, a na koniec włącz na 2 minuty „Duży grill”, żeby ser się zrumienił." : "Zapiekaj w 220°C przez 8–10 minut, aż ser się roztopi i zrumieni.";
+        const bake = c.dev === "gorenje" ? "Zapiekaj w trybie „Górna i dolna grzałka”, 220°C, 2. poziom, ok. 8 minut, a na koniec włącz na 2 minuty „Duży grill”, żeby ser się zrumienił." : c.dev === "haier" ? "Zapiekaj w trybie „Górna i dolna grzałka”, 220°C, 2. poziom, ok. 8 minut, a na koniec przestaw blachę na 3. poziom i włącz na 2 minuty „Grill”, żeby ser się zrumienił (drzwi zamknięte)." : "Zapiekaj w 220°C przez 8–10 minut, aż ser się roztopi i zrumieni.";
         return [
           "Od razu przełóż bułki na kratkę i przykryj czystą ściereczką. Para zostanie pod spodem i skórka zmięknie jak w bułkach z budki. Studź co najmniej 30 minut – na ciepło miąższ jest jeszcze kleisty.",
           `Na zapiekanki (${pl(n, "bułka", "bułki", "bułek")}): ${mush} g pieczarek pokrój w plasterki, a ${onion} g cebuli w drobną kostkę. Podsmaż je na łyżce masła na dużym ogniu przez 8–10 minut, aż odparuje woda, i dopraw solą oraz pieprzem.`,

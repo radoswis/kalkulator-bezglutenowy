@@ -41,7 +41,7 @@ const OK = new Set(fs.readFileSync(path.join(__dirname, "slownik.txt"), "utf8").
     await pg.waitForFunction(() => typeof cookView === "function" && typeof BAKES !== "undefined");
     const T = await pg.evaluate(async () => {
       const out = [];
-      for (const [d, m] of [["uni", false], ["gorenje", true], ["air", false]]) {
+      for (const [d, m] of [["uni", false], ["gorenje", true], ["haier", false], ["air", false]]) {
         setDev(d); useMum = m;
         for (const b of BAKES) {
           const s = document.getElementById("bake"); s.value = b.id; s.dispatchEvent(new Event("change"));

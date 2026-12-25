@@ -5,7 +5,7 @@ Liczy proporcje ponad 130 bezglutenowych przepisów (obecnie 137: 52 drożdżowe
 Co jeszcze potrafi:
 - wartości odżywcze ciasta (100 g, 1 sztuka, całość),
 - tryb „Gotuj krok po kroku” z minutnikami,
-- ustawienia dla urządzeń: piekarnik Gorenje, air fryer, OptiGrill, frytkownica, kuchenka, robot Bosch MUM5,
+- ustawienia dla urządzeń: piekarniki Gorenje i Haier, air fryer, OptiGrill, frytkownica, kuchenka, robot Bosch MUM5,
 - własna spiżarnia każdego użytkownika (w domu można ją dzielić kodem), wyszukiwanie mąk w Open Food Facts, skaner kodu kreskowego i zdjęcie etykiety,
 - ocena „Jak wyszło?”, która poprawia przepis przy następnym razie.
 

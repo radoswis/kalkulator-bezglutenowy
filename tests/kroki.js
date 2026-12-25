@@ -28,7 +28,8 @@ async function launch() {
 const MIX = /wyrabiaj|zagnieć|zagniataj|ubij|utrzyj|zmiksuj|wymieszaj|^MUM5:/i;
 const BAKE = /^(?!Uwaga)(?!.*(nagrzej|rozgrzej|włącz|przygotuj)).*(\bpiecz(?!eni)|\bsmaż|^na koniec|wstaw do piekarnika|gotuj partiami|odsmaż)/i;
 const AFTER = /lukier|polew|krem|nadzieni|farsz|glazur|sos|syrop|posyp|lukrem|po upieczeniu|kajmak|bit[ąa] śmietan|do podania|podawaj/i;
-const DEVN = { air: "Air fryer", opti: "OptiGrill", fry: "Frytkownica", gorenje: "Gorenje" };
+const DEVN = { air: "Air fryer", opti: "OptiGrill", fry: "Frytkownica", gorenje: "Gorenje", haier: "Haier" };
+const OVEN = ["gorenje", "haier"];
 
 (async () => {
   let code = 1;
@@ -48,7 +49,7 @@ const DEVN = { air: "Air fryer", opti: "OptiGrill", fry: "Frytkownica", gorenje:
         for (const b of BAKES) {
           const s = document.getElementById("bake"); s.value = b.id; s.dispatchEvent(new Event("change"));
           await new Promise(r => setTimeout(r, 0));
-          res.push({ d, m, id: b.id, fit: ["uni", "stove", "gorenje"].includes(d) ? "yes" : devFit(b, d).ok, view: cookView(cur), miss: m ? (() => { const sp = mumSpec(b, cur.steps); if (!sp || sp.tool === "hand") return 0; const v = cookView(cur).join(" "); return sp.steps.filter((h, n) => n && sp.at[n] && !v.includes("MUM5: " + txt(h).replace(/\s*Czasy odliczysz minutnikiem.*$/, "").replace(/\.$/, ""))).length; })() : 0 });
+          res.push({ d, m, id: b.id, fit: ["uni", "stove", "gorenje", "haier"].includes(d) ? "yes" : devFit(b, d).ok, view: cookView(cur), miss: m ? (() => { const sp = mumSpec(b, cur.steps); if (!sp || sp.tool === "hand") return 0; const v = cookView(cur).join(" "); return sp.steps.filter((h, n) => n && sp.at[n] && !v.includes("MUM5: " + txt(h).replace(/\s*Czasy odliczysz minutnikiem.*$/, "").replace(/\.$/, ""))).length; })() : 0 });
         }
       }
       // „Wypróbowane”: bez ocen, dobra ocena, uwagi
@@ -68,7 +69,7 @@ const DEVN = { air: "Air fryer", opti: "OptiGrill", fry: "Frytkownica", gorenje:
     const idx = (s, fn) => s.map((x, i) => (fn(x) ? i : -1)).filter(i => i >= 0);
     for (const v of V) {
       if (v.tried) { add("oznaczenia i wersje", v.id); continue; }
-      if (v.d === "gorenje" && /_air$/.test(v.id) && v.view.some(x => /frytkownic|air fryer|kosz/i.test(x))) add("frytkownica w wersji do piekarnika", v.id);
+      if (OVEN.includes(v.d) && /_air$/.test(v.id) && v.view.some(x => /frytkownic|air fryer|kosz/i.test(x))) add("frytkownica w wersji do piekarnika", v.id);
       const s = v.view, d = v.d, key = `${v.id}/${d}${v.m ? "/MUM5" : ""}`;
       const bi = idx(s, x => BAKE.test(x) && !Object.values(DEVN).some(n => x.startsWith(n)));
       if (bi.length && s.some((x, i) => i > bi[0] && MIX.test(x) && !AFTER.test(x))) add("mieszanie po pieczeniu", key);
@@ -76,9 +77,9 @@ const DEVN = { air: "Air fryer", opti: "OptiGrill", fry: "Frytkownica", gorenje:
       if (mi.length && bi.length && Math.max(...mi) > bi[0]) add("MUM5 po pieczeniu", key);
       if (DEVN[d] && v.fit !== "no") {
         const ds = idx(s, x => x.startsWith(DEVN[d] + " – przygotuj"));
-        if (!ds.length && d !== "gorenje") add("brak kroku urządzenia", key);
+        if (!ds.length && !OVEN.includes(d)) add("brak kroku urządzenia", key);
         if (ds.length && bi.length && ds[0] > bi[0] && !s[bi[0]].startsWith("Gotuj")) add("urządzenie po pierwszym pieczeniu", key);
-        if (d !== "gorenje" && s.some(x => /piekarnik/i.test(x) && !x.startsWith(DEVN[d]))) add("„piekarnik” w innym urządzeniu", key);
+        if (!OVEN.includes(d) && s.some(x => /piekarnik/i.test(x) && !x.startsWith(DEVN[d]))) add("„piekarnik” w innym urządzeniu", key);
       }
       if (DEVN[d] && v.fit === "no" && !s[0].startsWith("Uwaga")) add("brak ostrzeżenia", key);
       if (new Set(s).size < s.length) add("duplikat kroku", key);
@@ -94,6 +95,10 @@ const DEVN = { air: "Air fryer", opti: "OptiGrill", fry: "Frytkownica", gorenje:
       if (s.filter(x => /^Na koniec: .*(sodow|obgotuj)/.test(x)).length) add("kąpiel w kroku pieczenia", key);
       if (d === "air" && v.fit !== "no" && s.some(x => /(ok\.|ustaw) 1–2 min/.test(x))) add("air fryer: za krótko", key);
       if (d === "air" && v.fit !== "no" && s.some(x => /^(smaż|rozgrzej olej)/i.test(x))) add("smażenie w oleju w air fryerze", key);
+      // Haier: najwyżej 240°C (instrukcja), bez opisów z Gorenje; Gorenje bez opisów Haiera
+      if (d === "haier" && s.some(x => [...x.matchAll(/(?<![–\d])(\d{3})\s*°C/g)].some(m => +m[1] > 240))) add("Haier: ponad 240°C", key);
+      if (d === "haier" && s.some(x => /Gorenje|Pokrętło|Duży grill|\$\{/i.test(x))) add("Haier: opis innego piekarnika", key);
+      if (d === "gorenje" && s.some(x => /Haier|\$\{/.test(x))) add("Gorenje: opis innego piekarnika", key);
       if (v.miss) add("punkt karty MUM5 bez kroku", key);
     }
     console.log(`Kroki: ${V.length} kombinacji, błędy JS: ${errs.length}`);

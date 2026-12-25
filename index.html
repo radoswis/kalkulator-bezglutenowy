@@ -386,7 +386,7 @@ li.mumli{color:var(--accent)}
 .tube u{position:absolute;left:0;right:0;border-top:2px dashed var(--warn)}.tube .mx{bottom:82%}.tube .mn{bottom:70%}
 .batch{display:inline-flex;gap:3px}.batch i{width:12px;height:12px;border-radius:50%;border:2px solid var(--gold)}
 .itile{flex:none;width:64px;height:64px;border-radius:16px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
-.itile img{width:44px;height:auto}.inl2{width:24px;height:auto;vertical-align:middle;border-radius:5px;background:#fff;padding:2px}
+.itile img{width:44px;height:auto}.itile .big{width:46px;height:46px}.inl2{width:24px;height:auto;vertical-align:middle;border-radius:5px;background:#fff;padding:2px}
 .ovsvg{flex:none;width:104px;height:72px}.ovsvg .ob{fill:var(--surface);stroke:var(--muted);stroke-width:2}.ovsvg .sh{fill:var(--line)}.ovsvg .sh.on{fill:var(--accent)}
 .ovsvg .sn{font-size:9px;fill:var(--muted)}.ovsvg .wt{fill:#85B7EB}
 /* v2.21.1: w zainstalowanej aplikacji (PWA) treść zaczyna się pod paskiem stanu Androida */
@@ -790,7 +790,7 @@ document.addEventListener("click",e=>{const fq=e.target.closest("[data-fbq]");
  const tb=e.target.closest("[data-taste]");if(tb){prefs.taste=tb.dataset.taste;save();calc();return}
  const pb=e.target.closest("[data-proof]");if(pb){prefs.proof=pb.dataset.proof;save();calc();return}
  const pf=e.target.closest("[data-psyform]");if(pf){prefs.psyForm=pf.dataset.psyform;save();calc();return}
- const gs=e.target.closest("[data-gsteam]");if(gs){prefs.gorSteam=gs.dataset.gsteam;save();calc();return}
+ const gs=e.target.closest("[data-gsteam]");if(gs){prefs[OV().steam]=gs.dataset.gsteam;save();calc();return}
  const r2=e.target.closest("[data-rise2]");if(r2){prefs.rise2=r2.dataset.rise2==="1";save();calc();return}
  const a=e.target.closest("[data-add]");if(a){a.dataset.add.split(",").forEach(id=>sel.add(id));save();renderPantry();calc();return}const c=e.target.closest(".chip[data-id]");if(!c)return;src="pantry";const id=c.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);c.setAttribute("aria-pressed",sel.has(id));save();calc()});
 
@@ -903,7 +903,7 @@ function calc(){syncTex();setTimeout(renderTabs,0);
   ...(b.doneness?[`${/smaż|patelnia/i.test(b.bakeNote)?"Czy już gotowe?":"Czy już upieczone?"} ${b.doneness}`+(steamGor?" Spód blady? Wyjmij blachę z wodą (uważaj na parę), przesuń bułki na 2. poziom i dopiecz 3–5 minut.":"")]:[])];
  {const uni=(()=>{try{return curDev==="uni"||curDev==="stove"}catch(e){return true}})();
   if(uni&&/z parą/.test(b.bakeNote)){const j=steps.findIndex(x=>/włącz piekarnik/.test(x));if(j>=0)steps[j]+=" Na dno piekarnika od razu wstaw pustą METALOWĄ blaszkę – tuż po włożeniu ciasta wlejesz do niej szklankę wrzątku (uważaj na parę). Nie używaj szkła ani ceramiki: rozgrzane mogą pęknąć od wody."}}
- if(b.hotStone&&!["air","opti","fry"].includes(curDev)){const j=steps.findIndex(x=>/Po około 30 minutach włącz piekarnik/.test(x));if(j>=0)steps[j]=steps[j].replace(/Po około 30 minutach włącz piekarnik[^.]*\./,(cold?"Zaraz po wyjęciu z lodówki":"Już teraz")+" włącz piekarnik na najwyższą temperaturę, z kamieniem lub odwróconą blachą w środku – muszą się grzać co najmniej 45 minut.")}
+ if(b.hotStone&&!["air","opti","fry"].includes(curDev)){const j=steps.findIndex(x=>/Po około 30 minutach włącz piekarnik/.test(x));if(j>=0)steps[j]=steps[j].replace(/Po około 30 minutach włącz piekarnik[^.]*\./,(cold?"Zaraz po wyjęciu z lodówki":"Już teraz")+" włącz piekarnik na "+(curDev==="haier"?HAI_MAX+"°C":"najwyższą temperaturę")+", z kamieniem lub odwróconą blachą w środku – muszą się grzać co najmniej 45 minut.")}
  const loaf=cl==="RHEO_FREE_STANDING_LOAF"||["chleb_tostowy","babka","chalka"].includes(b.id)||/chleb/.test(b.id);
  if(loaf)steps.push((pour||b.id==="babka"?"Wyjmij z formy i studź na kratce ":"Przełóż na kratkę (z formy najpierw wyjmij) i studź ")+"co najmniej 2 godziny przed krojeniem. Miąższ bezglutenowy ścina się dopiero podczas studzenia; pokrojony na ciepło będzie kleisty.");
  if(b.afterBake)steps.push(...[].concat(b.afterBake({pcs,pw,dev:(()=>{try{return curDev}catch(e){return "uni"}})()})));
@@ -1063,7 +1063,7 @@ function withMilk(st,r){const l=(r.lines||[]).find(x=>x.key==="milkpow");if(!l)r
  return st.map((x,k)=>k===i?x+` Razem z mąkami wsyp mleko w proszku (${l.grams} g).`:x)}
 function renderPastry(r,b,D){
  // przepis z wersjami na urządzenia (np. nuggetsy): od b.devFrom kroki dla wybranego urządzenia
- {const k=(()=>{try{return curDev==="gorenje"?"oven":curDev}catch(e){return "uni"}})(),alt=b.devSteps&&b.devSteps(k);if(alt)r=Object.assign({},r,{steps:[...r.steps.slice(0,b.devFrom),...alt]})}
+ {const k=(()=>{try{return isOven(curDev)?"oven":curDev}catch(e){return "uni"}})(),alt=b.devSteps&&b.devSteps(k);if(alt)r=Object.assign({},r,{steps:[...r.steps.slice(0,b.devFrom),...alt]})}
  r=Object.assign({},r,{steps:withMilk(withPreheat(r.steps),r)});
  cur={id:b.id,title:b.name,steps:r.steps,lines:r.lines,pcs:pcsOf(b,D),k:D/defaultDough(b)};
  const p=r.profile,t=p.target;
@@ -1153,23 +1153,23 @@ function cookView(c){const b=BAKES.find(x=>x.id===c.id);let s=[...c.steps];if(!b
    s[j]=y.replace(/\s*$/,"")+" MUM5: "+t.replace(/\.$/,"")+"."});
   const dm=s.findIndex(x=>/^Do misy MUM5/.test(x)),at0=dm>=0&&(first<0||dm<first)?dm:first<0?0:first;
   s.splice(at0,0,`MUM5: załóż ${{hak:"hak do zagniatania",flexi:"końcówkę Profi Flexi",whisk:"końcówkę do ubijania"}[m.tool]}. Składniki odważ wcześniej na dokładnej wadze (co 1 g).`+(left.length?" "+left.map(x=>x.replace(/\.$/,"")).join("; ")+".":""))}}
- const k=curDev;if(k==="uni"||k==="stove")return cap(s);const f=k==="gorenje"?{ok:"yes"}:devFit(b,k),h=devCard(b);if(!h)return cap(s);
+ const k=curDev;if(k==="uni"||k==="stove")return cap(s);const f=isOven(k)?{ok:"yes"}:devFit(b,k),h=devCard(b);if(!h)return cap(s);
  const d=document.createElement("div");d.innerHTML=h;const card=d.querySelector(".ovencard"),body=card&&card.querySelector(":scope>div:last-child");if(!body)return cap(s);
- const name=k==="gorenje"?"Gorenje":DEVS[k].short;
+ const name=DEVS[k].short;
  if(f.ok==="no"){s.unshift(`Uwaga – ${name}: `+[...body.children].map(x=>txt(x.innerHTML).replace(/\.$/,"")).filter(Boolean).join(". ").replace(new RegExp("^"+name+": "),"")+".");return cap(s)}
  const li=[...body.querySelectorAll("li")].map(x=>txt(x.innerHTML).replace(/\.$/,"")),facts=[...body.querySelectorAll(".facts span")].map(x=>x.textContent.trim()).filter(Boolean),why=[...body.querySelectorAll(":scope>span")].map(x=>txt(x.innerHTML)),tip=[...body.querySelectorAll(":scope>small")].map(x=>txt(x.innerHTML));
  if(!li.length&&!facts.length&&!tip.length)return cap(s);
  const gT=body.querySelector(".frygauge svg"),fryT=gT?tOf((gT.getAttribute("aria-label")||"").replace(/(\d{3}) stopni/,"$1°C")):0,devT=fryT||tOf(li.join(" "));
  const whyHasT=why.some(x=>/\d{3}°C/.test(x));
  // --- urządzenie: słowa i nagrzewanie
- if(k!=="gorenje"){const w=k==="fry"?"nagrzej olej we frytkownicy":k==="air"?"włącz air fryer":"włącz OptiGrill";s=s.map(x=>x.replace(/(włącz|nagrzej|rozgrzej) piekarnik( do \d{3}\s*°C)?/gi,w).replace(/przygotuj (patelnię|air fryer)/gi,k==="fry"?"przygotuj frytkownicę":k==="air"?"przygotuj air fryer":"przygotuj OptiGrill").replace(/nagrzej olej –/gi,k==="fry"?"nagrzej olej we frytkownicy –":"przygotuj urządzenie –"))}
+ if(!isOven(k)){const w=k==="fry"?"nagrzej olej we frytkownicy":k==="air"?"włącz air fryer":"włącz OptiGrill";s=s.map(x=>x.replace(/(włącz|nagrzej|rozgrzej) piekarnik( do \d{3}\s*°C)?/gi,w).replace(/przygotuj (patelnię|air fryer)/gi,k==="fry"?"przygotuj frytkownicę":k==="air"?"przygotuj air fryer":"przygotuj OptiGrill").replace(/nagrzej olej –/gi,k==="fry"?"nagrzej olej we frytkownicy –":"przygotuj urządzenie –"))}
  const RISE=/odstaw|wyrast|napusz|urosn|urośnie/i,PRE=/(włącz|nagrzej|rozgrzej) (air fryer|optigrill|olej|piekarnik|gofrownic|patelni)|przygotuj (air|optigrill)/i,BK=/\b(?:pod)?piecz(?!eni)|\bsmaż|^na koniec|\bgofrownic|\bgrill|odsmaż|\bsusz w/i;
  const F=s.findIndex(x=>BK.test(x)&&!PRE.test(x)&&!/^po upiecz/i.test(x)),nb=new Set(s.filter(x=>BK.test(x)).flatMap(x=>[...x.matchAll(/(\d{3})\s*°C/g)].map(m=>m[1]))).size;
- let i,afterRise="";if(k==="gorenje"){i=s.findIndex(x=>PRE.test(x));if(i<0||(F>=0&&i>F))i=F<0?s.length:b.family==="pastry"&&/\d{3}°C/.test(s[F])?preheatIdx(s,F):F;
+ let i,afterRise="";if(isOven(k)){i=s.findIndex(x=>PRE.test(x));if(i<0||(F>=0&&i>F))i=F<0?s.length:b.family==="pastry"&&/\d{3}°C/.test(s[F])?preheatIdx(s,F):F;
   // „Po około 30 minutach włącz piekarnik” jest w kroku wyrastania – przygotowanie piekarnika dopiero PO nim, nie przed
   else if(RISE.test(s[i])&&/Po około \d+ minutach/.test(s[i])){afterRise="W trakcie wyrastania, gdy zadzwoni minutnik „włącz piekarnik”: ";i++}}else{i=F<0?s.length:F;if(F>0&&PRE.test(s[F-1])&&!/odstaw|wyrast|napusz|przykryj/i.test(s[F-1]))i=F-1}
  if(k==="air"||k==="opti"){for(let j=0;j<i;j++)s[j]=s[j].replace(/(Po około \d+ minutach )?(włącz|nagrzej|rozgrzej) (air fryer|optigrill)[^.]*\.\s*/i,"");const n0=s.length;s=s.filter((x,j)=>x.trim()||j>=i);i-=n0-s.length}
- if(k!=="gorenje"){s=s.map(x=>x.replace(/^Na koniec:.*(piekarnik|patelni|kamieni).*$/i,`Na koniec: ${name} – jak w kroku przygotowania.`).replace(/piekarnika/gi,"urządzenia").replace(/piekarniku/gi,"urządzeniu").replace(/piekarnik/gi,"urządzenie"));
+ if(!isOven(k)){s=s.map(x=>x.replace(/^Na koniec:.*(piekarnik|patelni|kamieni).*$/i,`Na koniec: ${name} – jak w kroku przygotowania.`).replace(/piekarnika/gi,"urządzenia").replace(/piekarniku/gi,"urządzeniu").replace(/piekarnik/gi,"urządzenie"));
   // temperatury i czasy w krokach pieczenia przeliczone pod urządzenie (zamiast dopisku „są do piekarnika”)
   const own=b.device===k;for(let j=i;j<s.length;j++){if(own||whyHasT||(k==="air"&&AIR_SET[b.id])||!BK.test(s[j])||/^Na koniec/.test(s[j])||!/\d{3}\s*°C/.test(s[j]))continue;
    // przeliczamy tylko zdania o pieczeniu: chłodzenie, studzenie i smażenie w oleju zostają bez zmian
@@ -1182,9 +1182,9 @@ function cookView(c){const b=BAKES.find(x=>x.id===c.id);let s=[...c.steps];if(!b
    if(j>=0)s[j]=A?`Posmaruj z wierzchu olejem i piecz partiami w ${A[0]}°C ${A[1]}–${A[2]} minut, w połowie obróć, aż będą złote. ${b.id==="panierka"?"Mięso w środku musi mieć co najmniej 70°C (drób 74°C) i nie może być różowe.":"Przełam pierwszą sztukę – środek ma być suchy, nie surowy."}`
     :"Piecz w zamkniętym OptiGrillu 2–4 minuty, bez obracania, aż pojawią się brązowe plamki."}}
  // --- jeden krok przygotowania urządzenia
- let prep=afterRise+`${name} – przygotuj: `+(why.length?why.join(" ")+" ":"")+(whyHasT?"":(fryT?`termostat ${fryT}°C. `:"")+(li.length?(nb>1&&k!=="gorenje"?"tryb ręczny – temperaturę i czas ustawiaj według kolejnych kroków. ":li.map((x,j)=>j?x.charAt(0).toLowerCase()+x.slice(1):x).join(", ")+". "):"")+(facts.length?facts.join(", ")+". ":""))+(nb>1&&k==="gorenje"?"Przepis ma kilka etapów pieczenia – temperaturę zmieniaj według kolejnych kroków. ":"")+tip.join(" ");
- if(nb>1&&k==="gorenje"&&F>=0){const t1=(s[F].match(/(\d{3})\s*°C/)||[])[1];if(t1)prep=prep.replace(/temperatura: \d{3}°C/,`temperatura na start: ${t1}°C`)}
- s.splice(i,0,prep.trim());return cap(s)}
+ let prep=afterRise+`${name} – przygotuj: `+(why.length?why.join(" ")+" ":"")+(whyHasT?"":(fryT?`termostat ${fryT}°C. `:"")+(li.length?(nb>1&&!isOven(k)?"tryb ręczny – temperaturę i czas ustawiaj według kolejnych kroków. ":li.map((x,j)=>j?x.charAt(0).toLowerCase()+x.slice(1):x).join(", ")+". "):"")+(facts.length?facts.join(", ")+". ":""))+(nb>1&&isOven(k)?"Przepis ma kilka etapów pieczenia – temperaturę zmieniaj według kolejnych kroków. ":"")+tip.join(" ");
+ if(nb>1&&isOven(k)&&F>=0){const t1=(s[F].match(/(\d{3})\s*°C/)||[])[1];if(t1)prep=prep.replace(/temperatura: \d{3}°C/,`temperatura na start: ${t1}°C`)}
+ s.splice(i,0,prep.trim());return cap(s.map(capT))}
 // „Przygotuj wcześniej” (prep.js): pierwszy krok gotowania i ramka nad krokami przepisu
 const PREP_T="Przygotuj wcześniej";
 function prepOf(){try{const b=BAKES.find(x=>x.id===cur.id);return GFPrep.prepList({id:cur.id,unit:b.unit,lines:cur.lines,view:cookView(cur),k:cur.k,dev:curDev})}catch(e){return[]}}
@@ -1642,37 +1642,68 @@ const GOR_ID={
  // niskie ciasta drożdżowe (instrukcja: dolna grzałka i wentylator)
  placek_kruszonka:"dw"};
 const GOR_HOT={pizza_neapol:"Ustaw 300°C (maksimum). Blachę lub kamień rozgrzewaj razem z piekarnikiem co najmniej 30 min; piecz 5–7 min.",pinsa:"Ustaw 280°C, blacha rozgrzana razem z piekarnikiem; podpiecz 5 min, dodaj dodatki i piecz jeszcze 4–5 min.",pita:"Ustaw 280°C, blacha rozgrzana razem z piekarnikiem; 4–5 min."};
+// Haier HWO60SM5B9BH (instrukcja ang. str. 14–16: tryby, poziomy liczone od dołu, zalecane temperatury). Symbole rysowane w HAI_SVG.
+// Conventional: 2. poziom | Convection + Fan: pizza, focaccia, 240°C, 1. poziom | Bottom heating + Fan: tarty, 1. poziom | Multi-level: 1. i 3. poziom.
+// Najwyższa temperatura podana w instrukcji to 240°C (HAI_MAX); maksimum skali NIEPOTWIERDZONE (sklepy i serwisy podają 240 albo 250°C).
+// Para: blacha z wodą na 1. poziomie, wypiek na 3. – układ jak dla Gorenje, instrukcja opisuje wodę tylko przy programie „Bread”. NIE wlewać wody do gorącego piekarnika.
+const HAI_MAX=240;
+const HAI={
+ gd:{img:"gd",name:"Górna i dolna grzałka",en:"Conventional",lvl:"2. poziom"},
+ gdp:{img:"gd",name:"Górna i dolna grzałka + para",en:"Conventional",lvl:"2. poziom",steam:1},
+ pizza:{img:"pizza",name:"Grzałki i wentylator (pizza)",en:"Convection + Fan",lvl:"1. poziom"},
+ dw:{img:"dw",name:"Dolna grzałka i wentylator",en:"Bottom heating + Fan",lvl:"1. poziom"}};
+const HAI_ID=Object.assign({},GOR_ID,{pinsa:"pizza",focaccia:"pizza",quiche:"dw",tarta:"dw",szarlotka:"dw",crostata:"dw",mazurek:"gd",placek_kruszonka:"gd"});
+// Przepisy z temperaturą ponad HAI_MAX: mnożnik czasu przy 240°C (szacunek)
+const HAI_SLOW={pizza_neapol:1.5,pita:1.35,pinsa:1.1};
+const HAI_HOT_T="Ustaw 240°C (najwyższa temperatura podana w instrukcji; jeśli piekarnik pozwala na więcej, ustaw więcej i skróć czas). Blachę lub kamień rozgrzewaj razem z piekarnikiem co najmniej 45 min. Czas pieczenia jest wydłużony, bo przepis powstał dla wyższej temperatury – to szacunek, patrz na kolor brzegów.";
+const HAI_HOT={pizza_neapol:HAI_HOT_T,pita:HAI_HOT_T,pinsa:HAI_HOT_T};
+const HAI_SVG={gd:'<path d="M5 7h14M5 17h14"/>',dw:'<path d="M5 18h14"/><circle cx="12" cy="10" r="1.2"/><path d="M12 8.8c-2-3 1.5-4 2-2M13.2 10c3-2 4 1.5 2 2M12 11.2c2 3-1.5 4-2 2M10.8 10c-3 2-4-1.5-2-2"/>',
+ multi:'<circle cx="12" cy="12" r="1.2"/><path d="M12 10.8c-2-3 1.5-4 2-2M13.2 12c3-2 4 1.5 2 2M12 13.2c2 3-1.5 4-2 2M10.8 12c-3 2-4-1.5-2-2"/><circle cx="12" cy="12" r="8"/>',
+ grill:'<path d="M5 7l2 3 2-3 2 3 2-3 2 3 2-3 2 3"/>'};
+HAI_SVG.pizza='<path d="M5 4.5h14M5 19.5h14"/>'+HAI_SVG.multi.replace(/<circle cx="12" cy="12" r="8"\/>/,"");
+const haiIco=(k,c)=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3"/>${HAI_SVG[k]}</svg>`;
+// Piekarniki użytkownika: wspólny opis dla gorMode/gorNote/gorCard. Nowy piekarnik = wpis tutaj + DEVS, DEV_ORDER, DEV_SVG.
+// pan/top = poziom blachy z wodą / wypieku przy parze, n = liczba poziomów, steam = klucz w prefs
+const OVENS={
+ gorenje:{modes:()=>GOR,ids:GOR_ID,hot:()=>GOR_HOT,steam:"gorSteam",pan:2,top:3,n:4,ico:(k,c)=>c==="big"?`<img src="gorenje/${k}.png" alt="" width="52" height="47">`:`<img src="gorenje/${k}.png" alt="" class="${c}">`},
+ haier:{modes:()=>HAI,ids:HAI_ID,hot:()=>HAI_HOT,steam:"haiSteam",pan:1,top:3,n:5,max:HAI_MAX,ico:haiIco}};
+const isOven=k=>k==="gorenje"||k==="haier";
+const OV=()=>OVENS[curDev]||OVENS.gorenje;
 const GOR_MULTI=new Set("pierniczki kruche_ciastka cookies biscoff krakersy lamance taralli cantucci rogaliki_serowe paluszki_serowe biszkopty_tiramisu tartaletki muffinki muffinki_wytrawne gougeres parzone scones".split(" "));
 const NO_OVEN=/smaż|patelni|^gotowanie|na parze|gofrownic|rondel|^olej/i;
-const isGor=()=>curDev==="gorenje";
-function gorMode(b){if(b.ovenAlt)return GOR[b.ovenAlt.mode];return NO_OVEN.test(b.bakeNote||"")?null:GOR[GOR_ID[b.id]||"gd"]}
-// Tryb z wybranym wariantem pary (prefs.gorSteam): „para” = woda w głębokiej blasze na 2. poziomie, wypiek na 3.; „bez” = bez pary
-function gorModeV(b){const m=gorMode(b);if(!m||!m.steam)return m;return prefs.gorSteam==="bez"?Object.assign({},m,{name:m.name.replace(" + para",""),steam:0}):Object.assign({},m,{lvl:"3. poziom"})}
+const isGor=()=>isOven(curDev);
+function gorMode(b){const O=OV(),M=O.modes();if(b.ovenAlt)return M[b.ovenAlt.mode];return NO_OVEN.test(b.bakeNote||"")?null:M[O.ids[b.id]||"gd"]}
+// Tryb z wybranym wariantem pary (prefs[OV().steam]): „para” = woda w głębokiej blasze na poziomie pan, wypiek na top; „bez” = bez pary
+function gorModeV(b){const m=gorMode(b);if(!m||!m.steam)return m;return prefs[OV().steam]==="bez"?Object.assign({},m,{name:m.name.replace(" + para",""),steam:0}):Object.assign({},m,{lvl:OV().top+". poziom"})}
+// Temperatury ponad możliwości piekarnika (np. po ocenach „Jak wyszło?”) przycięte do OVENS[..].max
+const capT=x=>{const M=isOven(curDev)&&OV().max;return M?x.replace(/(?<![–\d])(\d{3})(?=\s*°C)/g,(z,t)=>+t>M?String(M):z):x};
 // Tekst kroków drożdżowych (ovenPlan) w wersji pod Gorenje
 function gorNote(note,b){if(curDev==="air"&&!b.device&&devFit(b,"air").ok!=="no"){const A=AIR_SET[b.id];if(A)return `frytkownica beztłuszczowa Xiaomi, tryb ręczny ${A[0]}°C, ok. ${A[1]}–${A[2]} min, w połowie obróć (sprawdzaj wcześniej)`;const T=tOf(note),mm=minOf(note);return `frytkownica beztłuszczowa Xiaomi, tryb ręczny ${Math.min(200,T?T-20:180)}°C${mm?`, ok. ${Math.round(mm[0]*.7)}–${Math.round(mm[1]*.7)} min`:""} (sprawdzaj wcześniej)`}
  if(!isGor())return note;const m=gorModeV(b);if(!m)return note;
- const where=`blacha na ${m.lvl.replace(/poziom$/,"poziomie")}${m.steam?" (woda w głębokiej blasze pod spodem, na 2. poziomie)":""}`;
+ const where=`blacha na ${m.lvl.replace(/poziom$/,"poziomie")}${m.steam?` (woda w głębokiej blasze pod spodem, na ${OV().pan}. poziomie)`:""}`;
  let n=note.replace(/, góra–dół bez termoobiegu/,"").replace(/środkowa półka/,where).replace(/, z parą przez [^(]*\(metalowa blaszka z wrzątkiem na dnie piekarnika\)( – skórka zostaje cienka i miękka)?/,"").replace(/, z parą na początku/,"");
+ if(curDev==="haier"){const f=HAI_SLOW[b.id];if(f)n=n.replace(/jak najwyższa temperatura piekarnika \([^)]*\)/,`${HAI_MAX}°C`).replace(/(\d+)–(\d+) min/,(_,a,c)=>`${Math.round(a*f)}–${Math.round(c*f)} min`);n=capT(n)}
  return `piecz w trybie „${m.name}”, ${n}`}
 function gorCard(b){if(!isGor())return "";let m=gorMode(b);
  // Pieczywo z parą: dwa warianty do wyboru (wspólne dla domu): „para” = głęboka blacha-szuflada z wodą na 2. poziomie, bułki na 3.; „bez” = bez pary, 2. poziom
- const canSteam=m&&m.steam,noSteam=canSteam&&prefs.gorSteam==="bez";m=gorModeV(b);
+ const canSteam=m&&m.steam,noSteam=canSteam&&prefs[OV().steam]==="bez";m=gorModeV(b);const O=OV(),hai=curDev==="haier";
  const seg=canSteam?`<div class="seg" role="group" aria-label="Para"><button type="button" data-gsteam="para" aria-pressed="${!noSteam}">Pieczenie z parą</button><button type="button" data-gsteam="bez" aria-pressed="${noSteam}">Pieczenie bez pary</button></div>`:"";
- if(!m)return `<div class="ovencard"><div><b>Gorenje</b><span>Ten przepis nie używa piekarnika (patelnia, garnek, gofrownica lub para).</span></div></div>`;
- const hot=GOR_HOT[b.id],T=tOf(b.ovenAlt?b.ovenAlt.note:b.bakeNote),lv=parseInt(m.lvl)||2;
- const shelves=[4,3,2,1].map(n=>`<rect x="14" y="${8+(4-n)*14}" width="72" height="3" rx="1.5" class="${n===lv?"sh on":"sh"}"/><text x="92" y="${11+(4-n)*14}" class="sn">${n}</text>`).join("")+(m.steam?`<rect x="18" y="31" width="64" height="5" rx="2" class="wt"/>`:"");
- const oven=`<svg viewBox="0 0 104 72" class="ovsvg" role="img" aria-label="Poziom ${lv}${m.steam?", blacha z wodą na poziomie 2":""}"><rect x="4" y="2" width="86" height="66" rx="8" class="ob"/>${shelves}</svg>`;
- const st=[`Pokrętło trybu: <img src="gorenje/${m.img}.png" alt="" class="inl2"> <b>${m.name}</b>`,`Temperatura: <b>${hot?hot.match(/\d{3}°C/)[0]:T?T+"°C":"jak w przepisie"}</b>`,`Blacha: <b>${m.lvl}</b>`];
- if(m.steam){st.splice(0,0,"Głęboką blachę (wysuwaną szufladę) wsuń na 2. poziom i wlej do niej 200–300 ml wody (więcej obniża temperaturę)");st[st.length-1]="Ciasto wstawisz na płytkiej blasze na <b>3. poziom</b>, nad wodę (nie na 4. – za blisko górnej grzałki)"}
- return `<div class="ovencard"><span class="itile"><img src="gorenje/${m.img}.png" alt="" width="52" height="47"></span><div><b>Ustaw: ${m.name}</b>
+ if(!m)return `<div class="ovencard"><div><b>${DEVS[curDev].short}</b><span>Ten przepis nie używa piekarnika (patelnia, garnek, gofrownica lub para).</span></div></div>`;
+ const hot=O.hot()[b.id],T=Math.min(O.max||999,tOf(b.ovenAlt?b.ovenAlt.note:b.bakeNote)),lv=parseInt(m.lvl)||2;
+ const gap=O.n===4?14:12,yOf=n=>8+(O.n-n)*gap,shelves=Array.from({length:O.n},(_,i)=>O.n-i).map(n=>`<rect x="14" y="${yOf(n)}" width="72" height="3" rx="1.5" class="${n===lv?"sh on":"sh"}"/><text x="92" y="${yOf(n)+3}" class="sn">${n}</text>`).join("")+(m.steam?`<rect x="18" y="${yOf(O.pan)-5}" width="64" height="5" rx="2" class="wt"/>`:"");
+ const oven=`<svg viewBox="0 0 104 72" class="ovsvg" role="img" aria-label="Poziom ${lv}${m.steam?`, blacha z wodą na poziomie ${O.pan}`:""}"><rect x="4" y="2" width="86" height="66" rx="8" class="ob"/>${shelves}</svg>`;
+ const st=[`${hai?"Tryb":"Pokrętło trybu"}: ${O.ico(m.img,"inl2")} <b>${m.name}</b>`,`Temperatura: <b>${hot?hot.match(/\d{3}°C/)[0]:T?T+"°C":"jak w przepisie"}</b>`,`Blacha: <b>${m.lvl}</b>`];
+ if(m.steam){st.splice(0,0,hai?"Do zimnego piekarnika wsuń głęboką blachę na 1. poziom i wlej do niej 200–300 ml wody (więcej obniża temperaturę)":"Głęboką blachę (wysuwaną szufladę) wsuń na 2. poziom i wlej do niej 200–300 ml wody (więcej obniża temperaturę)");st[st.length-1]=hai?"Ciasto wstawisz na płytkiej blasze lub ruszcie na <b>3. poziom</b>, nad wodę":"Ciasto wstawisz na płytkiej blasze na <b>3. poziom</b>, nad wodę (nie na 4. – za blisko górnej grzałki)"}
+ return `<div class="ovencard"><span class="itile">${O.ico(m.img,"big")}</span><div><b>Ustaw: ${m.name}</b>
  ${seg}<div class="drow">${oven}${STEPS(st)}</div>
  ${hot?`<small>${hot}</small>`:""}
- ${m.steam?`<small>Nagrzewaj od razu w tym trybie (bez „Szybkiego podgrzewania”). W trakcie pieczenia nie otwieraj drzwi i nie dolewaj wody.</small>`:noSteam?`<small>Bez pary skórka wyjdzie trochę twardsza i grubsza – dlatego zwilżenie wodą przed pieczeniem i ściereczka po upieczeniu są tu szczególnie ważne.</small>`:`<small>Rozgrzewanie: możesz użyć „Szybkiego podgrzewania”, ale przed włożeniem ciasta przełącz na tryb powyżej.</small>`}
- ${GOR_MULTI.has(b.id)?`<small>Dwie blachy naraz: <img src="gorenje/gp.png" alt="" class="inl2"> „Gorące powietrze”, temperatura o 20°C niższa, poziomy 1 i 3.</small>`:""}
- ${b.id==="lasagne"||b.id==="quiche"?`<small>Na koniec 3–5 min <img src="gorenje/grill.png" alt="" class="inl2"> „Duży grill” do zrumienienia sera.</small>`:""}</div></div>`}
+ ${m.steam?`<small>Nagrzewaj od razu w tym trybie${hai?"":" (bez „Szybkiego podgrzewania”)"}. W trakcie pieczenia nie otwieraj drzwi i nie dolewaj wody.</small>`:noSteam?`<small>Bez pary skórka wyjdzie trochę twardsza i grubsza – dlatego zwilżenie wodą przed pieczeniem i ściereczka po upieczeniu są tu szczególnie ważne.</small>`:hai?(hot?"":`<small>Nagrzewaj od razu w tym trybie, ok. 15 minut.</small>`):`<small>Rozgrzewanie: możesz użyć „Szybkiego podgrzewania”, ale przed włożeniem ciasta przełącz na tryb powyżej.</small>`}
+ ${GOR_MULTI.has(b.id)?`<small>Dwie blachy naraz: ${hai?haiIco("multi","inl2")+" „Pieczenie na kilku poziomach”":O.ico("gp","inl2")+" „Gorące powietrze”"}, temperatura o 20°C niższa, poziomy 1 i 3.</small>`:""}
+ ${b.id==="lasagne"||b.id==="quiche"?`<small>Na koniec 3–5 min ${O.ico("grill","inl2")} „${hai?"Grill":"Duży grill"}” do zrumienienia sera${hai?" (przestaw formę na 3. poziom, drzwi zamknięte)":""}.</small>`:""}${hai?`
+ <div><small>Na ekranie wybierz tryb z takim symbolem. Nazwa może być trochę inna (w angielskiej instrukcji: „${m.en}”).</small></div>`:""}</div></div>`}
 // Urządzenie „na czym dziś?” – zapamiętane na tym telefonie (znajomi bez ustawień = Uniwersalnie, przepisy bez zmian)
 let curDev="uni";try{curDev=localStorage.getItem("gf_dev")||"uni"}catch(e){}
-// Przepisy pod air fryer mają też wersję do piekarnika (ovenVer) – włącza się po wybraniu Gorenje
+// Przepisy pod air fryer mają też wersję do piekarnika (ovenVer) – włącza się po wybraniu Gorenje albo Haiera
 const VER0={};for(const b of BAKES)if(b.ovenVer)VER0[b.id]={device:b.device,bakeNote:b.bakeNote,preBake:b.preBake,shapeStep:b.shapeStep,steps:b.steps};
 function syncVer(){for(const id in VER0){const b=BAKES.find(x=>x.id===id),o=VER0[id],v=b.ovenVer;Object.assign(b,o);if(!isGor())continue;
  b.device=undefined;b.bakeNote=v.bakeNote;if(v.preBake)b.preBake=v.preBake;if(v.shapeStep)b.shapeStep=v.shapeStep;
@@ -1689,16 +1720,18 @@ document.addEventListener("click",e=>{const o=e.target.closest("[data-oven]");if
 const DEVS={
  uni:{name:"Piekarnik uniwersalny",short:"Uniwersalny"},
  gorenje:{name:"Kuchnia Gorenje MEKS5141X",short:"Gorenje"},
+ haier:{name:"Piekarnik Haier HWO60SM5B9BH",short:"Haier"},
  air:{name:"Frytkownica beztłuszczowa Xiaomi Mi Smart Air Fryer 3,5 l",short:"Air fryer"},
  opti:{name:"Tefal OptiGrill Elite (płyty grillowe, płyty do gofrów, brytfanka)",short:"OptiGrill"},
  fry:{name:"Frytkownica olejowa Tefal Uno M FF215D30",short:"Frytkownica"},
  stove:{name:"Patelnia i garnek (kuchenka)",short:"Patelnia i garnek"}};
-const DEV_ORDER=["uni","gorenje","air","opti","fry","stove"];
+const DEV_ORDER=["uni","gorenje","haier","air","opti","fry","stove"];
 const DEV_SVG={air:'<rect x="5" y="3" width="14" height="18" rx="4"/><rect x="7" y="12" width="10" height="6" rx="1.5"/><circle cx="12" cy="7.5" r="2"/>',
  opti:'<path d="M3 15h18l-2 4H5z"/><path d="M4 13l16-6"/><path d="M8 17h8"/>',
  fry:'<path d="M4 9h16v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M8 9V6h8v3M2 12h2M20 12h2"/>',
  stove:'<path d="M3 12h13a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M16 13h5"/><path d="M8 9c0-1.5 1.5-1.5 1.5-3M12 9c0-1.5 1.5-1.5 1.5-3"/>',
  gorenje:'<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="6" y="8" width="12" height="9" rx="1"/><path d="M6 5.5h2M10 5.5h2"/>',
+ haier:'<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="6" y="9" width="12" height="9" rx="1"/><path d="M9.5 6h5M8 11.5h8"/>',
  uni:'<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="6" y="8" width="12" height="9" rx="1"/>'};
 const devIcon=(k,s=28)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DEV_SVG[k]}</svg>`;
 const L=s=>new Set(s.split(" "));
@@ -1736,7 +1769,7 @@ function devFit(b,k){
  if(k==="uni")return{ok:"yes"};
  if(b.device)return k===b.device?{ok:"yes",acc:b.optiAcc}:{ok:"no",why:`Przepis przygotowany pod: ${DEVS[b.device].short}.`};
  if(k==="stove")return gorMode(b)&&!b.ovenAlt?{ok:"no",why:"Ten przepis piecze się w piekarniku."}:{ok:"yes"};
- if(k==="gorenje")return gorMode(b)?{ok:"yes"}:{ok:"no",why:"Ten przepis nie używa piekarnika."};
+ if(isOven(k))return gorMode(b)?{ok:"yes"}:{ok:"no",why:"Ten przepis nie używa piekarnika."};
  if(k==="air"){if(AIR_YES.has(b.id))return{ok:"yes"};for(const g in AIR_PART)if(AIR_PART[g][0].has(b.id))return{ok:"part",why:AIR_PART[g][1]};
   for(const [s,w] of AIR_NO)if(s.has(b.id))return{ok:"no",why:w};return{ok:"no",why:"Ten przepis nie nadaje się do frytkownicy beztłuszczowej."}}
  if(k==="opti"){if(OPTI_PLATE.has(b.id))return{ok:"yes",acc:"plate"};if(OPTI_WAFFLE.has(b.id))return{ok:"yes",acc:"waffle"};if(OPTI_TRAY.has(b.id))return{ok:"part",acc:"tray",why:"Na brytfance Snacking & Baking: połowa porcji, warstwa ciasta do ok. 3 cm."};
@@ -1757,7 +1790,7 @@ function fryGauge(t){const p=Math.max(2,Math.min(100,(t-150)/40*100));
  return `<div class="frygauge"><svg viewBox="0 0 120 80" role="img" aria-label="Termostat ${t} stopni"><path d="M15 66 A45 45 0 0 1 105 66" pathLength="100" class="gbg"/><path d="M15 66 A45 45 0 0 1 105 66" pathLength="100" class="gval" stroke-dasharray="${p} 100"/><text x="60" y="62" text-anchor="middle" class="gt">${t}°</text><text x="12" y="79" class="gs">150</text><text x="108" y="79" text-anchor="end" class="gs">190</text></svg>
  <div class="oil" role="img" aria-label="Olej między MIN 1,6 l a MAX 1,8 l"><div class="tube"><i></i><u class="mx"></u><u class="mn"></u></div><small>MAX 1,8 l<br>MIN 1,6 l</small></div></div>`}
 const batch=n=>`<span class="batch">${'<i></i>'.repeat(Math.min(n,8))}</span>`;
-function devCard(b){const k=curDev;if(k==="uni"||k==="stove")return "";if(k==="gorenje")return gorCard(b);
+function devCard(b){const k=curDev;if(k==="uni"||k==="stove")return "";if(isOven(k))return gorCard(b);
  const f=devFit(b,k),d=DEVS[k],note=b.bakeNote||"",T=tOf(note),mm=k==="fry"&&b.id==="parzone"?[2,3]:minOf(note);
  if(f.ok==="no")return `<div class="ovencard no">${devIcon(k,40)}<div><b>${d.short}: nie polecam do tego przepisu</b><span>${f.why}</span><small>Wybierz inne urządzenie powyżej.</small></div></div>`;
  let body="";
