@@ -386,7 +386,7 @@ li.mumli{color:var(--accent)}
 .tube u{position:absolute;left:0;right:0;border-top:2px dashed var(--warn)}.tube .mx{bottom:82%}.tube .mn{bottom:70%}
 .batch{display:inline-flex;gap:3px}.batch i{width:12px;height:12px;border-radius:50%;border:2px solid var(--gold)}
 .itile{flex:none;width:64px;height:64px;border-radius:16px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
-.itile img{width:44px;height:auto}.itile .big{width:46px;height:46px}.inl2{width:24px;height:auto;vertical-align:middle;border-radius:5px;background:#fff;padding:2px}
+.itile img{width:44px;height:auto}.inl2[src^="haier"]{width:30px}.inl2{width:24px;height:auto;vertical-align:middle;border-radius:5px;background:#fff;padding:2px}
 .ovsvg{flex:none;width:104px;height:72px}.ovsvg .ob{fill:var(--surface);stroke:var(--muted);stroke-width:2}.ovsvg .sh{fill:var(--line)}.ovsvg .sh.on{fill:var(--accent)}
 .ovsvg .sn{font-size:9px;fill:var(--muted)}.ovsvg .wt{fill:#85B7EB}
 /* v2.21.1: w zainstalowanej aplikacji (PWA) treść zaczyna się pod paskiem stanu Androida */
@@ -937,7 +937,7 @@ function idealHtml(bakeId){
 
 // ===== „Jak wyszło?” (v2.27) – lista do zaznaczenia dobrana do przepisu i urządzenia; zaznaczasz tylko to, co nie wyszło =====
 // Efekty: water (pkt % płynu), psy/salt/yeast/proof/time (% zmiany), temp (°C), taste (poziom), tex.{chew,soft,short,grit}
-// temp/time zapisują się osobno dla urządzenia: piekarnik (uni/Gorenje/kuchenka) albo air / opti / fry
+// temp/time zapisują się osobno dla urządzenia: piekarnik (uni/Gorenje/kuchenka) albo air / opti / fry / haier
 const FBI={
  mid_dry:["Suchy, kruszący się miąższ",{water:3}],mid_wet:["Kleisty, mokry środek",{water:-2,time:8}],
  gum:["Gumowate, ciągnie się",{tex:{chew:-0.1,soft:0.05}}],crumbly:["Rozsypuje się",{tex:{chew:0.1,short:-0.1},psy:10}],
@@ -984,7 +984,7 @@ function fbItems(b){const c=b.rheologyClass||"",id=b.id,dev=curDev,L=[];const ad
 const CAP={water:10,yeast:30,temp:30,time:40,taste:3,psy:30,salt:30,proof:40,milk:2},TEX_CAP={chew:0.3,soft:0.3,short:0.3,grit:3};
 let fbSel=new Set(),fbStars=0,fbMore=false;
 const FB_OLD={suche:"Za suche",kleiste:"Kleiste",plaskie:"Płaskie",przypieczone:"Za mocno przypieczone",niedopieczone:"Niedopieczone",smak:"Smak nie jak pszenny",idealne:"Wyszło idealnie"};
-const DEV_ADJ=()=>["air","opti","fry"].includes(curDev)?curDev:"oven";
+const DEV_ADJ=()=>["air","opti","fry","haier"].includes(curDev)?curDev:"oven";
 function calFor(id){const c=calib[id]||{},k=DEV_ADJ();if(k==="oven")return c;const d=(c.devAdj||{})[k]||{};return Object.assign({},c,{temp:d.temp||0,time:d.time||0})}
 function applyFeedback(id,sel,stars){const c=calib[id]||{water:0,yeast:0,temp:0,time:0,log:[]};const picked=[],dk=DEV_ADJ();
  for(const key of sel){const it=FBI[key];if(!it)continue;picked.push(it[0]);const r=it[1];
@@ -1642,31 +1642,32 @@ const GOR_ID={
  // niskie ciasta drożdżowe (instrukcja: dolna grzałka i wentylator)
  placek_kruszonka:"dw"};
 const GOR_HOT={pizza_neapol:"Ustaw 300°C (maksimum). Blachę lub kamień rozgrzewaj razem z piekarnikiem co najmniej 30 min; piecz 5–7 min.",pinsa:"Ustaw 280°C, blacha rozgrzana razem z piekarnikiem; podpiecz 5 min, dodaj dodatki i piecz jeszcze 4–5 min.",pita:"Ustaw 280°C, blacha rozgrzana razem z piekarnikiem; 4–5 min."};
-// Haier HWO60SM5B9BH (instrukcja ang. str. 14–16: tryby, poziomy liczone od dołu, zalecane temperatury). Symbole rysowane w HAI_SVG.
-// Conventional: 2. poziom | Convection + Fan: pizza, focaccia, 240°C, 1. poziom | Bottom heating + Fan: tarty, 1. poziom | Multi-level: 1. i 3. poziom.
-// Najwyższa temperatura podana w instrukcji to 240°C (HAI_MAX); maksimum skali NIEPOTWIERDZONE (sklepy i serwisy podają 240 albo 250°C).
-// Para: blacha z wodą na 1. poziomie, wypiek na 3. – układ jak dla Gorenje, instrukcja opisuje wodę tylko przy programie „Bread”. NIE wlewać wody do gorącego piekarnika.
+// Haier HWO60SM5B9BH (instrukcja EN str. 14–16, wersja polska str. 44–46; symbole w haier/*.png wycięte z instrukcji, poziomy od dołu).
+// Konwencjonalny: 2. poziom, 160–200°C | Konwekcja + termoobieg: pizza, focaccia, lasagne, 240°C, 1. poziom | Grzanie dolne + termoobieg: tarty, 210°C, 1. poziom
+// Wielopoziomowo: 1. i 3. poziom (w wersji polskiej 2. i 4.) | Grill: 4. poziom. Najwyższa temperatura w instrukcji to 240°C (HAI_MAX); maksimum skali NIEPOTWIERDZONE.
+// Para: blacha z wodą na 1. poziomie, wypiek na 3. – nasz układ jak dla Gorenje; instrukcja opisuje wodę tylko przy programie „Chleb”. NIE wlewać wody do gorącego piekarnika.
+// name = nazwa z polskiej instrukcji, opis = co grzeje, fan = wentylator (piecze szybciej)
 const HAI_MAX=240;
 const HAI={
- gd:{img:"gd",name:"Górna i dolna grzałka",en:"Conventional",lvl:"2. poziom"},
- gdp:{img:"gd",name:"Górna i dolna grzałka + para",en:"Conventional",lvl:"2. poziom",steam:1},
- pizza:{img:"pizza",name:"Grzałki i wentylator (pizza)",en:"Convection + Fan",lvl:"1. poziom"},
- dw:{img:"dw",name:"Dolna grzałka i wentylator",en:"Bottom heating + Fan",lvl:"1. poziom"}};
-const HAI_ID=Object.assign({},GOR_ID,{pinsa:"pizza",focaccia:"pizza",quiche:"dw",tarta:"dw",szarlotka:"dw",crostata:"dw",mazurek:"gd",placek_kruszonka:"gd"});
+ gd:{img:"gd",name:"Konwencjonalny",opis:"górna i dolna grzałka",lvl:"2. poziom"},
+ gdp:{img:"gd",name:"Konwencjonalny",opis:"górna i dolna grzałka",lvl:"2. poziom",steam:1},
+ pizza:{img:"pizza",name:"Konwekcja + termoobieg",opis:"obie grzałki i wentylator",lvl:"1. poziom",fan:1},
+ dw:{img:"dw",name:"Grzanie dolne + termoobieg",opis:"dolna grzałka i wentylator",lvl:"1. poziom",fan:1}};
+const HAI_ID=Object.assign({},GOR_ID,{pinsa:"pizza",focaccia:"pizza",lasagne:"pizza",quiche:"dw",tarta:"dw",szarlotka:"dw",crostata:"dw",mazurek:"gd",placek_kruszonka:"gd"});
 // Przepisy z temperaturą ponad HAI_MAX: mnożnik czasu przy 240°C (szacunek)
 const HAI_SLOW={pizza_neapol:1.5,pita:1.35,pinsa:1.1};
-const HAI_HOT_T="Ustaw 240°C (najwyższa temperatura podana w instrukcji; jeśli piekarnik pozwala na więcej, ustaw więcej i skróć czas). Blachę lub kamień rozgrzewaj razem z piekarnikiem co najmniej 45 min. Czas pieczenia jest wydłużony, bo przepis powstał dla wyższej temperatury – to szacunek, patrz na kolor brzegów.";
+const HAI_HOT_T="Blachę lub kamień rozgrzewaj razem z piekarnikiem co najmniej 45 min. Czas jest wydłużony, bo przepis powstał dla wyższej temperatury – to szacunek, patrz na kolor brzegów. Jeśli piekarnik pozwala ustawić więcej niż 240°C, ustaw najwyższą i skróć czas.";
 const HAI_HOT={pizza_neapol:HAI_HOT_T,pita:HAI_HOT_T,pinsa:HAI_HOT_T};
-const HAI_SVG={gd:'<path d="M5 7h14M5 17h14"/>',dw:'<path d="M5 18h14"/><circle cx="12" cy="10" r="1.2"/><path d="M12 8.8c-2-3 1.5-4 2-2M13.2 10c3-2 4 1.5 2 2M12 11.2c2 3-1.5 4-2 2M10.8 10c-3 2-4-1.5-2-2"/>',
- multi:'<circle cx="12" cy="12" r="1.2"/><path d="M12 10.8c-2-3 1.5-4 2-2M13.2 12c3-2 4 1.5 2 2M12 13.2c2 3-1.5 4-2 2M10.8 12c-3 2-4-1.5-2-2"/><circle cx="12" cy="12" r="8"/>',
- grill:'<path d="M5 7l2 3 2-3 2 3 2-3 2 3 2-3 2 3"/>'};
-HAI_SVG.pizza='<path d="M5 4.5h14M5 19.5h14"/>'+HAI_SVG.multi.replace(/<circle cx="12" cy="12" r="8"\/>/,"");
-const haiIco=(k,c)=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="#1b1b1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3"/>${HAI_SVG[k]}</svg>`;
+// Wskazówki do pojedynczych przepisów
+const HAI_PALE="Górna grzałka w tym trybie nie grzeje. Jeśli wierzch jest blady, na ostatnie minuty przełącz na „Konwencjonalny”.",HAI_DOOR="Drzwi domykają się same – żeby zostały uchylone, włóż w szparę drewnianą łyżkę.";
+const HAI_TIP={tarta:HAI_PALE,szarlotka:HAI_PALE,crostata:HAI_PALE,quiche:HAI_PALE,pavlova:HAI_DOOR,sernik:HAI_DOOR,lasagne:"Gdy wierzch się zrumieni, przykryj formę folią – inaczej wentylator wysuszy brzegi."};
+// Przy wentylatorze temperatura z przepisu zostaje (instrukcja zaleca nawet wyższą), ale pieczenie idzie szybciej – sprawdzać wcześniej (słownie, żeby nie powstał minutnik)
+const haiFan=(b,note)=>{const m=[...String(note||"").matchAll(/(\d+)(?:–\d+)? min/g)].map(x=>+x[1]);return `Wentylator przyspiesza pieczenie: zacznij sprawdzać ${Math.max(0,...m)>=20?"pięć minut":"trzy minuty"} przed czasem.`};
 // Piekarniki użytkownika: wspólny opis dla gorMode/gorNote/gorCard. Nowy piekarnik = wpis tutaj + DEVS, DEV_ORDER, DEV_SVG.
 // pan/top = poziom blachy z wodą / wypieku przy parze, n = liczba poziomów, steam = klucz w prefs
 const OVENS={
  gorenje:{modes:()=>GOR,ids:GOR_ID,hot:()=>GOR_HOT,steam:"gorSteam",pan:2,top:3,n:4,ico:(k,c)=>c==="big"?`<img src="gorenje/${k}.png" alt="" width="52" height="47">`:`<img src="gorenje/${k}.png" alt="" class="${c}">`},
- haier:{modes:()=>HAI,ids:HAI_ID,hot:()=>HAI_HOT,steam:"haiSteam",pan:1,top:3,n:5,max:HAI_MAX,ico:haiIco}};
+ haier:{modes:()=>HAI,ids:HAI_ID,hot:()=>HAI_HOT,steam:"haiSteam",pan:1,top:3,n:5,max:HAI_MAX,ico:(k,c)=>`<img src="haier/${k}.png" alt="" class="${c}">`}};
 const isOven=k=>k==="gorenje"||k==="haier";
 const OV=()=>OVENS[curDev]||OVENS.gorenje;
 const GOR_MULTI=new Set("pierniczki kruche_ciastka cookies biscoff krakersy lamance taralli cantucci rogaliki_serowe paluszki_serowe biszkopty_tiramisu tartaletki muffinki muffinki_wytrawne gougeres parzone scones".split(" "));
@@ -1689,18 +1690,17 @@ function gorCard(b){if(!isGor())return "";let m=gorMode(b);
  const canSteam=m&&m.steam,noSteam=canSteam&&prefs[OV().steam]==="bez";m=gorModeV(b);const O=OV(),hai=curDev==="haier";
  const seg=canSteam?`<div class="seg" role="group" aria-label="Para"><button type="button" data-gsteam="para" aria-pressed="${!noSteam}">Pieczenie z parą</button><button type="button" data-gsteam="bez" aria-pressed="${noSteam}">Pieczenie bez pary</button></div>`:"";
  if(!m)return `<div class="ovencard"><div><b>${DEVS[curDev].short}</b><span>Ten przepis nie używa piekarnika (patelnia, garnek, gofrownica lub para).</span></div></div>`;
- const hot=O.hot()[b.id],T=Math.min(O.max||999,tOf(b.ovenAlt?b.ovenAlt.note:b.bakeNote)),lv=parseInt(m.lvl)||2;
+ const stages=[...new Set(capT(String(b.ovenAlt?b.ovenAlt.note:b.bakeNote)).match(/\d{3}°C/g)||[])];const hot=O.hot()[b.id],T=Math.min(O.max||999,tOf(b.ovenAlt?b.ovenAlt.note:b.bakeNote)),lv=parseInt(m.lvl)||2;
  const gap=O.n===4?14:12,yOf=n=>8+(O.n-n)*gap,shelves=Array.from({length:O.n},(_,i)=>O.n-i).map(n=>`<rect x="14" y="${yOf(n)}" width="72" height="3" rx="1.5" class="${n===lv?"sh on":"sh"}"/><text x="92" y="${yOf(n)+3}" class="sn">${n}</text>`).join("")+(m.steam?`<rect x="18" y="${yOf(O.pan)-5}" width="64" height="5" rx="2" class="wt"/>`:"");
  const oven=`<svg viewBox="0 0 104 72" class="ovsvg" role="img" aria-label="Poziom ${lv}${m.steam?`, blacha z wodą na poziomie ${O.pan}`:""}"><rect x="4" y="2" width="86" height="66" rx="8" class="ob"/>${shelves}</svg>`;
- const st=[`${hai?"Tryb":"Pokrętło trybu"}: ${O.ico(m.img,"inl2")} <b>${m.name}</b>`,`Temperatura: <b>${hot?hot.match(/\d{3}°C/)[0]:T?T+"°C":"jak w przepisie"}</b>`,`Blacha: <b>${m.lvl}</b>`];
+ const st=[`${hai?"Tryb":"Pokrętło trybu"}: ${O.ico(m.img,"inl2")} <b>${m.name}</b>${hai?` (${m.opis})`:""}`,`Temperatura: <b>${hot?hot.match(/\d{3}°C/)[0]:hai&&stages.length>1?stages.join(", potem "):T?T+"°C":"jak w przepisie"}</b>`,`Blacha: <b>${m.lvl}</b>`];
  if(m.steam){st.splice(0,0,hai?"Do zimnego piekarnika wsuń głęboką blachę na 1. poziom i wlej do niej 200–300 ml wody (więcej obniża temperaturę)":"Głęboką blachę (wysuwaną szufladę) wsuń na 2. poziom i wlej do niej 200–300 ml wody (więcej obniża temperaturę)");st[st.length-1]=hai?"Ciasto wstawisz na płytkiej blasze lub ruszcie na <b>3. poziom</b>, nad wodę":"Ciasto wstawisz na płytkiej blasze na <b>3. poziom</b>, nad wodę (nie na 4. – za blisko górnej grzałki)"}
- return `<div class="ovencard"><span class="itile">${O.ico(m.img,"big")}</span><div><b>Ustaw: ${m.name}</b>
+ return `<div class="ovencard"><span class="itile">${O.ico(m.img,"big")}</span><div><b>Ustaw: ${m.name}${hai&&m.steam?" + woda w blasze":""}</b>
  ${seg}<div class="drow">${oven}${STEPS(st)}</div>
  ${hot?`<small>${hot}</small>`:""}
  ${m.steam?`<small>Nagrzewaj od razu w tym trybie${hai?"":" (bez „Szybkiego podgrzewania”)"}. W trakcie pieczenia nie otwieraj drzwi i nie dolewaj wody.</small>`:noSteam?`<small>Bez pary skórka wyjdzie trochę twardsza i grubsza – dlatego zwilżenie wodą przed pieczeniem i ściereczka po upieczeniu są tu szczególnie ważne.</small>`:hai?(hot?"":`<small>Nagrzewaj od razu w tym trybie, ok. 15 minut.</small>`):`<small>Rozgrzewanie: możesz użyć „Szybkiego podgrzewania”, ale przed włożeniem ciasta przełącz na tryb powyżej.</small>`}
- ${GOR_MULTI.has(b.id)?`<small>Dwie blachy naraz: ${hai?haiIco("multi","inl2")+" „Pieczenie na kilku poziomach”":O.ico("gp","inl2")+" „Gorące powietrze”"}, temperatura o 20°C niższa, poziomy 1 i 3.</small>`:""}
- ${b.id==="lasagne"||b.id==="quiche"?`<small>Na koniec 3–5 min ${O.ico("grill","inl2")} „${hai?"Grill":"Duży grill"}” do zrumienienia sera${hai?" (przestaw formę na 3. poziom, drzwi zamknięte)":""}.</small>`:""}${hai?`
- <div><small>Na ekranie wybierz tryb z takim symbolem. Nazwa może być trochę inna (w angielskiej instrukcji: „${m.en}”).</small></div>`:""}</div></div>`}
+ ${GOR_MULTI.has(b.id)?`<small>Dwie blachy naraz: ${hai?O.ico("multi","inl2")+" „Wielopoziomowo”":O.ico("gp","inl2")+" „Gorące powietrze”"}, temperatura o 20°C niższa, poziomy 1 i 3.</small>`:""}
+ ${b.id==="lasagne"||b.id==="quiche"?`<small>Na koniec 3–5 min ${O.ico("grill","inl2")} „${hai?"Grill":"Duży grill"}” do zrumienienia sera${hai?" (moc L3, forma na 4. poziomie, drzwi zamknięte)":""}.</small>`:""}${hai&&m.fan&&!hot?`<small>${haiFan(b,b.ovenAlt?b.ovenAlt.note:b.bakeNote)}</small>`:""}${hai&&HAI_TIP[b.id]?`<small>${HAI_TIP[b.id]}</small>`:""}</div></div>`}
 // Urządzenie „na czym dziś?” – zapamiętane na tym telefonie (znajomi bez ustawień = Uniwersalnie, przepisy bez zmian)
 let curDev="uni";try{curDev=localStorage.getItem("gf_dev")||"uni"}catch(e){}
 // Przepisy pod air fryer mają też wersję do piekarnika (ovenVer) – włącza się po wybraniu Gorenje albo Haiera

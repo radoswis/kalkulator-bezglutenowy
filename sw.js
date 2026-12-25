@@ -3,7 +3,7 @@
 importScripts("/version.js");
 const CACHE = "bezglutenowo-" + self.APP_VERSION;
 const TIMER_CACHE = "gf-timers"; // lista minutników do treści powiadomień – przetrwa aktualizację
-const FILES = ["/", "/index.html", "/version.js", "/engine.js", "/pastry.js", "/nutrition.js", "/sync.js", "/prep.js", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/icon-maskable.png", "/gorenje/gd.png", "/gorenje/pizza.png", "/gorenje/gp.png", "/gorenje/dw.png", "/gorenje/grill.png"];
+const FILES = ["/", "/index.html", "/version.js", "/engine.js", "/pastry.js", "/nutrition.js", "/sync.js", "/prep.js", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/icon-maskable.png", "/haier/gd.png", "/haier/pizza.png", "/haier/multi.png", "/haier/dw.png", "/haier/grill.png", "/gorenje/gd.png", "/gorenje/pizza.png", "/gorenje/gp.png", "/gorenje/dw.png", "/gorenje/grill.png"];
 // cache:"reload" – przy instalacji nowej wersji pliki zawsze prosto z serwera, nie z pamięci przeglądarki
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" }))))); });
 self.addEventListener("message", e => { if (e.data === "skipWaiting") self.skipWaiting(); });

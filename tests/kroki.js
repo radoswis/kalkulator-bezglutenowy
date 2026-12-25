@@ -58,6 +58,11 @@ const OVEN = ["gorenje", "haier"];
       calib.pita.log.push({ d: "2026-12-02", v: "Wyszło idealnie", s: 0 }); T.push(triedOf(pb).k);
       if (t0) calib.pita = t0; else delete calib.pita;
       if (T.join() !== "no,fix,ok") res.push({ d: "uni", id: "oznaczenie wypróbowane: " + T, fit: "yes", view: ["", ""], tried: 1 });
+      // Oceny: temperatura i czas z Haiera nie ruszają innych piekarników
+      { const c0 = calib.babka, k = Object.keys(FBI).find(x => FBI[x][1].temp || FBI[x][1].time); delete calib.babka; setDev("haier"); applyFeedback("babka", new Set([k]), 3);
+        const h = calFor("babka"); setDev("gorenje"); const g = calFor("babka");
+        if (!(h.temp || h.time) || g.temp || g.time) res.push({ d: "uni", id: "oceny Haiera zmieniają Gorenje", fit: "yes", view: [""], tried: 1 });
+        if (c0) calib.babka = c0; else delete calib.babka; }
       setDev("uni"); useMum = false;
       if (BAKES.some(b => b.ovenVer && !b.device)) res.push({ d: "uni", id: "ovenVer nie wrócił do air fryera", fit: "yes", view: [""], tried: 1 });
       return res;
